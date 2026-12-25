@@ -317,6 +317,7 @@ dialog::backdrop { background: rgba(15, 22, 30, 0.75); }
 .pemandu-mini[data-posisi="kanan-atas"] .pm-kata { margin: 64px 0 0; }
 .pemandu-mini[data-posisi="kiri-bawah"] { right: auto; left: 18px; flex-direction: row-reverse; }
 .pemandu-mini[data-posisi].pergi { animation-name: pm-pergi; }
+.pemandu-mini.pm-sempit .pm-kata { width: min(232px, calc(100vw - 170px)); }
 @keyframes pm-muncul-atas { from { transform: translateY(-40px) scale(0.8); opacity: 0; } 60% { transform: translateY(4px); opacity: 1; } }
 .auth-cover .pm-dok { top: 18px; right: 18px; margin: 0; }
 @keyframes pm-muncul { from { transform: translateY(60px) scale(0.7); opacity: 0; } 60% { transform: translateY(-6px); opacity: 1; } }

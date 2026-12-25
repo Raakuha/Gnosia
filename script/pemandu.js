@@ -64,7 +64,8 @@
         }, 26);
     }
     // Pilih pojok yang paling sedikit menutupi isi halaman: kanan bawah dulu, lalu kanan atas
-    // (di bawah menu), lalu kiri bawah. Tombol dan kolom isian dihitung lebih berat dari teks.
+    // (di bawah menu), lalu kiri bawah; tiap pojok dicoba dengan balon biasa lalu balon sempit.
+    // Tombol dan kolom isian dihitung lebih berat dari teks.
     const POSISI = ["kanan-bawah", "kanan-atas", "kiri-bawah"];
     const PENTING = "a[href], button, input, textarea, select, [role='button']";
     function tempatkan() {
@@ -77,9 +78,10 @@
             if (r.width && r.height && r.bottom > 0 && r.top < innerHeight) sasaran.push([r, e.matches(PENTING) && !e.matches(".logo") ? 10 : 1]);
         });
         el.classList.add("pm-ukur");
-        let terbaik = POSISI[0], skor = Infinity;
-        for (const pos of POSISI) {
+        let terbaik = [POSISI[0], false], skor = Infinity;
+        cari: for (const pos of POSISI) for (const sempit of [false, true]) {
             el.dataset.posisi = pos;
+            el.classList.toggle("pm-sempit", sempit);
             const kotak = [el.querySelector(".pm-kata"), el.querySelector(".pm-nara")].map(e => e.getBoundingClientRect());
             let s = 0;
             for (const [r, berat] of sasaran) for (const k of kotak) {
@@ -87,10 +89,11 @@
                 const y = Math.min(r.bottom, k.bottom) - Math.max(r.top, k.top);
                 if (x > 0 && y > 0) s += x * y * berat;
             }
-            if (s < skor) { skor = s; terbaik = pos; }
-            if (!s) break;
+            if (s < skor) { skor = s; terbaik = [pos, sempit]; }
+            if (!s) break cari;
         }
-        el.dataset.posisi = terbaik;
+        el.dataset.posisi = terbaik[0];
+        el.classList.toggle("pm-sempit", terbaik[1]);
         el.classList.remove("pm-ukur");
     }
     function buka(otomatis) {

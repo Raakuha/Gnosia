@@ -80,6 +80,20 @@
 
     window.Pindah = { ke, nama: NAMA };
 
+    // Gambar Nara di tirai disiapkan di awal, supaya tidak telat muncul saat tirai menutup.
+    // (Beranda tidak memakai Nara chibi, jadi tidak di-preload di <head>-nya.)
+    const CHIBI = "Assets/gnosia/nara-chibi.webp?v=1";
+    const siapkan = () => { const img = new Image(); img.src = CHIBI; img.decode().catch(() => {}); };
+    if (root.classList.contains("tiba")) siapkan();
+    else if ("requestIdleCallback" in window) requestIdleCallback(siapkan, { timeout: 1500 });
+    else setTimeout(siapkan, 600);
+
+    // View Transitions bisa dibatalkan browser (misalnya tab sedang tersembunyi). Itu tidak
+    // apa-apa, halamannya tetap terbuka; janjinya ditangkap supaya tidak jadi error di konsol.
+    const tangkap = e => { const vt = e.viewTransition; if (vt) { vt.ready.catch(() => {}); vt.finished.catch(() => {}); } };
+    addEventListener("pagereveal", tangkap);
+    addEventListener("pageswap", tangkap);
+
     // Tautan biasa di halaman ini ikut memakai transisi. Tautan yang sudah dicegat
     // skrip lain (misalnya dialog "Masuk dulu") dibiarkan.
     document.addEventListener("click", e => {
