@@ -202,9 +202,9 @@ Buka terminal kedua dan jalankan:
 python web_server.py
 ```
 
-`web_server.py` menyajikan halaman seperti `python -m http.server`, tetapi meminta browser selalu memeriksa versi terbaru.
+`web_server.py` menyajikan halaman seperti `python -m http.server`. Halaman HTML selalu diambil versi terbarunya. CSS, JS, dan gambar yang ditautkan dengan `?v=`, serta font, disimpan browser supaya pindah halaman tidak berkedip.
 
-> Kalau mengubah `Assets/gnosia.css`, `Assets/halaman.css`, file di `script/`, atau gambar Nara, naikkan juga angka `?v=` pada tautannya di semua halaman HTML. Dengan begitu browser tidak memakai file lama.
+> Kalau mengubah `Assets/gnosia.css`, `Assets/halaman.css`, `Assets/peta.css`, file di `script/`, atau gambar Nara, **wajib** naikkan angka `?v=` pada tautannya di semua halaman HTML. Kalau tidak, browser tetap memakai file lama yang sudah disimpan.
 
 ### 5. Akses Aplikasi
 Buka browser dan arahkan ke:

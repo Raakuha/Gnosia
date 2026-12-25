@@ -143,7 +143,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .status { position: relative; padding: 76px var(--gutter) 88px; background: var(--scan), linear-gradient(#24232d, #37353f); }
 .status h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); }
 .status h2:focus { outline: none; }
-.ghost { position: absolute; top: 14px; right: var(--gutter); color: var(--white); opacity: 0.1; font-family: var(--font-ghost); font-style: italic; letter-spacing: 0.06em; text-transform: uppercase; font-size: clamp(3rem, 9vw, 7.5rem); line-height: 1; pointer-events: none; }
+.ghost { position: absolute; top: 14px; right: var(--gutter); color: var(--white); opacity: 0.2; font-family: var(--font-ghost); font-style: italic; letter-spacing: 0.06em; text-transform: uppercase; font-size: clamp(3rem, 9vw, 7.5rem); line-height: 1; pointer-events: none; }
 
 .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; list-style: none; }
 .how li { padding: 22px 26px 26px; background: var(--panel); }
@@ -281,47 +281,77 @@ dialog::backdrop { background: rgba(15, 22, 30, 0.75); }
     .picker-foot { padding: 18px 26px 22px 20px; }
 }
 
-/* ── Nara chibi di pojok halaman (script/pemandu.js) ── */
-.pemandu-mini { position: fixed; right: 18px; bottom: calc(18px + var(--tabbar)); z-index: 40; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
-.pm-nara {
-    position: relative; width: 66px; height: 66px; padding: 0; border: 0; overflow: hidden; pointer-events: auto;
-    background: var(--scan), var(--teal-mid); clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
-    animation: pm-kecil 420ms var(--lift) both;
+/* HP kecil (320-400 px): menu atas tetap muat walau ada tombol Nara */
+@media (max-width: 400px) {
+    .site-nav { gap: 10px; }
+    .logo { width: 112px; }
+    .nav-greeting { max-width: 72px; }
 }
-.pm-nara::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7); clip-path: inherit; }
-.pm-penuh { position: absolute; top: -3px; left: -22px; width: 110px; max-width: none; }
-.pm-nara:hover { background-color: var(--sky); }
-.pemandu-mini.buka .pm-nara { width: 112px; height: 233px; overflow: visible; background: none; clip-path: none; animation: pm-muncul 560ms var(--lift) both; }
-.pemandu-mini.buka .pm-nara::after { display: none; }
-.pemandu-mini.buka .pm-penuh { top: 0; left: 0; width: 100%; animation: pm-goyang 2.6s 600ms ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
+
+/* ── Nara chibi (script/pemandu.js): menyapa di pojok kanan bawah, dipanggil lagi lewat tombol di menu ── */
+.pemandu-mini { position: fixed; right: 18px; bottom: calc(14px + var(--tabbar)); z-index: 40; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; animation: pm-muncul 520ms var(--lift) both; }
+.pemandu-mini.pergi { animation: pm-pergi 260ms ease-in both; }
+.pm-nara { width: 112px; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); animation: pm-goyang 2.6s 600ms ease-in-out infinite; }
 .pm-kata {
-    position: relative; display: none; width: min(310px, calc(100vw - 170px)); margin-bottom: 120px; padding: 30px 18px 14px 20px;
+    position: relative; width: min(310px, calc(100vw - 170px)); margin-bottom: 120px; padding: 30px 18px 14px 20px;
     background: var(--scan), var(--fog); color: var(--ink); pointer-events: auto;
     clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 18px);
+    animation: pm-kata 360ms 120ms var(--lift) both;
 }
-.pemandu-mini.buka .pm-kata { display: block; animation: pm-kata 360ms 120ms var(--lift) both; }
 .pm-nama { position: absolute; top: 0; left: 16px; padding: 1px 14px 3px; background: var(--leaf); color: var(--white); font-size: 0.9375rem; line-height: 1.4; border-bottom: 2px solid var(--leaf-line); }
 .pm-isi { min-height: 3em; font-size: 1.0625rem; line-height: 1.5; }
 .pm-peta { display: inline-block; margin-top: 8px; color: var(--teal); font-size: 0.9375rem; text-decoration: underline 2px var(--orange); text-underline-offset: 4px; }
 .pm-peta:hover { color: var(--ink); }
 .pm-tutup { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; background: none; color: var(--ink-soft); }
 .pm-tutup:hover { color: var(--ink); background: rgba(47, 44, 48, 0.08); }
-@keyframes pm-muncul { from { transform: translateY(60px) scale(0.6); opacity: 0; } 60% { transform: translateY(-8px) scale(1.02); opacity: 1; } }
-@keyframes pm-kecil { from { transform: scale(0.4); opacity: 0; } }
+.pm-dok {
+    position: relative; align-self: center; flex-shrink: 0; width: 42px; height: 42px; margin-left: auto; padding: 0; border: 0; overflow: hidden;
+    background: var(--scan), var(--teal-mid); clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+}
+.pm-dok img { position: absolute; top: -2px; left: -13px; width: 68px; max-width: none; }
+.pm-dok:hover, .pm-dok[aria-expanded="true"] { background-color: var(--signal); }
+.site-nav .pm-dok ~ .nav-account { margin-left: 0; }
+/* Pojok lain kalau pojok kanan bawah menutupi tombol atau isi penting (dipilih script/pemandu.js) */
+.pemandu-mini.pm-ukur, .pemandu-mini.pm-ukur * { animation: none !important; visibility: hidden; }
+.pemandu-mini[data-posisi="kanan-atas"] { top: var(--pm-atas, 76px); bottom: auto; align-items: flex-start; animation-name: pm-muncul-atas; }
+.pemandu-mini[data-posisi="kanan-atas"] .pm-kata { margin: 64px 0 0; }
+.pemandu-mini[data-posisi="kiri-bawah"] { right: auto; left: 18px; flex-direction: row-reverse; }
+.pemandu-mini[data-posisi].pergi { animation-name: pm-pergi; }
+@keyframes pm-muncul-atas { from { transform: translateY(-40px) scale(0.8); opacity: 0; } 60% { transform: translateY(4px); opacity: 1; } }
+.auth-cover .pm-dok { top: 18px; right: 18px; margin: 0; }
+@keyframes pm-muncul { from { transform: translateY(60px) scale(0.7); opacity: 0; } 60% { transform: translateY(-6px); opacity: 1; } }
+@keyframes pm-pergi { to { transform: translateY(40px); opacity: 0; } }
 @keyframes pm-goyang { 50% { transform: translateY(-5px); } }
 @keyframes pm-kata { from { transform: translateX(16px); opacity: 0; } }
 @media (max-width: 760px) {
-    .pemandu-mini { right: 10px; bottom: calc(12px + var(--tabbar)); gap: 4px; }
-    .pm-nara { width: 56px; height: 56px; }
-    .pm-penuh { left: -18px; width: 92px; }
-    .pemandu-mini.buka .pm-nara { width: 84px; height: 175px; }
-    .pm-kata { width: calc(100vw - 112px); margin-bottom: 80px; font-size: 1rem; }
-    .pm-isi { font-size: 1rem; }
+    .pemandu-mini { right: 10px; bottom: calc(10px + var(--tabbar)); gap: 4px; }
+    .pm-nara { width: 66px; }
+    .pm-kata { width: calc(100vw - 96px); margin-bottom: 56px; padding: 26px 34px 10px 14px; }
+    .pemandu-mini[data-posisi="kanan-atas"] .pm-kata { margin-top: 30px; }
+    .pemandu-mini[data-posisi="kiri-bawah"] { left: 10px; }
+    .pm-isi { min-height: 0; font-size: 0.9375rem; line-height: 1.45; }
+    .pm-peta { margin-top: 4px; font-size: 0.875rem; }
+    .pm-dok { width: 38px; height: 38px; }
+    .pm-dok img { left: -12px; width: 62px; }
 }
 
-/* ── Pindah halaman: tirai kabut yang menyebut ruang tujuan (script/pindah.js) ── */
+/* ── Pindah halaman: tirai kabut yang menyebut ruang tujuan (script/pindah.js) ──
+   Urutannya: tirai menutup di halaman lama → browser pindah halaman → di halaman baru tirai
+   yang sama sudah menutup → tirai membuka. Supaya sambungan di tengahnya tidak berkedip:
+   - font dan gambar Nara di tirai sudah dimuat duluan (<link rel="preload"> di tiap halaman);
+   - di browser yang mendukung View Transitions, gambar terakhir halaman lama ditahan 160 ms
+     di atas halaman baru, lalu diganti sekaligus. Gambar Nara yang baru selesai di-decode
+     sepersekian detik setelah halaman baru muncul jadi tidak sempat berkedip;
+   - tirai baru membuka setelah tahanan itu selesai (--tiba);
+   - lebar tirai memakai 100vw, jadi posisi tulisan tidak bergeser walau satu halaman punya
+     scrollbar dan halaman lain tidak. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: tahan-lama 160ms step-end both; }
+@keyframes tahan-lama { from { opacity: 0; } to { opacity: 1; } }
+:root { --tiba: 240ms; }
 html.pergi::before, html.tiba::before, html.pergi::after, html.tiba::after {
-    position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; text-align: center; pointer-events: none;
+    position: fixed; inset: 0 auto 0 0; z-index: 1000; display: grid; place-content: center; width: 100vw; text-align: center; pointer-events: none;
 }
 html.pergi::before, html.tiba::before {
     content: "MENUJU"; padding-top: 5.5rem;
@@ -334,11 +364,11 @@ html.pergi::after, html.tiba::after {
     text-decoration: underline 4px var(--orange); text-underline-offset: 16px;
 }
 html.pergi-geser::before, html.pergi-geser::after { animation: tirai-tutup 380ms cubic-bezier(0.7, 0, 0.3, 1) both; }
-html.tiba-geser::before, html.tiba-geser::after { animation: tirai-buka 560ms 90ms cubic-bezier(0.6, 0, 0.2, 1) both; }
-html.tiba-geser main { animation: isi-geser 760ms 90ms var(--lift) both; }
+html.tiba-geser::before, html.tiba-geser::after { animation: tirai-buka 560ms var(--tiba) cubic-bezier(0.6, 0, 0.2, 1) both; }
+html.tiba-geser main { animation: isi-geser 700ms var(--tiba) var(--lift) both; }
 html.pergi-peta::before, html.pergi-peta::after { animation: kabut-masuk 420ms ease-in both; }
-html.tiba-peta::before, html.tiba-peta::after { animation: kabut-keluar 640ms 160ms ease-out both; }
-html.tiba-peta main { transform-origin: 50% 30%; animation: isi-dekat 1000ms 100ms var(--lift) both; }
+html.tiba-peta::before, html.tiba-peta::after { animation: kabut-keluar 600ms var(--tiba) ease-out both; }
+html.tiba-peta main { transform-origin: 50% 30%; animation: isi-dekat 900ms var(--tiba) var(--lift) both; }
 @keyframes tirai-tutup {
     from { clip-path: polygon(112% 0, 112% 0, 112% 100%, 100% 100%); }
     to { clip-path: polygon(0 0, 112% 0, 112% 100%, -12% 100%); }
@@ -355,4 +385,5 @@ html.tiba-peta main { transform-origin: 50% 30%; animation: isi-dekat 1000ms 100
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html.pergi::before, html.pergi::after, html.tiba::before, html.tiba::after { display: none; }
+    @view-transition { navigation: none; }
 }

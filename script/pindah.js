@@ -1,5 +1,6 @@
 // Transisi antarhalaman. Sebelum pindah, tirai kabut menutup layar dan menyebut ruang tujuan;
 // di halaman tujuan tirai itu sudah menutup sejak gambar pertama, lalu membuka.
+// Sambungan di antara dua halaman dihaluskan lewat View Transitions (lihat Assets/gnosia.css).
 // Dipasang di <head> supaya tirainya ada sebelum isi halaman tergambar.
 (function () {
     const root = document.documentElement;
@@ -24,15 +25,22 @@
     const halaman = url => decodeURIComponent(url.pathname.split("/").pop());
     const bersihkan = () => root.classList.remove(...KELAS);
 
-    // Datang dari halaman lain lewat transisi: buka tirainya.
+    // Datang dari halaman lain lewat transisi: buka tirainya. Kelasnya baru dilepas setelah
+    // tirai DAN isi halaman selesai bergerak; kalau dilepas di tengah, isi halaman meloncat.
     try {
         const info = JSON.parse(sessionStorage.getItem(KEY) || "null");
         sessionStorage.removeItem(KEY);
         if (info && Date.now() - info.t < 5000 && !diam()) {
             root.dataset.tujuan = info.nama;
             root.classList.add("tiba", info.cara === "peta" ? "tiba-peta" : "tiba-geser");
-            root.addEventListener("animationend", e => { if (e.pseudoElement === "::before") bersihkan(); });
-            setTimeout(bersihkan, 1600);
+            const sisa = new Set(["tirai", "isi"]);
+            const selesai = bagian => { sisa.delete(bagian); if (!sisa.size) bersihkan(); };
+            root.addEventListener("animationend", e => {
+                if (e.target === root && e.pseudoElement === "::before") selesai("tirai");
+                else if (e.target.tagName === "MAIN" && /^isi-/.test(e.animationName)) selesai("isi");
+            });
+            // Cadangan kalau animationend tidak datang (tab di latar, atau halaman tanpa <main>).
+            setTimeout(bersihkan, 2400);
         }
     } catch (e) { /* sessionStorage bisa ditolak di mode privat */ }
 
@@ -45,7 +53,18 @@
         root.classList.remove(...KELAS);
         root.dataset.tujuan = nama;
         root.classList.add("pergi", `pergi-${cara}`);
-        setTimeout(() => { location.href = url.href; }, cara === "peta" ? 420 : 380);
+        // Pindah tepat setelah tirai menutup penuh, supaya tidak ada celah halaman lama yang
+        // sempat terlihat lalu hilang. Timer hanya cadangan.
+        let jalan = false;
+        const pindah = () => { if (!jalan) { jalan = true; location.href = url.href; } };
+        const tutup = e => {
+            if (e.target === root && e.pseudoElement === "::before" && /^(tirai-tutup|kabut-masuk)$/.test(e.animationName)) {
+                root.removeEventListener("animationend", tutup);
+                requestAnimationFrame(pindah);
+            }
+        };
+        root.addEventListener("animationend", tutup);
+        setTimeout(pindah, (cara === "peta" ? 420 : 380) + 200);
     }
 
     window.Pindah = { ke, nama: NAMA };
