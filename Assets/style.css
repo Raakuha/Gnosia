@@ -64,6 +64,7 @@ html, body { overflow-x: clip; }
 html { accent-color: var(--pen); scrollbar-color: var(--field) var(--ground); }
 body { background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; }
 img, svg { display: block; max-width: 100%; }
+svg { height: auto; }
 button, input, textarea, select { color: inherit; font: inherit; }
 button { cursor: pointer; }
 h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
@@ -263,7 +264,7 @@ dialog::backdrop { background: var(--scrim); }
 /* Buku yang dibolak-balik: Uiverse, vinodjangid07/tall-termite-75 */
 .reading { display: grid; justify-items: center; gap: var(--space-5); padding: var(--space-8) 0; text-align: center; }
 .reading-book { position: relative; width: 150px; color: var(--ink); }
-.reading-book svg { width: 100%; }
+.reading-book svg { width: 100%; height: auto; }
 .reading-book .reading-page { position: absolute; inset: 0 0 0 50%; width: 50%; transform-origin: left; animation: paging 1.1s linear infinite; }
 @keyframes paging {
     50% { transform: rotateY(90deg) skewY(-20deg); }

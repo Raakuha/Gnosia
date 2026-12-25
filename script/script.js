@@ -176,11 +176,11 @@ let _lastResult = null;
 // Gambar buku dari Uiverse.io, vinodjangid07/tall-termite-75 (MIT)
 const READING_BOOK = `
   <div class="reading-book" aria-hidden="true">
-    <svg viewBox="0 0 126 75" fill="#fdfdff" stroke="currentColor" stroke-width="5">
+    <svg width="126" height="75" viewBox="0 0 126 75" fill="#fdfdff" stroke="currentColor" stroke-width="5">
       <rect x="2.5" y="2.5" width="121" height="70" rx="7.5"/><path d="M63.5 0v75"/>
       <path stroke-width="4" stroke-linecap="round" d="M25 20h25M101 20H76M16 30h34M110 30H76"/>
     </svg>
-    <svg class="reading-page" viewBox="0 0 65 75" fill="#fff1bf" stroke="currentColor" stroke-width="5">
+    <svg width="65" height="75" class="reading-page" viewBox="0 0 65 75" fill="#fff1bf" stroke="currentColor" stroke-width="5">
       <path d="M2.5 2.5H55a7.5 7.5 0 0 1 7.5 7.5v55a7.5 7.5 0 0 1-7.5 7.5H2.5z"/>
       <path stroke-width="4" stroke-linecap="round" d="M40 20H15M49 30H15"/>
     </svg>
@@ -272,7 +272,7 @@ function renderResult(area, text, data) {
         <button type="button" class="result-toggle" aria-expanded="false" aria-controls="condition-${i}" onclick="toggleCondition(${i})">
           <span class="result-name">${escapeHtml(displayName(p))}</span>
           <span class="result-value">${formatPercent(p.confidence)}</span>
-          <svg class="result-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          <svg width="24" height="24" class="result-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
           <span class="result-bar" aria-hidden="true"><span style="width: ${Math.min(Number(p.confidence), 100)}%"></span></span>
         </button>
       </h3>
