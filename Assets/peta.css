@@ -1,7 +1,7 @@
 /* Peta kapal 3D (peta.html, script/peta.js) */
 .peta {
     position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 410px);
-    height: max(620px, 100svh); overflow: hidden;
+    height: max(520px, 100svh); overflow: hidden;
     background: #03050a;
     /* Peta dipakai dengan klik, bukan untuk disalin: jangan sampai muncul sorotan biru */
     -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
@@ -34,6 +34,9 @@
 .pemandu-kata { margin-bottom: 34px; padding-right: 26px; clip-path: polygon(14px 0, calc(100% - 10px) 0, calc(100% - 10px) calc(100% - 36px), 100% calc(100% - 28px), calc(100% - 10px) calc(100% - 20px), calc(100% - 10px) 100%, 0 100%, 0 14px); }
 
 .peta-daftar { display: grid; gap: 8px; list-style: none; }
+.peta-kaki { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(183, 220, 222, 0.25); color: var(--fog); font-family: var(--font-read); font-size: 0.8125rem; line-height: 1.55; letter-spacing: 0; }
+.peta-kaki p + p { margin-top: 4px; color: var(--fog-dim); }
+.peta-kaki a { color: var(--signal); }
 .peta-daftar a {
     position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 7px 16px 8px 22px;
     background: var(--scan), var(--panel); color: var(--white); text-decoration: none; border-left: 6px solid var(--mark, var(--teal-mid));
