@@ -1,0 +1,136 @@
+id,text,jenis,asal,metode
+bg-latih-0001,halo,sapaan,sintetis,tulisan_langsung
+bg-latih-0002,hai,sapaan,sintetis,tulisan_langsung
+bg-latih-0003,hi,sapaan,sintetis,tulisan_langsung
+bg-latih-0004,pagi,sapaan,sintetis,tulisan_langsung
+bg-latih-0005,selamat pagi,sapaan,sintetis,tulisan_langsung
+bg-latih-0006,selamat siang dok,sapaan,sintetis,tulisan_langsung
+bg-latih-0007,malam kak,sapaan,sintetis,tulisan_langsung
+bg-latih-0008,assalamualaikum,sapaan,sintetis,tulisan_langsung
+bg-latih-0009,permisi,sapaan,sintetis,tulisan_langsung
+bg-latih-0010,halo gnosia,sapaan,sintetis,tulisan_langsung
+bg-latih-0011,"hai dok, apa kabar?",sapaan,sintetis,tulisan_langsung
+bg-latih-0012,tes,sapaan,sintetis,tulisan_langsung
+bg-latih-0013,tes tes 123,sapaan,sintetis,tulisan_langsung
+bg-latih-0014,p,sapaan,sintetis,tulisan_langsung
+bg-latih-0015,halo ada orang?,sapaan,sintetis,tulisan_langsung
+bg-latih-0016,"selamat sore, mau tanya",sapaan,sintetis,tulisan_langsung
+bg-latih-0017,hey,sapaan,sintetis,tulisan_langsung
+bg-latih-0018,halo min,sapaan,sintetis,tulisan_langsung
+bg-latih-0019,salam kenal ya,sapaan,sintetis,tulisan_langsung
+bg-latih-0020,"hai, ini dokter beneran?",sapaan,sintetis,tulisan_langsung
+bg-latih-0021,makasih ya,basa_basi,sintetis,tulisan_langsung
+bg-latih-0022,terima kasih banyak dok,basa_basi,sintetis,tulisan_langsung
+bg-latih-0023,oke siap,basa_basi,sintetis,tulisan_langsung
+bg-latih-0024,ok,basa_basi,sintetis,tulisan_langsung
+bg-latih-0025,iya,basa_basi,sintetis,tulisan_langsung
+bg-latih-0026,nggak jadi deh,basa_basi,sintetis,tulisan_langsung
+bg-latih-0027,sip mantap,basa_basi,sintetis,tulisan_langsung
+bg-latih-0028,"baik, nanti saya coba",basa_basi,sintetis,tulisan_langsung
+bg-latih-0029,wkwk,basa_basi,sintetis,tulisan_langsung
+bg-latih-0030,hahaha lucu,basa_basi,sintetis,tulisan_langsung
+bg-latih-0031,bye,basa_basi,sintetis,tulisan_langsung
+bg-latih-0032,sampai jumpa,basa_basi,sintetis,tulisan_langsung
+bg-latih-0033,bagus aplikasinya,basa_basi,sintetis,tulisan_langsung
+bg-latih-0034,mantap jiwa,basa_basi,sintetis,tulisan_langsung
+bg-latih-0035,nggak apa-apa kok,basa_basi,sintetis,tulisan_langsung
+bg-latih-0036,ya sudah kalau begitu,basa_basi,sintetis,tulisan_langsung
+bg-latih-0037,cara pakai aplikasi ini gimana?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0038,kamu siapa?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0039,ini gratis atau bayar?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0040,data saya aman tidak di sini?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0041,bagaimana cara ganti password?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0042,kenapa saya tidak bisa login?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0043,kamu robot ya?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0044,fitur apa saja yang ada di sini?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0045,bisa chat sama dokter asli nggak?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0046,seberapa akurat hasilnya?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0047,siapa yang bikin website ini?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0048,riwayat saya ada di mana?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0049,cara hapus akun bagaimana?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0050,bisa dipakai di HP nggak?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0051,pesanan vitamin saya kapan sampai?,soal_aplikasi,sintetis,tulisan_langsung
+bg-latih-0052,cuaca hari ini cerah banget,obrolan,sintetis,tulisan_langsung
+bg-latih-0053,aku baru beli sepatu baru,obrolan,sintetis,tulisan_langsung
+bg-latih-0054,besok ada ujian matematika,obrolan,sintetis,tulisan_langsung
+bg-latih-0055,timnas main jam berapa ya,obrolan,sintetis,tulisan_langsung
+bg-latih-0056,tadi macet parah di jalan tol,obrolan,sintetis,tulisan_langsung
+bg-latih-0057,lagi nonton drama korea nih,obrolan,sintetis,tulisan_langsung
+bg-latih-0058,kucingku lucu banget,obrolan,sintetis,tulisan_langsung
+bg-latih-0059,resep nasi goreng yang enak apa ya,obrolan,sintetis,tulisan_langsung
+bg-latih-0060,weekend enaknya ke mana,obrolan,sintetis,tulisan_langsung
+bg-latih-0061,aku lagi belajar masak rendang,obrolan,sintetis,tulisan_langsung
+bg-latih-0062,tolong buatkan puisi tentang hujan,obrolan,sintetis,tulisan_langsung
+bg-latih-0063,berapa 25 dikali 4?,obrolan,sintetis,tulisan_langsung
+bg-latih-0064,ibu kota australia apa?,obrolan,sintetis,tulisan_langsung
+bg-latih-0065,harga emas hari ini berapa,obrolan,sintetis,tulisan_langsung
+bg-latih-0066,film bagus di bioskop apa ya,obrolan,sintetis,tulisan_langsung
+bg-latih-0067,aku mau cari kerja di Jakarta,obrolan,sintetis,tulisan_langsung
+bg-latih-0068,laptopku rusak kena air,obrolan,sintetis,tulisan_langsung
+bg-latih-0069,motor saya mogok tadi pagi,obrolan,sintetis,tulisan_langsung
+bg-latih-0070,lagu ini enak didengar,obrolan,sintetis,tulisan_langsung
+bg-latih-0071,lagi nunggu teman di kafe,obrolan,sintetis,tulisan_langsung
+bg-latih-0072,aku lagi berantem sama pacar,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0073,kesel banget sama bos di kantor,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0074,aku kangen rumah,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0075,lagi sedih karena nilai jelek,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0076,aku habis diputusin,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0077,tugas kuliah numpuk banget,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0078,aku bingung pilih jurusan,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0079,teman-teman menjauh dariku,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0080,aku senang banget hari ini,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0081,lagi galau mikirin masa depan,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0082,"gaji belum turun, pusing mikirin cicilan",curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0083,orang tua maksa aku nikah,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0084,aku merasa nggak dihargai di rumah,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0085,deg-degan mau sidang skripsi besok,curhat_emosi,sintetis,tulisan_langsung
+bg-latih-0086,aku nggak enak badan,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0087,saya sakit,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0088,badan rasanya aneh,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0089,lagi kurang fit,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0090,kayaknya aku mau sakit,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0091,sakit nih,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0092,rasanya nggak nyaman aja,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0093,saya merasa kurang sehat,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0094,badanku lagi drop,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0095,ada yang salah sama tubuhku,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0096,dok saya sakit apa ya?,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0097,aku kenapa ya dok,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0098,tolong periksa saya,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0099,sudah beberapa hari kurang sehat,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0100,capek,terlalu_samar,sintetis,tulisan_langsung
+bg-latih-0101,apa itu diabetes?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0102,jelaskan tentang hipertensi,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0103,makanan apa yang bagus untuk jantung?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0104,berapa tensi yang normal?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0105,vaksin hepatitis di mana ya?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0106,TBC itu menular lewat apa?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0107,cara mencegah demam berdarah bagaimana?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0108,manfaat minum air putih apa saja,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0109,berapa jam tidur yang ideal?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0110,beda flu dan covid apa?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0111,rumah sakit terdekat di mana?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0112,BPJS bisa buat cek darah?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0113,olahraga yang cocok untuk pemula apa,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0114,kolesterol normal berapa,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0115,apakah asma bisa sembuh?,tanya_umum,sintetis,tulisan_langsung
+bg-latih-0116,"aku sehat kok, cuma iseng",sehat,sintetis,tulisan_langsung
+bg-latih-0117,nggak ada keluhan apa-apa,sehat,sintetis,tulisan_langsung
+bg-latih-0118,badan saya baik-baik saja,sehat,sintetis,tulisan_langsung
+bg-latih-0119,"sudah sembuh, makasih",sehat,sintetis,tulisan_langsung
+bg-latih-0120,cuma mau coba aplikasinya,sehat,sintetis,tulisan_langsung
+bg-latih-0121,saya tidak sakit,sehat,sintetis,tulisan_langsung
+bg-latih-0122,semua normal kata dokter,sehat,sintetis,tulisan_langsung
+bg-latih-0123,lagi fit banget habis olahraga,sehat,sintetis,tulisan_langsung
+bg-latih-0124,"tidak demam, tidak batuk, tidak pusing",sehat,sintetis,tulisan_langsung
+bg-latih-0125,kemarin sakit tapi sekarang sudah pulih total,sehat,sintetis,tulisan_langsung
+bg-latih-0126,asdfghjkl,acak,sintetis,tulisan_langsung
+bg-latih-0127,qwerty,acak,sintetis,tulisan_langsung
+bg-latih-0128,aaaaaaa,acak,sintetis,tulisan_langsung
+bg-latih-0129,12345,acak,sintetis,tulisan_langsung
+bg-latih-0130,???,acak,sintetis,tulisan_langsung
+bg-latih-0131,blablabla,acak,sintetis,tulisan_langsung
+bg-latih-0132,lorem ipsum dolor sit amet,acak,sintetis,tulisan_langsung
+bg-latih-0133,xixixi,acak,sintetis,tulisan_langsung
+bg-latih-0134,hmmmm,acak,sintetis,tulisan_langsung
+bg-latih-0135,zzzz,acak,sintetis,tulisan_langsung

@@ -1,0 +1,154 @@
+# Data latih kelas "bukan gejala", ditulis langsung. "## <jenis>" membuka satu jenis.
+
+## sapaan
+halo
+hai
+hi
+pagi
+selamat pagi
+selamat siang dok
+malam kak
+assalamualaikum
+permisi
+halo gnosia
+hai dok, apa kabar?
+tes
+tes tes 123
+p
+halo ada orang?
+selamat sore, mau tanya
+hey
+halo min
+salam kenal ya
+hai, ini dokter beneran?
+
+## basa_basi
+makasih ya
+terima kasih banyak dok
+oke siap
+ok
+iya
+nggak jadi deh
+sip mantap
+baik, nanti saya coba
+wkwk
+hahaha lucu
+bye
+sampai jumpa
+bagus aplikasinya
+mantap jiwa
+nggak apa-apa kok
+ya sudah kalau begitu
+
+## soal_aplikasi
+cara pakai aplikasi ini gimana?
+kamu siapa?
+ini gratis atau bayar?
+data saya aman tidak di sini?
+bagaimana cara ganti password?
+kenapa saya tidak bisa login?
+kamu robot ya?
+fitur apa saja yang ada di sini?
+bisa chat sama dokter asli nggak?
+seberapa akurat hasilnya?
+siapa yang bikin website ini?
+riwayat saya ada di mana?
+cara hapus akun bagaimana?
+bisa dipakai di HP nggak?
+pesanan vitamin saya kapan sampai?
+
+## obrolan
+cuaca hari ini cerah banget
+aku baru beli sepatu baru
+besok ada ujian matematika
+timnas main jam berapa ya
+tadi macet parah di jalan tol
+lagi nonton drama korea nih
+kucingku lucu banget
+resep nasi goreng yang enak apa ya
+weekend enaknya ke mana
+aku lagi belajar masak rendang
+tolong buatkan puisi tentang hujan
+berapa 25 dikali 4?
+ibu kota australia apa?
+harga emas hari ini berapa
+film bagus di bioskop apa ya
+aku mau cari kerja di Jakarta
+laptopku rusak kena air
+motor saya mogok tadi pagi
+lagu ini enak didengar
+lagi nunggu teman di kafe
+
+## curhat_emosi
+aku lagi berantem sama pacar
+kesel banget sama bos di kantor
+aku kangen rumah
+lagi sedih karena nilai jelek
+aku habis diputusin
+tugas kuliah numpuk banget
+aku bingung pilih jurusan
+teman-teman menjauh dariku
+aku senang banget hari ini
+lagi galau mikirin masa depan
+gaji belum turun, pusing mikirin cicilan
+orang tua maksa aku nikah
+aku merasa nggak dihargai di rumah
+deg-degan mau sidang skripsi besok
+
+## terlalu_samar
+aku nggak enak badan
+saya sakit
+badan rasanya aneh
+lagi kurang fit
+kayaknya aku mau sakit
+sakit nih
+rasanya nggak nyaman aja
+saya merasa kurang sehat
+badanku lagi drop
+ada yang salah sama tubuhku
+dok saya sakit apa ya?
+aku kenapa ya dok
+tolong periksa saya
+sudah beberapa hari kurang sehat
+capek
+
+## tanya_umum
+apa itu diabetes?
+jelaskan tentang hipertensi
+makanan apa yang bagus untuk jantung?
+berapa tensi yang normal?
+vaksin hepatitis di mana ya?
+TBC itu menular lewat apa?
+cara mencegah demam berdarah bagaimana?
+manfaat minum air putih apa saja
+berapa jam tidur yang ideal?
+beda flu dan covid apa?
+rumah sakit terdekat di mana?
+BPJS bisa buat cek darah?
+olahraga yang cocok untuk pemula apa
+kolesterol normal berapa
+apakah asma bisa sembuh?
+
+## sehat
+aku sehat kok, cuma iseng
+nggak ada keluhan apa-apa
+badan saya baik-baik saja
+sudah sembuh, makasih
+cuma mau coba aplikasinya
+saya tidak sakit
+semua normal kata dokter
+lagi fit banget habis olahraga
+tidak demam, tidak batuk, tidak pusing
+kemarin sakit tapi sekarang sudah pulih total
+
+## acak
+asdfghjkl
+qwerty
+aaaaaaa
+12345
+???
+blablabla
+lorem ipsum dolor sit amet
+xixixi
+hmmmm
+zzzz
