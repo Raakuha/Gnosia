@@ -5,42 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Meditasi 10 menit | Gnosia Gfit</title>
     <meta name="description" content="Meditasi 10 menit untuk pemula dengan timer di tiap tahap.">
-    <link rel="stylesheet" href="Assets/style.css?v=20261225b">
-    <style>
-        .steps { counter-reset: step; margin-top: var(--space-6); }
-        .steps > li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 300px; align-items: start; gap: var(--space-5); counter-increment: step; padding-block: var(--space-5); }
-        .steps > li::before { content: counter(step); font-family: var(--font-display); font-size: 5rem; line-height: 0.8; }
-        .steps img { width: 100%; height: 190px; border: var(--stroke); border-radius: var(--radius); object-fit: cover; }
-        .steps h3 { font-size: 1.375rem; }
-        .steps p { margin-top: var(--space-2); }
-        .facts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
-        .facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-        .facts dd { padding: var(--space-1) var(--space-3); border: var(--stroke); border-radius: 4px; background: var(--paper); font-weight: 700; font-size: var(--text-small); }
-        .facts div:first-child dd { background: var(--cover); }
-        @media (max-width: 760px) {
-            .steps > li { grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-3); }
-            .steps > li::before { font-size: 3.5rem; }
-            .steps img { grid-column: 1 / -1; grid-row: 1; height: 200px; }
-        }
-        .timer { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: var(--space-8); }
-        .timer-face { position: relative; }
-        .timer-face svg { width: 100%; transform: rotate(-90deg); }
-        .ring-edge { fill: var(--leaf-soft); stroke: var(--ink); stroke-width: 2; }
-        .ring-inner { fill: var(--paper); }
-        .ring-progress { fill: none; stroke: var(--cover); stroke-width: 12; }
-        .timer-display { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-weight: 700; }
-        .timer-digits { font-family: var(--font-display); font-size: 5.5rem; font-variant-numeric: tabular-nums; line-height: 0.9; }
-        .timer-phases { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0 var(--space-4); }
-        .phase-chip { padding: var(--space-1) var(--space-3); border: var(--stroke); border-radius: 4px; font-size: var(--text-small); font-weight: 700; }
-        .phase-chip.active { background: var(--cover); }
-        .timer-phase { font-weight: 700; }
-        .timer-desc { min-height: 4.8em; }
-        .timer-controls { display: flex; margin-top: var(--space-4); flex-wrap: wrap; gap: var(--space-3); }
-        @media (max-width: 860px) {
-            .timer { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-            .timer-face { width: min(300px, 100%); margin-inline: auto; }
-        }
-    </style>
+    <link rel="stylesheet" href="Assets/gnosia.css?v=7">
+    <link rel="stylesheet" href="Assets/halaman.css?v=2">
     <script>
         if (!localStorage.getItem("isLoggedIn")) {
             window.location.href = "loqin.html";
@@ -51,23 +17,24 @@
     <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
         <nav class="nav-links" aria-label="Menu utama">
-            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
-            <a href="gfit.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
-            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
-            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5h2.500v7H22v7h-2.500v-3h-15v3H2zM6 7.500h5V11H6zM12.500 8H19a3 3 0 0 1 3 3h-9.500z"/></svg>Beranda</a>
+            <a href="gfit.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9.500h2.500V7H8v3.500h8V7h4.500v2.500H23v5h-2.500V17H16v-3.500H8V17H3.500v-2.500H1z"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 2h8v3.500h-1.500V9L19 13v9H5v-9l4.500-4V5.500H8zm3 11v2H9v2.500h2v2h2.500v-2h2V15h-2v-2z" fill-rule="evenodd"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h20v13H11l-6 5.500V16H2zm4 4v2h12V7zm0 4v2h8v-2z" fill-rule="evenodd"/></svg>Chat</a>
         </nav>
         <div class="nav-account nav-guest" hidden>
-            <a href="loqin.html" class="btn btn-small">Masuk</a>
-            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
+            <a href="loqin.html" class="act act-small">Masuk</a>
+            <a href="register.html" class="act act-main act-small nav-join">Daftar</a>
         </div>
         <div class="nav-account nav-user" hidden>
-            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
+            <a href="profile.html" class="act act-small" title="Profil"><span class="nav-greeting">Profil</span></a>
         </div>
     </header>
-    <script src="script/nav.js?v=20261225b"></script>
+    <script src="script/nav.js?v=20261225c"></script>
 
     <main>
         <header class="cover">
+            <p class="ghost" aria-hidden="true">Meditate</p>
             <div class="label"><div class="label-in">
                 <h1>Meditasi 10 menit</h1>
                 <p>Cara sederhana menenangkan pikiran dan mengembalikan fokus.</p>
@@ -99,8 +66,8 @@
                 <p class="timer-phase" id="timerPhase">Tahap 1 dari 4</p>
                 <p class="timer-desc" id="timerDesc"></p>
                 <div class="timer-controls">
-                    <button type="button" class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()">Mulai</button>
-                    <button type="button" class="btn" id="timerResetBtn" onclick="resetTimer()">Ulang dari awal</button>
+                    <button type="button" class="act act-main" id="timerStartBtn" onclick="toggleTimer()">Mulai</button>
+                    <button type="button" class="act" id="timerResetBtn" onclick="resetTimer()">Ulang dari awal</button>
                 </div>
             </div>
         </section>
@@ -173,7 +140,7 @@
         <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
-    <script src="script/script.js?v=20261225b"></script>
+    <script src="script/script.js?v=20261225e"></script>
     <script>
         /* ── Timer ── */
         const PHASES = [

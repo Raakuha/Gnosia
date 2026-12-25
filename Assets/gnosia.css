@@ -98,6 +98,13 @@ a { color: inherit; text-underline-offset: 3px; }
 .nav-link[aria-current="page"]::before { content: ""; position: absolute; top: calc(50% - 7px); left: 5px; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--signal); }
 .nav-account { display: flex; align-items: center; gap: 18px; margin-left: auto; }
 .nav-greeting { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1080px) {
+    .site-nav { gap: 14px; }
+    .logo { width: 128px; }
+    .nav-link { padding: 0 10px 0 22px; }
+    .nav-account { gap: 10px; }
+    .nav-greeting { max-width: 84px; }
+}
 
 /* ── Adegan percakapan ── */
 .scene { position: relative; display: grid; align-items: end; min-height: max(660px, calc(100svh - 64px)); overflow: hidden; background: var(--space) url('gnosia/ruang-medis.webp') 50% 47% / cover; }
@@ -253,6 +260,9 @@ dialog::backdrop { background: rgba(15, 22, 30, 0.75); }
 }
 
 @media (max-width: 760px) {
+    .logo { width: 136px; }
+    .nav-account .act { padding-inline: 12px; }
+    .nav-greeting { max-width: 104px; }
     :root { --tabbar: calc(64px + env(safe-area-inset-bottom)); }
     .site-nav { min-height: 58px; }
     .nav-links { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--tabbar); padding-bottom: env(safe-area-inset-bottom); border-top: 2px solid var(--teal-mid); background: var(--space); }

@@ -5,20 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Isi piring seimbang | Gnosia Gfit</title>
     <meta name="description" content="Cara membagi isi piring supaya gizinya seimbang, dengan contoh menu satu hari.">
-    <link rel="stylesheet" href="Assets/style.css?v=20261225b">
-    <style>
-        .plate { display: grid; grid-template: 1fr 1fr / 1fr 1fr; width: min(280px, 100%); aspect-ratio: 1; margin-top: var(--space-5); border: 10px solid var(--paper); border-radius: 50%; outline: var(--stroke); font-weight: 700; overflow: hidden; }
-        .plate span { display: grid; place-items: center; }
-        .plate-veg { grid-row: 1 / 3; background: var(--leaf-cover); border-right: var(--stroke); }
-        .plate-pro { background: var(--coral-cover); border-bottom: var(--stroke); }
-        .plate-carb { background: var(--sun); }
-        .meals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
-        .meal img { width: 100%; height: 230px; margin-bottom: var(--space-4); border: var(--stroke); border-radius: var(--radius); object-fit: cover; }
-        .meal h3 span { display: block; color: var(--muted); font-size: var(--text-body); font-weight: 700; }
-        .meal p { margin-top: var(--space-2); }
-        .meal-facts { font-weight: 700; font-variant-numeric: tabular-nums; }
-        @media (max-width: 860px) { .meals { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); } }
-    </style>
+    <link rel="stylesheet" href="Assets/gnosia.css?v=7">
+    <link rel="stylesheet" href="Assets/halaman.css?v=2">
     <script>
         if (!localStorage.getItem("isLoggedIn")) {
             window.location.href = "loqin.html";
@@ -29,23 +17,24 @@
     <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
         <nav class="nav-links" aria-label="Menu utama">
-            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
-            <a href="gfit.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
-            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
-            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5h2.500v7H22v7h-2.500v-3h-15v3H2zM6 7.500h5V11H6zM12.500 8H19a3 3 0 0 1 3 3h-9.500z"/></svg>Beranda</a>
+            <a href="gfit.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9.500h2.500V7H8v3.500h8V7h4.500v2.500H23v5h-2.500V17H16v-3.500H8V17H3.500v-2.500H1z"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 2h8v3.500h-1.500V9L19 13v9H5v-9l4.500-4V5.500H8zm3 11v2H9v2.500h2v2h2.500v-2h2V15h-2v-2z" fill-rule="evenodd"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h20v13H11l-6 5.500V16H2zm4 4v2h12V7zm0 4v2h8v-2z" fill-rule="evenodd"/></svg>Chat</a>
         </nav>
         <div class="nav-account nav-guest" hidden>
-            <a href="loqin.html" class="btn btn-small">Masuk</a>
-            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
+            <a href="loqin.html" class="act act-small">Masuk</a>
+            <a href="register.html" class="act act-main act-small nav-join">Daftar</a>
         </div>
         <div class="nav-account nav-user" hidden>
-            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
+            <a href="profile.html" class="act act-small" title="Profil"><span class="nav-greeting">Profil</span></a>
         </div>
     </header>
-    <script src="script/nav.js?v=20261225b"></script>
+    <script src="script/nav.js?v=20261225c"></script>
 
     <main>
         <header class="cover">
+            <p class="ghost" aria-hidden="true">Ration</p>
             <div class="label"><div class="label-in">
                 <h1>Isi piring seimbang</h1>
                 <p>Makan cukup dan beragam supaya tenagamu stabil sampai malam.</p>
@@ -100,6 +89,6 @@
         <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
-    <script src="script/script.js?v=20261225b"></script>
+    <script src="script/script.js?v=20261225e"></script>
 </body>
 </html>

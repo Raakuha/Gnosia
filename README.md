@@ -204,7 +204,7 @@ python web_server.py
 
 `web_server.py` menyajikan halaman seperti `python -m http.server`, tetapi meminta browser selalu memeriksa versi terbaru.
 
-> Kalau mengubah `Assets/style.css`, `script/script.js`, atau `script/nav.js`, naikkan juga angka `?v=` pada tautannya di semua halaman HTML. Dengan begitu browser tidak memakai file lama.
+> Kalau mengubah `Assets/gnosia.css`, `Assets/halaman.css`, file di `script/`, atau gambar Nara, naikkan juga angka `?v=` pada tautannya di semua halaman HTML. Dengan begitu browser tidak memakai file lama.
 
 ### 5. Akses Aplikasi
 Buka browser dan arahkan ke:
@@ -228,7 +228,10 @@ Pengaturan disimpan di `~/.gnosia/email.ini`, di luar folder project. Jangan per
 ```
 GNOSIA_PROJECT/
 ├── Assets/
-│   └── style.css               # Global stylesheet
+│   ├── gnosia.css              # Gaya Gnosia bersama dan Beranda
+│   ├── halaman.css             # Gaya Gnosia untuk halaman lain
+│   ├── fonts/                  # Huruf (lisensi OFL)
+│   └── gnosia/                 # Nara, latar kapal, logo (sumber di SUMBER.md)
 ├── models/
 │   ├── tfidf_vectorizer.pkl     # TF-IDF vectorizer
 │   ├── lr_tfidf.pkl             # Model Logistic Regression + TF-IDF (model utama)

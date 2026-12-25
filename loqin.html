@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Masuk | Gnosia</title>
     <meta name="description" content="Masuk ke akun Gnosia.">
-    <link rel="stylesheet" href="Assets/style.css?v=20261225b">
+    <link rel="stylesheet" href="Assets/gnosia.css?v=7">
+    <link rel="stylesheet" href="Assets/halaman.css?v=2">
 </head>
 <body class="auth-page">
     <main class="auth">
         <div class="auth-cover">
+            <p class="ghost" aria-hidden="true">Boarding</p>
             <a href="index.html" class="logo">Gnosia</a>
             <div class="label"><div class="label-in">
                 <h1>Buku curhat kesehatanmu</h1>
@@ -35,14 +37,14 @@
                             <button type="button" id="eyeBtn" onclick="togglePassword()">Lihat</button>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-wide">Masuk</button>
+                    <button type="submit" class="act act-main act-wide">Masuk</button>
                 </form>
                 <p class="auth-note"><a href="forgot-password.html">Lupa password?</a></p>
             </div>
         </div>
     </main>
 
-    <script src="script/script.js?v=20261225b"></script>
+    <script src="script/script.js?v=20261225e"></script>
     <script>
         // Tampilkan pemberitahuan kalau pengguna datang dari halaman yang butuh akun
         document.getElementById("redirectAlert").hidden = !localStorage.getItem("redirectAfterLogin");
