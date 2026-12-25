@@ -4,500 +4,335 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Health Store | Gnosia</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Browse medicines, vitamins and supplements in the Gnosia Health Store.">
     <link rel="stylesheet" href="Assets/style.css">
     <style>
-        body.health-store-page {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(160deg, #eef2ff 0%, #f8fafc 45%, #f1f5f9 100%);
-            min-height: 100vh;
-        }
-        .health-store-page * { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .hs-hero { text-align: center; padding: 56px 8% 48px; }
-        .hs-hero h1 {
-            font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800;
-            background: linear-gradient(135deg, #312e81 0%, #4f46e5 50%, #6366f1 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text; margin-bottom: 28px; letter-spacing: -0.02em;
-        }
-        .hs-search-wrap {
-            display: flex; justify-content: center; align-items: stretch; gap: 12px;
-            max-width: 560px; margin: 0 auto; padding: 10px;
-            background: rgba(255,255,255,0.65); backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.8);
-            border-radius: 16px; box-shadow: 0 8px 32px rgba(79,70,229,0.12), 0 2px 8px rgba(15,23,42,0.06);
-        }
-        .hs-search-wrap input {
-            flex: 1; border: none; outline: none; padding: 14px 18px; font-size: 1rem;
-            border-radius: 12px; background: rgba(255,255,255,0.9); color: var(--text-dark);
-        }
-        .hs-search-wrap input::placeholder { color: #94a3b8; }
-        .hs-search-btn {
-            padding: 14px 28px; border: none; border-radius: 12px; font-weight: 700;
-            font-size: 0.95rem; color: #fff; cursor: pointer;
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-            box-shadow: 0 4px 14px rgba(79,70,229,0.35);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .hs-search-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,70,229,0.45); }
-        .hs-main { padding: 20px 8% 64px; }
-        .hs-category { margin-bottom: 56px; }
-        .hs-category-title {
-            font-size: 1.5rem; font-weight: 700; color: #1e1b4b; margin-bottom: 24px;
-            padding-bottom: 12px; border-bottom: 2px solid rgba(99,102,241,0.2);
-            display: flex; align-items: center; gap: 10px;
-        }
-        .hs-category-title::before {
-            content: ''; width: 4px; height: 24px;
-            background: linear-gradient(180deg, #4f46e5, #818cf8); border-radius: 4px;
-        }
-        .hs-product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        .hs-product-card {
-            background: rgba(255,255,255,0.72); backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.9);
-            border-radius: 20px; padding: 20px;
-            box-shadow: 0 10px 40px -8px rgba(79,70,229,0.1), 0 4px 12px rgba(15,23,42,0.05);
-            transition: transform 0.35s ease, box-shadow 0.35s ease; text-align: left; position: relative;
-        }
-        .hs-product-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 48px -12px rgba(79,70,229,0.18), 0 8px 20px rgba(15,23,42,0.08);
-        }
-        .hs-badge {
-            display: inline-block; font-size: 0.7rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 12px;
-            border-radius: 8px; margin-bottom: 12px;
-            background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: #4338ca;
-            border: 1px solid rgba(99,102,241,0.25);
-        }
-        .hs-badge--seller { background: linear-gradient(135deg,#fef3c7,#fde68a); color:#b45309; border-color:rgba(245,158,11,0.3); }
-        .hs-badge--new   { background: linear-gradient(135deg,#d1fae5,#a7f3d0); color:#047857; border-color:rgba(16,185,129,0.3); }
-        .hs-badge--rec   { background: linear-gradient(135deg,#ede9fe,#ddd6fe); color:#5b21b6; border-color:rgba(139,92,246,0.3); }
-        .hs-product-card h3 { font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; line-height: 1.35; }
-        .hs-product-desc { font-size: 0.85rem; color: #64748b; line-height: 1.5; margin-bottom: 16px; min-height: 2.6em; }
-        .hs-product-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .hs-price { font-size: 1.15rem; font-weight: 800; color: #4f46e5; }
-        .btn-more-info {
-            padding: 10px 18px; border: none; border-radius: 10px; font-weight: 700;
-            font-size: 0.8rem; color: #4f46e5; cursor: pointer;
-            background: transparent;
-            border: 2px solid #4f46e5;
-            transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), background 0.2s ease, color 0.2s ease;
-        }
-        .btn-more-info:hover  { background: #4f46e5; color: #fff; transform: scale(1.05); }
-        .btn-more-info:active { transform: scale(0.97); }
-        .hs-why {
-            padding: 72px 8%; background: rgba(255,255,255,0.5); backdrop-filter: blur(8px);
-            border-top: 1px solid rgba(99,102,241,0.12); border-bottom: 1px solid rgba(99,102,241,0.12);
-        }
-        .hs-why-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; max-width: 1200px; margin: 0 auto; }
-        .hs-why-copy h2 { font-size: clamp(1.75rem,3vw,2.25rem); font-weight: 800; color: #1e1b4b; margin-bottom: 16px; line-height: 1.25; }
-        .hs-why-copy p   { color: #64748b; font-size: 1rem; line-height: 1.7; max-width: 420px; }
-        .hs-feature-stack { display: flex; flex-direction: column; gap: 16px; }
-        .hs-feature-card {
-            display: flex; align-items: flex-start; gap: 16px; padding: 22px 24px;
-            background: rgba(255,255,255,0.75); backdrop-filter: blur(14px);
-            border: 1px solid rgba(255,255,255,0.95); border-radius: 16px;
-            box-shadow: 0 8px 28px rgba(79,70,229,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .hs-feature-card:hover { transform: translateX(6px); box-shadow: 0 12px 36px rgba(79,70,229,0.12); }
-        .hs-feature-icon {
-            flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center;
-            justify-content: center; font-size: 1.25rem;
-            background: linear-gradient(135deg,#eef2ff,#e0e7ff); border-radius: 12px;
-            border: 1px solid rgba(99,102,241,0.2);
-        }
-        .hs-feature-card h3 { font-size: 1rem; font-weight: 700; color: #1e1b4b; margin-bottom: 4px; }
-        .hs-feature-card p  { font-size: 0.85rem; color: #64748b; line-height: 1.5; }
-        .hs-platform-footer {
-            background: linear-gradient(160deg, #1e3a8a 0%, #1d4ed8 40%, #2563eb 100%);
-            color: #e0e7ff; padding: 48px 8% 28px;
-        }
-        .hs-footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3,1fr); gap: 40px; max-width: 1200px; margin: 0 auto 36px; }
-        .hs-footer-brand .logo-text { font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 12px; display: block; }
-        .hs-footer-brand p { font-size: 0.9rem; line-height: 1.6; color: #bfdbfe; max-width: 280px; }
-        .hs-footer-col h4 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #93c5fd; margin-bottom: 16px; }
-        .hs-footer-col ul { list-style: none; }
-        .hs-footer-col li { margin-bottom: 10px; }
-        .hs-footer-col a { color: #dbeafe; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s ease; }
-        .hs-footer-col a:hover { color: #fff; }
-        .hs-footer-bottom { text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.85rem; color: #93c5fd; }
-        @media (max-width: 1024px) {
-            .hs-product-grid { grid-template-columns: repeat(2,1fr); }
-        }
-        @media (max-width: 768px) {
-            .hs-product-grid { grid-template-columns: 1fr; }
-            .hs-why-inner    { grid-template-columns: 1fr; }
-            .hs-search-wrap  { flex-direction: column; }
+        .store-intro form { max-width: 560px; margin-top: var(--space-5); }
+        .store-intro label { color: var(--muted); }
+        .store-search { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+        .hs-category { margin-top: var(--space-8); }
+        .hs-category:first-of-type { margin-top: 0; }
+        .hs-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-5); }
+        .hs-product-card { display: flex; flex-direction: column; align-items: flex-start; padding: var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
+        .product-img { width: 100%; height: 220px; margin-bottom: var(--space-4); object-fit: contain; mix-blend-mode: multiply; }
+        .hs-product-card .tag { margin-top: var(--space-2); }
+        .hs-product-desc { margin: var(--space-3) 0 var(--space-4); color: var(--muted); }
+        .hs-product-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; margin-top: auto; }
+        .hs-price { font-size: var(--text-lead); font-weight: 600; font-variant-numeric: tabular-nums; }
+        .product-head { position: sticky; top: 0; padding: var(--space-5) var(--space-5) var(--space-4); background: var(--surface); border-bottom: 1px solid var(--line); }
+        .product-head .tag { margin-top: var(--space-2); }
+        .product-info { display: grid; gap: var(--space-4); padding: var(--space-5); }
+        .product-info dt { font-weight: 600; }
+        .product-info dd { overflow-wrap: break-word; }
+        .product-note { padding: 0 var(--space-5) var(--space-5); color: var(--muted); font-size: var(--text-small); }
+        @media (max-width: 1000px) { .hs-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) {
+            .hs-product-grid { grid-template-columns: minmax(0, 1fr); }
+            .hs-category { margin-top: var(--space-7); }
         }
     </style>
 </head>
-
-
-
-<body class="health-store-page">
-
-    <!-- Navigation -->
-    <nav>
+<body>
+    <nav class="site-nav" aria-label="Main">
         <a href="index.html" class="logo">Gnosia</a>
-        <div style="display: flex; gap: 20px; align-items: center;">
-            <a href="index.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Home</a>
-            <a href="gfit.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Gfit</a>
-            <a href="health-store.html" style="text-decoration: none; color: var(--primary); font-weight: 600; border-bottom: 2px solid var(--primary); padding-bottom: 2px;">Health Store</a>
-            <a href="Chat.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Chat</a>
-
-            <!-- Guest state -->
-            <div id="nav-guest-store" style="display: flex; gap: 10px; align-items: center;">
-                <a href="loqin.html" class="btn btn-outline" style="padding: 8px 15px; font-size: 0.9rem;">Sign In</a>
-                <a href="register.html" class="btn btn-primary" style="padding: 8px 15px; font-size: 0.9rem;">Join Now</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="gfit.html" class="nav-link">Gfit</a>
+            <a href="health-store.html" class="nav-link" aria-current="page">Health Store</a>
+            <a href="Chat.html" class="nav-link">Chat</a>
+            <div class="nav-guest" hidden>
+                <a href="loqin.html" class="btn btn-outline btn-small">Sign In</a>
+                <a href="register.html" class="btn btn-primary btn-small">Join Now</a>
             </div>
-
-            <!-- Logged-in state -->
-            <div id="nav-user-store" style="display: none; gap: 15px; align-items: center;">
-                <span style="font-weight: 600;" id="greetUserStore">Hello, User!</span>
-                <button onclick="handleLogout()" class="btn btn-outline" style="padding: 8px 15px; font-size: 0.8rem;">Log Out</button>
-                <a href="profile.html" class="nav-profile-btn" title="Profile">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                    </svg>
-                </a>
+            <div class="nav-user" hidden>
+                <span class="nav-greeting">Hello!</span>
+                <button type="button" class="nav-logout btn btn-outline btn-small">Log Out</button>
+                <a href="profile.html" class="nav-profile-btn" title="Profile" aria-label="Profile"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a>
             </div>
         </div>
     </nav>
+    <script src="script/nav.js"></script>
 
-    <!-- 1. Header -->
-    <header class="hs-hero animate-up">
-        <h1>Discover Your Path to Health</h1>
-        <form class="hs-search-wrap" role="search" onsubmit="return false;">
-            <input type="search" placeholder="Search medications, supplements, wellness products..." aria-label="Search health products">
-            <button type="submit" class="hs-search-btn">Search</button>
-        </form>
-    </header>
-
-    <!-- 2. Product Grid -->
-    <main class="hs-main">
+    <main class="page">
+        <header class="page-intro store-intro">
+            <h1>Health Store</h1>
+            <form role="search" onsubmit="event.preventDefault(); filterProducts();">
+                <label for="storeSearch">Search medicines, vitamins, and supplements</label>
+                <div class="store-search">
+                    <input type="search" id="storeSearch" class="text-input" placeholder="Vitamin D3">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+        </header>
+        <p id="storeEmpty" role="status" hidden>No products match your search. Try a shorter word.</p>
 
         <!-- CATEGORY 1: Weight Management -->
-        <section class="hs-category animate-up" id="weight-management">
-            <h2 class="hs-category-title">Weight Management</h2>
+        <section class="hs-category" id="weight-management">
+            <h2>Weight Management</h2>
             <div class="hs-product-grid">
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--seller">Top Seller</span>
-                    <img src="Assets/images/weight_dv.png" alt="DV Weight Loss for Women" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/weight_dv.png" alt="DV Weight Loss for Women" class="product-img">
                     <h3>DV Weight Loss for Women</h3>
+                    <span class="tag">Top Seller</span>
                     <p class="hs-product-desc">Targeted nutritional support for women pursuing healthy weight goals, with vitamins and botanicals to complement balanced diet and activity.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 425.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('weight-dv')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 425.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about DV Weight Loss for Women" onclick="guardedProductModal('weight-dv')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--rec">Recommended</span>
-                    <img src="Assets/images/weight_nutrishake.png" alt="Nutri Shake" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/weight_nutrishake.png" alt="Nutri Shake" class="product-img">
                     <h3>Nutri Shake</h3>
+                    <span class="tag">Recommended</span>
                     <p class="hs-product-desc">Meal-replacement shake with balanced macronutrients and fiber to support portion control and daily calorie management.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 289.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('weight-nutrishake')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 289.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Nutri Shake" onclick="guardedProductModal('weight-nutrishake')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--new">New Arrival</span>
-                    <img src="Assets/images/weight_lean.png" alt="Lean Shake Burn" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/weight_lean.png" alt="Lean Shake Burn" class="product-img">
                     <h3>Lean Shake Burn</h3>
+                    <span class="tag">New Arrival</span>
                     <p class="hs-product-desc">High-protein thermogenic shake formula designed to support metabolism and lean body composition during training programs.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 365.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('weight-lean')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 365.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Lean Shake Burn" onclick="guardedProductModal('weight-lean')">More Info</button></div>
                 </article>
             </div>
         </section>
 
         <!-- CATEGORY 2: Medications & Treatments -->
-        <section class="hs-category animate-up" id="medications-treatments">
-            <h2 class="hs-category-title">Medications &amp; Treatments</h2>
+        <section class="hs-category" id="medications-treatments">
+            <h2>Medications &amp; Treatments</h2>
             <div class="hs-product-grid">
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--seller">Top Seller</span>
-                    <img src="Assets/images/med_theraflu.png" alt="Theraflu-D Nighttime Severe Cold" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/med_theraflu.png" alt="Theraflu-D Nighttime Severe Cold" class="product-img">
                     <h3>Theraflu-D Nighttime Severe Cold</h3>
+                    <span class="tag">Top Seller</span>
                     <p class="hs-product-desc">Multi-symptom nighttime cold and flu relief with acetaminophen and antihistamine to reduce fever, congestion, and body aches.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 185.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('med-theraflu')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 185.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Theraflu-D Nighttime Severe Cold" onclick="guardedProductModal('med-theraflu')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--rec">Recommended</span>
-                    <img src="Assets/images/med_gaviscon.png" alt="Gaviscon" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/med_gaviscon.png" alt="Gaviscon" class="product-img">
                     <h3>Gaviscon</h3>
+                    <span class="tag">Recommended</span>
                     <p class="hs-product-desc">Alginate antacid suspension that forms a protective barrier to relieve heartburn and acid indigestion after meals.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 142.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('med-gaviscon')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 142.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Gaviscon" onclick="guardedProductModal('med-gaviscon')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge">Popular</span>
-                    <img src="Assets/images/med_custom.png" alt="Mucinex DM Extended Release" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/med_custom.png" alt="Mucinex DM Extended Release" class="product-img">
                     <h3>Mucinex DM Extended Release</h3>
+                    <span class="tag">Popular</span>
                     <p class="hs-product-desc">Expectorant and cough suppressant for chest congestion and persistent cough associated with upper respiratory infections.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 198.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('med-mucinex')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 198.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Mucinex DM Extended Release" onclick="guardedProductModal('med-mucinex')">More Info</button></div>
                 </article>
             </div>
         </section>
 
         <!-- CATEGORY 3: Mental Health & Mind -->
-        <section class="hs-category animate-up" id="mental-health">
-            <h2 class="hs-category-title">Mental Health &amp; Mind</h2>
+        <section class="hs-category" id="mental-health">
+            <h2>Mental Health &amp; Mind</h2>
             <div class="hs-product-grid">
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--rec">Recommended</span>
-                    <img src="Assets/images/mental_moodjoy.png" alt="Bio Nutrition Mood Joy" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/mental_moodjoy.png" alt="Bio Nutrition Mood Joy" class="product-img">
                     <h3>Bio Nutrition Mood Joy</h3>
+                    <span class="tag">Recommended</span>
                     <p class="hs-product-desc">Herbal and nutrient blend formulated to support emotional balance, stress resilience, and a positive mood throughout the day.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 312.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('mental-moodjoy')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 312.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Bio Nutrition Mood Joy" onclick="guardedProductModal('mental-moodjoy')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--seller">Top Seller</span>
-                    <img src="Assets/images/mental_moringa.png" alt="BioPro Wellness Moringa Pure 2400" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/mental_moringa.png" alt="BioPro Wellness Moringa Pure 2400" class="product-img">
                     <h3>BioPro Wellness Moringa Pure 2400</h3>
+                    <span class="tag">Top Seller</span>
                     <p class="hs-product-desc">Concentrated moringa leaf extract rich in antioxidants and micronutrients to support mental clarity and overall vitality.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 275.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('mental-moringa')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 275.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about BioPro Wellness Moringa Pure 2400" onclick="guardedProductModal('mental-moringa')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--new">New Arrival</span>
-                    <img src="Assets/images/mental_sleep.png" alt="Sleep Formula 5-HTP" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/mental_sleep.png" alt="Sleep Formula 5-HTP" class="product-img">
                     <h3>Sleep Formula 5-HTP</h3>
+                    <span class="tag">New Arrival</span>
                     <p class="hs-product-desc">5-HTP supplement to support serotonin production, relaxation, and restorative sleep as part of a healthy bedtime routine.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 248.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('mental-sleep')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 248.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Sleep Formula 5-HTP" onclick="guardedProductModal('mental-sleep')">More Info</button></div>
                 </article>
             </div>
         </section>
 
         <!-- CATEGORY 4: Vitamins & Supplements -->
-        <section class="hs-category animate-up" id="vitamins-supplements">
-            <h2 class="hs-category-title">Vitamins &amp; Supplements</h2>
+        <section class="hs-category" id="vitamins-supplements">
+            <h2>Vitamins &amp; Supplements</h2>
             <div class="hs-product-grid">
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--seller">Top Seller</span>
-                    <img src="Assets/images/vit_naturelo.png" alt="Naturelo One Daily Multivitamin" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/vit_naturelo.png" alt="Naturelo One Daily Multivitamin" class="product-img">
                     <h3>Naturelo One Daily Multivitamin</h3>
+                    <span class="tag">Top Seller</span>
                     <p class="hs-product-desc">Whole-food-based daily multivitamin with bioavailable vitamins and minerals for comprehensive nutritional support.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 520.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('vit-naturelo')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 520.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Naturelo One Daily Multivitamin" onclick="guardedProductModal('vit-naturelo')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--rec">Recommended</span>
-                    <img src="Assets/images/vit_omega3.png" alt="XXL Nutrition Omega 3" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/vit_omega3.png" alt="XXL Nutrition Omega 3" class="product-img">
                     <h3>XXL Nutrition Omega 3</h3>
+                    <span class="tag">Recommended</span>
                     <p class="hs-product-desc">High-potency fish oil delivering EPA and DHA for heart health, brain function, and anti-inflammatory balance.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 345.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('vit-omega3')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 345.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about XXL Nutrition Omega 3" onclick="guardedProductModal('vit-omega3')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge">Best Value</span>
-                    <img src="Assets/images/vit_custom.png" alt="Solgar Vitamin D3 2000 IU" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/vit_custom.png" alt="Solgar Vitamin D3 2000 IU" class="product-img">
                     <h3>Solgar Vitamin D3 2000 IU</h3>
+                    <span class="tag">Best Value</span>
                     <p class="hs-product-desc">Cholecalciferol softgels to maintain bone density, immune defense, and calcium metabolism in adults with limited sun exposure.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 198.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('vit-d3')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 198.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Solgar Vitamin D3 2000 IU" onclick="guardedProductModal('vit-d3')">More Info</button></div>
                 </article>
             </div>
         </section>
 
         <!-- CATEGORY 5: Oncology & Immunosuppressants -->
-        <section class="hs-category animate-up" id="oncology-immunosuppressants">
-            <h2 class="hs-category-title">Oncology &amp; Immunosuppressants</h2>
+        <section class="hs-category" id="oncology-immunosuppressants">
+            <h2>Oncology &amp; Immunosuppressants</h2>
             <div class="hs-product-grid">
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--rec">Recommended</span>
-                    <img src="Assets/images/immune_canprev.png" alt="CanPrev Pro-Biotik" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/immune_canprev.png" alt="CanPrev Pro-Biotik" class="product-img">
                     <h3>CanPrev Pro-Biotik</h3>
+                    <span class="tag">Recommended</span>
                     <p class="hs-product-desc">Multi-strain probiotic supplement to support gut microbiome balance during therapy and immune-related treatments.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 465.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('immune-canprev')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 465.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about CanPrev Pro-Biotik" onclick="guardedProductModal('immune-canprev')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--seller">Top Seller</span>
-                    <img src="Assets/images/immune_progressive.png" alt="Progressive Immuno Daily Support" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/immune_progressive.png" alt="Progressive Immuno Daily Support" class="product-img">
                     <h3>Progressive Immuno Daily Support</h3>
+                    <span class="tag">Top Seller</span>
                     <p class="hs-product-desc">Daily immune-modulating formula with vitamins, minerals, and botanicals for patients requiring ongoing immunological care.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 398.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('immune-progressive')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 398.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Progressive Immuno Daily Support" onclick="guardedProductModal('immune-progressive')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--new">New Arrival</span>
-                    <img src="Assets/images/immune_promera.png" alt="Promera Health Immune Support" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/immune_promera.png" alt="Promera Health Immune Support" class="product-img">
                     <h3>Promera Health Immune Support</h3>
+                    <span class="tag">New Arrival</span>
                     <p class="hs-product-desc">Targeted immune support blend with colostrum and key nutrients to help maintain defenses during recovery periods.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 542.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('immune-promera')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 542.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Promera Health Immune Support" onclick="guardedProductModal('immune-promera')">More Info</button></div>
                 </article>
             </div>
         </section>
 
         <!-- CATEGORY 6: Sport & Fitness -->
-        <section class="hs-category animate-up" id="sport-fitness">
-            <h2 class="hs-category-title">Sport &amp; Fitness</h2>
+        <section class="hs-category" id="sport-fitness">
+            <h2>Sport &amp; Fitness</h2>
             <div class="hs-product-grid">
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--seller">Top Seller</span>
-                    <img src="Assets/images/sport_whey.png" alt="100% Pure Whey Protein" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/sport_whey.png" alt="100% Pure Whey Protein" class="product-img">
                     <h3>100% Pure Whey Protein</h3>
+                    <span class="tag">Top Seller</span>
                     <p class="hs-product-desc">Premium whey concentrate for post-workout muscle repair, lean mass development, and daily protein requirements.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 625.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('sport-whey')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 625.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about 100% Pure Whey Protein" onclick="guardedProductModal('sport-whey')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--rec">Recommended</span>
-                    <img src="Assets/images/sport_nitric.png" alt="Nitric Boost Ultra" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/sport_nitric.png" alt="Nitric Boost Ultra" class="product-img">
                     <h3>Nitric Boost Ultra</h3>
+                    <span class="tag">Recommended</span>
                     <p class="hs-product-desc">Nitric oxide precursor formula to enhance blood flow, training performance, and muscular pump during exercise.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 478.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('sport-nitric')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 478.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Nitric Boost Ultra" onclick="guardedProductModal('sport-nitric')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--new">New Arrival</span>
-                    <img src="Assets/images/sport_custom.png" alt="Creatine Monohydrate Pure Powder" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/sport_custom.png" alt="Creatine Monohydrate Pure Powder" class="product-img">
                     <h3>Creatine Monohydrate Pure Powder</h3>
+                    <span class="tag">New Arrival</span>
                     <p class="hs-product-desc">Micronized creatine monohydrate to support strength output, power performance, and recovery between training sessions.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 285.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('sport-creatine')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 285.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Creatine Monohydrate Pure Powder" onclick="guardedProductModal('sport-creatine')">More Info</button></div>
                 </article>
             </div>
         </section>
 
         <!-- CATEGORY 7: Routine Medications -->
-        <section class="hs-category animate-up" id="routine-medications">
-            <h2 class="hs-category-title">Routine Medications</h2>
+        <section class="hs-category" id="routine-medications">
+            <h2>Routine Medications</h2>
             <div class="hs-product-grid">
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--seller">Top Seller</span>
-                    <img src="Assets/images/routine_diabetes.png" alt="Nature Made Diabetes Health Pack" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/routine_diabetes.png" alt="Nature Made Diabetes Health Pack" class="product-img">
                     <h3>Nature Made Diabetes Health Pack</h3>
+                    <span class="tag">Top Seller</span>
                     <p class="hs-product-desc">Coordinated supplement pack with key nutrients to support glucose metabolism and daily diabetes wellness management.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 385.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('routine-diabetes')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 385.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Nature Made Diabetes Health Pack" onclick="guardedProductModal('routine-diabetes')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge hs-badge--rec">Recommended</span>
-                    <img src="Assets/images/routine_bp.png" alt="BPH Blood Pressure Health" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/routine_bp.png" alt="BPH Blood Pressure Health" class="product-img">
                     <h3>BPH Blood Pressure Health</h3>
+                    <span class="tag">Recommended</span>
                     <p class="hs-product-desc">Herbal and mineral formula designed to support healthy blood pressure levels as part of physician-guided cardiovascular care.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 298.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('routine-bp')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 298.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about BPH Blood Pressure Health" onclick="guardedProductModal('routine-bp')">More Info</button></div>
                 </article>
                 <article class="hs-product-card">
-                    <span class="hs-badge">Popular</span>
-                    <img src="Assets/images/routine_cholesterol.png" alt="Choles-T Cholesterol Support" class="product-img" style="border: 2px dashed #ef4444; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                    <img loading="lazy" src="Assets/images/routine_cholesterol.png" alt="Choles-T Cholesterol Support" class="product-img">
                     <h3>Choles-T Cholesterol Support</h3>
+                    <span class="tag">Popular</span>
                     <p class="hs-product-desc">Plant sterol and fiber blend to help maintain healthy cholesterol levels alongside diet and lifestyle modifications.</p>
-                    <div class="hs-product-footer"><span class="hs-price">Rp 265.000</span><button type="button" class="btn-more-info" onclick="guardedProductModal('routine-cholesterol')">More Info</button></div>
+                    <div class="hs-product-footer"><span class="hs-price">Rp 265.000</span><button type="button" class="btn btn-outline btn-small" aria-label="More info about Choles-T Cholesterol Support" onclick="guardedProductModal('routine-cholesterol')">More Info</button></div>
                 </article>
             </div>
         </section>
 
     </main>
 
-    <!-- 3. Why Choose Health Store? -->
-    <section class="hs-why animate-up" aria-labelledby="why-choose-heading">
-        <div class="hs-why-inner">
-            <div class="hs-why-copy">
-                <h2 id="why-choose-heading">Why Choose Health Store?</h2>
-                <p>Gnosia Health Store connects you with verified medical products, transparent pricing, and pharmacist-backed guidance—so every purchase supports a safer, more informed path to wellness.</p>
-            </div>
-            <div class="hs-feature-stack">
-                <div class="hs-feature-card">
-                    <div class="hs-feature-icon" aria-hidden="true">✓</div>
-                    <div><h3>Quality Products</h3><p>Every item is sourced from licensed distributors and meets national pharmaceutical quality standards.</p></div>
-                </div>
-                <div class="hs-feature-card">
-                    <div class="hs-feature-icon" aria-hidden="true">🩺</div>
-                    <div><h3>Expert Guidance</h3><p>Our clinical team provides clear product information and helps you understand safe usage and interactions.</p></div>
-                </div>
-                <div class="hs-feature-card">
-                    <div class="hs-feature-icon" aria-hidden="true">★</div>
-                    <div><h3>Customer Satisfaction</h3><p>Fast delivery, responsive support, and a hassle-free return policy designed around your health priorities.</p></div>
-                </div>
-            </div>
+    <section class="band band-tint split">
+        <div class="split-head">
+            <h2>Why choose Health Store?</h2>
+            <p>Verified medical products, transparent pricing, and pharmacist-backed guidance.</p>
         </div>
+        <ul class="rows">
+            <li><h3>Quality products</h3><p>Every item is sourced from licensed distributors and meets national pharmaceutical quality standards.</p></li>
+            <li><h3>Expert guidance</h3><p>Our clinical team provides clear product information and helps you understand safe usage and interactions.</p></li>
+            <li><h3>Customer satisfaction</h3><p>Fast delivery, responsive support, and a hassle-free return policy.</p></li>
+        </ul>
     </section>
 
-    <!-- 4. Platform Footer -->
-    <footer class="hs-platform-footer">
-        <div class="hs-footer-grid">
-            <div class="hs-footer-brand">
-                <span class="logo-text">Gnosia</span>
-                <p>Empowering your health through smart technology, trusted products, and personalized care on one integrated platform.</p>
+    <!-- Info produk -->
+    <dialog id="productModal" aria-labelledby="pm-name">
+        <div class="dialog-head product-head">
+            <div>
+                <h2 id="pm-name"></h2>
+                <span class="tag" id="pm-badge"></span>
             </div>
-            <div class="hs-footer-col">
-                <h4>Platform</h4>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="health-store.html">Health Store</a></li>
-                    <li><a href="gfit.html">Gfit</a></li>
-                </ul>
-            </div>
-            <div class="hs-footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Careers</a></li>
-                    <li><a href="#">Partners</a></li>
-                </ul>
-            </div>
-            <div class="hs-footer-col">
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Medical Disclaimer</a></li>
-                    <li><a href="#">Cookie Policy</a></li>
-                </ul>
-            </div>
+            <button type="button" class="icon-btn" aria-label="Close" onclick="closeProductModal()">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            </button>
         </div>
-        <div class="hs-footer-bottom">&copy; 2026 Gnosia Team. All rights reserved.</div>
+        <dl class="product-info" lang="id">
+            <div><dt>Komposisi</dt><dd id="pm-komposisi"></dd></div>
+            <div><dt>Indikasi</dt><dd id="pm-indikasi"></dd></div>
+            <div><dt>Dosis</dt><dd id="pm-dosis"></dd></div>
+            <div><dt>Aturan pakai</dt><dd id="pm-aturan"></dd></div>
+            <div><dt>Saran alternatif</dt><dd id="pm-alternatif"></dd></div>
+            <div class="notice"><dt>Efek samping</dt><dd id="pm-efek"></dd></div>
+        </dl>
+        <p class="product-note" lang="id">Informasi ini bersifat umum. Konsultasikan dengan dokter atau apoteker sebelum penggunaan.</p>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="site-footer-row">
+            <a href="index.html" class="logo">Gnosia</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gfit.html">Gfit</a></li>
+                <li><a href="health-store.html">Health Store</a></li>
+                <li><a href="Chat.html">Chat demo</a></li>
+            </ul>
+        </div>
+        <p>Gnosia gives general health information. It does not replace a doctor. &copy; 2026 Gnosia Team</p>
     </footer>
 
     <script src="script/script.js"></script>
     <script>
-        // Dynamic nav: guest vs logged-in
-        const _isLoggedIn = localStorage.getItem("isLoggedIn");
-        const _navGuest   = document.getElementById("nav-guest-store");
-        const _navUser    = document.getElementById("nav-user-store");
-        if (_isLoggedIn) {
-            _navGuest.style.display = "none";
-            _navUser.style.display  = "flex";
-            const email = localStorage.getItem("userEmail");
-            if (email) document.getElementById("greetUserStore").textContent = "Hello, " + email.split("@")[0] + "!";
-        } else {
-            _navGuest.style.display = "flex";
-            _navUser.style.display  = "none";
+        // Saring kartu produk sesuai kata yang diketik
+        const storeSearch = document.getElementById("storeSearch");
+        function filterProducts() {
+            const words = storeSearch.value.trim().toLowerCase();
+            let found = 0;
+            document.querySelectorAll(".hs-category").forEach(category => {
+                let shown = 0;
+                category.querySelectorAll(".hs-product-card").forEach(card => {
+                    card.hidden = !card.textContent.toLowerCase().includes(words);
+                    if (!card.hidden) shown++;
+                });
+                category.hidden = shown === 0;
+                found += shown;
+            });
+            document.getElementById("storeEmpty").hidden = found > 0;
         }
+        storeSearch.addEventListener("input", filterProducts);
     </script>
-
-<!-- ── Product Info Modal ── -->
-<div id="productModal" onclick="closeProductModal(event)" style="
-    display:none; position:fixed; inset:0; z-index:9999;
-    background:rgba(15,23,42,0.6); backdrop-filter:blur(6px);
-    justify-content:center; align-items:center; padding:20px;">
-  <div onclick="event.stopPropagation()" style="
-    background:#fff; border-radius:24px; width:100%; max-width:640px;
-    max-height:88vh; overflow-y:auto; box-shadow:0 30px 80px rgba(79,70,229,0.2);
-    animation:modalIn 0.25s ease;">
-    <!-- Header -->
-    <div id="pm-header" style="
-        padding:28px 28px 20px; border-bottom:1px solid #e0e7ff;
-        background:linear-gradient(135deg,#eef2ff,#e0e7ff); border-radius:24px 24px 0 0;
-        display:flex; justify-content:space-between; align-items:flex-start;">
-      <div>
-        <span id="pm-badge" style="font-size:0.7rem;font-weight:700;text-transform:uppercase;
-            letter-spacing:0.05em;padding:5px 12px;border-radius:8px;
-            background:#e0e7ff;color:#4338ca;border:1px solid rgba(99,102,241,0.3);
-            display:inline-block;margin-bottom:10px;"></span>
-        <h2 id="pm-name" style="font-size:1.3rem;font-weight:800;color:#1e1b4b;margin:0;line-height:1.3;"></h2>
-      </div>
-      <button onclick="closeModal()" style="
-          background:#e0e7ff;border:none;border-radius:50%;width:36px;height:36px;
-          cursor:pointer;font-size:1.1rem;color:#4338ca;flex-shrink:0;margin-left:16px;
-          display:flex;align-items:center;justify-content:center;">✕</button>
-    </div>
-    <!-- Body -->
-    <div style="padding:24px 28px;display:flex;flex-direction:column;gap:16px;">
-      <div class="pm-row"><span class="pm-label">💊 Komposisi</span><span id="pm-komposisi" class="pm-val"></span></div>
-      <div class="pm-row"><span class="pm-label">✅ Indikasi</span><span id="pm-indikasi" class="pm-val"></span></div>
-      <div class="pm-row"><span class="pm-label">📏 Dosis</span><span id="pm-dosis" class="pm-val"></span></div>
-      <div class="pm-row"><span class="pm-label">🗓️ Aturan Pakai</span><span id="pm-aturan" class="pm-val"></span></div>
-      <div class="pm-row"><span class="pm-label">🔄 Saran Alternatif</span><span id="pm-alternatif" class="pm-val"></span></div>
-      <div class="pm-row pm-warning"><span class="pm-label">⚠️ Efek Samping</span><span id="pm-efek" class="pm-val"></span></div>
-    </div>
-    <div style="padding:0 28px 24px;font-size:0.75rem;color:#94a3b8;">
-      * Informasi ini bersifat umum. Konsultasikan dengan dokter atau apoteker sebelum penggunaan.
-    </div>
-  </div>
-</div>
-
-
-
 </body>
 </html>

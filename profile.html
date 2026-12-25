@@ -4,554 +4,164 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile | Gnosia</title>
+    <meta name="description" content="Your Gnosia profile.">
     <link rel="stylesheet" href="Assets/style.css">
     <style>
-        /* ── Profile Banner ── */
-        .profile-banner {
-            background: linear-gradient(135deg, #7986cb 0%, #5c6bc0 100%);
-            border-radius: 20px;
-            padding: 32px 36px;
-            display: flex;
-            align-items: center;
-            gap: 28px;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 24px rgba(92, 107, 192, 0.3);
-        }
-        .profile-avatar {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-        .profile-avatar svg {
-            width: 54px;
-            height: 54px;
-            color: #5c6bc0;
-        }
-        .profile-info h2 {
-            color: white;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-        .profile-info .sub {
-            color: rgba(255,255,255,0.8);
-            font-size: 0.9rem;
-            margin-bottom: 14px;
-        }
-        .profile-stats {
-            display: flex;
-            gap: 8px;
-        }
-        .profile-stat {
-            background: rgba(255,255,255,0.2);
-            border-radius: 10px;
-            padding: 8px 16px;
-            text-align: center;
-            backdrop-filter: blur(8px);
-        }
-        .profile-stat .label {
-            font-size: 0.72rem;
-            color: rgba(255,255,255,0.85);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-        .profile-stat .value {
-            font-size: 0.9rem;
-            color: white;
-            font-weight: 700;
-            margin-top: 2px;
-        }
-
-        /* ── Welcome Bar ── */
-        .welcome-bar {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-        .welcome-bar span {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        /* ── Healthy Tips ── */
-        .tips-card {
-            border: 2px solid var(--primary);
-            border-radius: 16px;
-            padding: 16px 22px;
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            margin-bottom: 28px;
-            background: white;
-        }
-        .tips-icon {
-            font-size: 1.4rem;
-            margin-top: 1px;
-        }
-        .tips-card .tips-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 4px;
-        }
-        .tips-card p {
-            font-size: 0.9rem;
-            color: var(--text-dark);
-        }
-
-        /* ── Three Column Grid ── */
-        .profile-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.3fr 1fr;
-            gap: 20px;
-        }
-
-        /* ── Personal Info Card ── */
-        .info-row {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: 14px 16px;
-            background: #f8fafc;
-            border-radius: 12px;
-            margin-bottom: 12px;
-        }
-        .info-row .info-icon-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .info-row .info-icon {
-            width: 32px;
-            height: 32px;
-            background: #e0f2fe;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 0.9rem;
-            flex-shrink: 0;
-        }
-        .info-row .info-text {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        .add-btn {
-            border: 1.5px solid #cbd5e1;
-            background: white;
-            color: var(--primary);
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 6px 0;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 6px;
-            transition: all 0.2s;
-        }
-        .add-btn:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        /* ── Chat Card ── */
-        .doctor-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .doctor-avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: #e0f2fe;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1.1rem;
-        }
-        .doctor-name {
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: var(--text-dark);
-        }
-        .doctor-spec {
-            font-size: 0.8rem;
-            color: var(--text-light);
-        }
-        .chat-messages {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 14px;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-        .chat-msg {
-            max-width: 85%;
-        }
-        .chat-msg.doctor { align-self: flex-start; }
-        .chat-msg.user   { align-self: flex-end; }
-        .chat-bubble {
-            padding: 10px 14px;
-            border-radius: 14px;
-            font-size: 0.82rem;
-            line-height: 1.5;
-        }
-        .chat-msg.doctor .chat-bubble {
-            background: #f1f5f9;
-            color: var(--text-dark);
-            border-bottom-left-radius: 4px;
-        }
-        .chat-msg.user .chat-bubble {
-            background: var(--primary);
-            color: white;
-            border-bottom-right-radius: 4px;
-        }
-        .chat-time {
-            font-size: 0.7rem;
-            color: var(--text-light);
-            margin-top: 3px;
-            padding: 0 4px;
-        }
+        .profile-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-5); }
+        .profile-head h1 { overflow-wrap: anywhere; }
+        .profile-stats { display: flex; gap: var(--space-6); }
+        .profile-stats dt, .info-row dt { color: var(--muted); font-size: var(--text-small); }
+        .profile-stats dd { font-size: var(--text-title); font-weight: 600; font-variant-numeric: tabular-nums; }
+        .profile-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; gap: var(--space-8); }
+        .profile-grid h2 { margin-bottom: var(--space-3); font-size: var(--text-title); }
+        .profile-grid section + section { margin-top: var(--space-7); }
+        .info-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+        .info-row dt { grid-column: 1; }
+        .info-row dd:nth-of-type(1) { grid-column: 1; font-weight: 600; overflow-wrap: anywhere; }
+        .info-row dd:nth-of-type(2) { grid-column: 2; grid-row: 1 / 3; }
+        .activity { list-style: none; }
+        .activity li { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+        .activity li span:last-child { color: var(--muted); }
+        .chat-card { padding: var(--space-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
+        .doctor-name { margin: var(--space-4) 0 var(--space-3); font-weight: 600; }
+        .chat-messages { display: flex; flex-direction: column; gap: var(--space-3); max-height: 320px; overflow-y: auto; }
+        .chat-msg { max-width: 85%; }
+        .chat-msg.user { align-self: flex-end; }
+        .chat-bubble { padding: var(--space-2) var(--space-3); border-radius: var(--radius-card); background: var(--tint); overflow-wrap: anywhere; }
+        .chat-msg.user .chat-bubble { background: var(--brand); color: var(--on-brand); }
+        .chat-time { color: var(--muted); font-size: var(--text-small); }
         .chat-msg.user .chat-time { text-align: right; }
-        .chat-input-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 8px 12px;
-            background: #f8fafc;
-        }
-        .chat-input-row input {
-            flex: 1;
-            border: none;
-            background: transparent;
-            outline: none;
-            font-size: 0.85rem;
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-dark);
-        }
-        .chat-send {
-            background: var(--primary);
-            border: none;
-            border-radius: 8px;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: white;
-            font-size: 0.85rem;
-            transition: background 0.2s;
-            flex-shrink: 0;
-        }
-        .chat-send:hover { background: var(--primary-dark); }
-
-        /* ── Recent Activity ── */
-        .activity-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px;
-            background: #f8fafc;
-            border-radius: 12px;
-            margin-bottom: 10px;
-            transition: 0.2s;
-        }
-        .activity-item:hover {
-            background: #e0f2fe;
-        }
-        .activity-icon {
-            width: 38px;
-            height: 38px;
-            background: white;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-        }
-        .activity-title {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-        .activity-sub {
-            font-size: 0.78rem;
-            color: var(--text-light);
-            margin-top: 2px;
-        }
-
-        /* ── Card headers ── */
-        .card-section-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 16px;
-        }
-
-        /* ── Nav profile icon ── */
-        .nav-profile-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            cursor: pointer;
-            border: none;
-            text-decoration: none;
-            transition: background 0.2s, transform 0.2s;
-        }
-        .nav-profile-btn:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
-        }
-
-        @media (max-width: 768px) {
-            .profile-grid { grid-template-columns: 1fr; }
-            .profile-banner { flex-direction: column; text-align: center; }
-            .profile-stats { flex-wrap: wrap; justify-content: center; }
+        .chat-input { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+        .chat-input input { min-width: 0; }
+        @media (max-width: 860px) {
+            .profile-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+            .chat-card { padding: var(--space-4); }
         }
     </style>
 </head>
-
-<!-- AUTH GUARD -->
 <script>
     if (!localStorage.getItem("isLoggedIn")) {
         window.location.href = "loqin.html";
     }
 </script>
-
-<body style="background: #f1f5f9;">
-
-    <!-- Navigation -->
-    <nav>
+<body>
+    <nav class="site-nav" aria-label="Main">
         <a href="index.html" class="logo">Gnosia</a>
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <a href="index.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Home</a>
-            <a href="health-store.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Health Store</a>
-            <a href="gfit.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Gfit</a>
-            <a href="Chat.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Chat</a>
-            <a href="profile.html" class="nav-profile-btn" title="Profile">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                </svg>
-            </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="gfit.html" class="nav-link">Gfit</a>
+            <a href="health-store.html" class="nav-link">Health Store</a>
+            <a href="Chat.html" class="nav-link">Chat</a>
+            <div class="nav-guest" hidden>
+                <a href="loqin.html" class="btn btn-outline btn-small">Sign In</a>
+                <a href="register.html" class="btn btn-primary btn-small">Join Now</a>
+            </div>
+            <div class="nav-user" hidden>
+                <span class="nav-greeting">Hello!</span>
+                <button type="button" class="nav-logout btn btn-outline btn-small">Log Out</button>
+                <a href="profile.html" class="nav-profile-btn" title="Profile" aria-label="Profile" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a>
+            </div>
         </div>
     </nav>
+    <script src="script/nav.js"></script>
 
-    <main style="padding: 32px 8%;">
-
-        <!-- Welcome Bar -->
-        <div class="welcome-bar animate-up">
-            <span id="welcomeText">Welcome, User!</span>
-        </div>
-
-        <!-- Profile Banner -->
-        <div class="profile-banner animate-up">
-            <div class="profile-avatar">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="#5c6bc0" viewBox="0 0 24 24">
-                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                </svg>
-            </div>
-            <div class="profile-info">
-                <h2 id="profileName">User</h2>
-                <p class="sub" id="profileSub">—</p>
-                <div class="profile-stats">
-                    <div class="profile-stat">
-                        <div class="label">Height</div>
-                        <div class="value" id="statHeight">—</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="label">Weight</div>
-                        <div class="value" id="statWeight">—</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="label">BMI</div>
-                        <div class="value" id="statBMI">—</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Today's Healthy Tips -->
-        <div class="tips-card animate-up">
-            <div class="tips-icon">💡</div>
+    <main class="page">
+        <header class="page-intro profile-head">
             <div>
-                <div class="tips-title">Today's Healthy Tips</div>
-                <p id="dailyTip">Drink at least 8 glasses of water a day to keep your body from dehydration.</p>
+                <h1 id="profileName">User</h1>
+                <p id="profileSub">Complete your profile</p>
             </div>
-        </div>
+            <dl class="profile-stats">
+                <div><dt>Height</dt><dd id="statHeight">Not set</dd></div>
+                <div><dt>Weight</dt><dd id="statWeight">Not set</dd></div>
+                <div><dt>BMI</dt><dd id="statBMI">Not set</dd></div>
+            </dl>
+        </header>
 
-        <!-- Three Column Grid -->
         <div class="profile-grid">
-
-            <!-- 1. Personal Information -->
-            <div class="stat-card animate-up" style="animation-delay: 0.1s;">
-                <div class="card-section-title">Personal Information</div>
-
-                <div class="info-row">
-                    <div class="info-icon-row">
-                        <div class="info-icon">✉️</div>
-                        <span class="info-text" id="displayEmail">—</span>
+            <div>
+                <section>
+                    <h2>Personal information</h2>
+                    <dl>
+                    <div class="info-row">
+                        <dt>Email address</dt>
+                        <dd id="displayEmail">Not set</dd>
                     </div>
-                </div>
-
-                <div class="info-row">
-                    <div class="info-icon-row">
-                        <div class="info-icon">📱</div>
-                        <span class="info-text" id="displayPhone">—</span>
+                    <div class="info-row">
+                        <dt>Phone number</dt>
+                        <dd id="displayPhone">Not set</dd>
+                        <dd><button type="button" class="btn btn-outline btn-small" onclick="editField('phone')" aria-label="Edit phone number">Edit</button></dd>
                     </div>
-                    <button class="add-btn" onclick="editField('phone')">+ Add Phone Number</button>
-                </div>
-
-                <div class="info-row" style="margin-bottom:0;">
-                    <div class="info-icon-row">
-                        <div class="info-icon">⚧️</div>
-                        <span class="info-text" id="displayGender">—</span>
+                    <div class="info-row">
+                        <dt>Gender and age</dt>
+                        <dd id="displayGender">Not set</dd>
+                        <dd><button type="button" class="btn btn-outline btn-small" onclick="editField('gender')" aria-label="Edit gender and age">Edit</button></dd>
                     </div>
-                    <button class="add-btn" onclick="editField('gender')">+ Add Gender & Age</button>
-                </div>
+                    </dl>
+                </section>
+
+                <section>
+                    <h2>Today's healthy tip</h2>
+                    <p id="dailyTip">Drink at least 8 glasses of water a day to keep your body from dehydration.</p>
+                </section>
+
+                <section>
+                    <h2>Recent activity</h2>
+                    <span class="tag tag-demo">Example</span>
+                    <ul class="activity">
+                        <li><span>Medication reminder</span><span>Vitamin C</span></li>
+                        <li><span>Daily sleep time</span><span>6 hours</span></li>
+                        <li><span>Sports activity</span><span>45 minutes</span></li>
+                    </ul>
+                </section>
             </div>
 
-            <!-- 2. Chat with a Doctor -->
-            <div class="stat-card animate-up" style="animation-delay: 0.2s;">
-                <div class="card-section-title">Chat with a Doctor</div>
-
-                <div class="doctor-header">
-                    <div class="doctor-avatar">👨‍⚕️</div>
-                    <div>
-                        <div class="doctor-name">Dr. Danis Saputra</div>
-                        <div class="doctor-spec">General Practitioner</div>
-                    </div>
+            <section class="chat-card">
+                <h2>Doctor chat</h2>
+                <span class="tag tag-demo">Demo</span>
+                <p class="notice">This conversation is made up. Nobody reads or answers messages here.</p>
+                <p class="doctor-name">Dr. Danis Saputra, General Practitioner</p>
+                <div class="chat-messages" id="chatMessages" tabindex="0" aria-label="Messages">
+                    <div class="chat-msg doctor"><div class="chat-bubble">Good morning, how can I help you?</div><div class="chat-time">09.00</div></div>
+                    <div class="chat-msg user"><div class="chat-bubble">Good morning, doc. I would like to know what my medication is.</div><div class="chat-time">10.00</div></div>
+                    <div class="chat-msg doctor"><div class="chat-bubble">The medicine is paracetamol and nexium.</div><div class="chat-time">10.05</div></div>
                 </div>
-
-                <div class="chat-messages" id="chatMessages">
-                    <div class="chat-msg doctor">
-                        <div class="chat-bubble">Good morning, how can I help you?</div>
-                        <div class="chat-time">09.00</div>
-                    </div>
-                    <div class="chat-msg user">
-                        <div class="chat-bubble">Good morning, doc. I would like to know what my medication is.</div>
-                        <div class="chat-time">10.00</div>
-                    </div>
-                    <div class="chat-msg doctor">
-                        <div class="chat-bubble">The medicine is paracetamol and nexium.</div>
-                        <div class="chat-time">10.05</div>
-                    </div>
-                </div>
-
-                <div class="chat-input-row">
-                    <input type="text" id="chatInput" placeholder="send message" onkeydown="if(event.key==='Enter') sendChat()">
-                    <button class="chat-send" onclick="sendChat()">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- 3. Recent Activity -->
-            <div class="stat-card animate-up" style="animation-delay: 0.3s;">
-                <div class="card-section-title">Recent Activity</div>
-
-                <div class="activity-item">
-                    <div class="activity-icon">💊</div>
-                    <div>
-                        <div class="activity-title">Medication Reminder</div>
-                        <div class="activity-sub">Vitamin C</div>
-                    </div>
-                </div>
-
-                <div class="activity-item">
-                    <div class="activity-icon">🛌</div>
-                    <div>
-                        <div class="activity-title">Time to rest</div>
-                        <div class="activity-sub">Daily sleep time: 6 hours</div>
-                    </div>
-                </div>
-
-                <div class="activity-item">
-                    <div class="activity-icon">⏱️</div>
-                    <div>
-                        <div class="activity-title">Duration of Sports Activity</div>
-                        <div class="activity-sub">45 minutes</div>
-                    </div>
-                </div>
-            </div>
-
+                <form class="chat-input" onsubmit="event.preventDefault(); sendChat();">
+                    <input type="text" id="chatInput" class="text-input" aria-label="Try the demo chat" placeholder="Try typing a message" autocomplete="off">
+                    <button type="submit" class="btn btn-primary">Try it</button>
+                </form>
+            </section>
         </div>
     </main>
 
-    <!-- Edit Profile Modal -->
-    <div id="editModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); z-index:9999; justify-content:center; align-items:center;">
-        <div style="background:white; border-radius:20px; padding:32px; width:100%; max-width:420px; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
-            <h3 style="margin-bottom:20px; font-size:1.1rem;" id="modalTitle">Edit</h3>
-            <input type="text" id="modalInput" style="width:100%; padding:12px 14px; border:2px solid #e2e8f0; border-radius:10px; font-size:0.95rem; font-family:'Poppins',sans-serif; outline:none; box-sizing:border-box;" placeholder="">
-            <div style="display:flex; gap:10px; margin-top:16px;">
-                <button onclick="saveField()" class="btn btn-primary" style="flex:1;">Save</button>
-                <button onclick="closeModal()" class="btn btn-outline" style="flex:1;">Cancel</button>
+    <!-- Ubah data profil -->
+    <dialog id="editModal" class="dialog-small" aria-labelledby="modalTitle">
+        <form onsubmit="event.preventDefault(); saveField();">
+            <div class="input-box">
+                <label for="modalInput" id="modalTitle">Edit</label>
+                <input type="text" id="modalInput">
             </div>
-        </div>
-    </div>
+            <div class="dialog-actions">
+                <button type="button" onclick="closeModal()" class="btn btn-outline">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
+    </dialog>
 
-    <!-- Platform Footer -->
-    <footer class="hs-platform-footer" style="margin-top: 48px;">
-        <div class="hs-footer-grid">
-            <div class="hs-footer-brand">
-                <span class="logo-text">Gnosia</span>
-                <p>Empowering your health through smart technology, trusted products, and personalized care on one integrated platform.</p>
-            </div>
-            <div class="hs-footer-col">
-                <h4>Platform</h4>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="health-store.html">Health Store</a></li>
-                    <li><a href="gfit.html">Gfit</a></li>
-                </ul>
-            </div>
-            <div class="hs-footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Careers</a></li>
-                </ul>
-            </div>
-            <div class="hs-footer-col">
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Medical Disclaimer</a></li>
-                </ul>
-            </div>
+    <footer class="site-footer">
+        <div class="site-footer-row">
+            <a href="index.html" class="logo">Gnosia</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gfit.html">Gfit</a></li>
+                <li><a href="health-store.html">Health Store</a></li>
+                <li><a href="Chat.html">Chat demo</a></li>
+            </ul>
         </div>
-        <div class="hs-footer-bottom">&copy; 2026 Gnosia Team. All rights reserved.</div>
+        <p>Gnosia gives general health information. It does not replace a doctor. &copy; 2026 Gnosia Team</p>
     </footer>
 
     <script src="script/script.js"></script>
@@ -559,35 +169,34 @@
         const TIPS = [
             "Drink at least 8 glasses of water a day to keep your body from dehydration.",
             "Aim for at least 30 minutes of moderate exercise every day.",
-            "Get 7–9 hours of quality sleep each night for optimal health.",
+            "Get 7 to 9 hours of quality sleep each night for optimal health.",
             "Eat a balanced diet rich in fruits, vegetables, and whole grains.",
             "Practice deep breathing or meditation to reduce daily stress.",
         ];
 
-        // ── Load user data from localStorage ──
+        // Load user data from localStorage
         function loadProfile() {
             const email  = localStorage.getItem("userEmail") || "";
             const name   = localStorage.getItem("userName")  || (email ? email.split("@")[0] : "User");
             const phone  = localStorage.getItem("userPhone") || "";
             const gender = localStorage.getItem("userGender") || "";
             const age    = localStorage.getItem("userAge")   || "";
-            const height = localStorage.getItem("userHeight") || "—";
-            const weight = localStorage.getItem("userWeight") || "—";
+            const height = localStorage.getItem("userHeight") || "";
+            const weight = localStorage.getItem("userWeight") || "";
 
-            // Welcome + banner name
-            document.getElementById("welcomeText").textContent = "Welcome, " + name + "!";
+            // Nama
             document.getElementById("profileName").textContent = name;
 
             // Gender | Age
-            const sub = [gender, age ? age + " Years Old" : ""].filter(Boolean).join(" | ");
+            const sub = [gender, age ? age + " years old" : ""].filter(Boolean).join(", ");
             document.getElementById("profileSub").textContent = sub || "Complete your profile";
 
             // Stats
-            document.getElementById("statHeight").textContent = height !== "—" ? height + " cm" : "—";
-            document.getElementById("statWeight").textContent = weight !== "—" ? weight + " kg"  : "—";
+            document.getElementById("statHeight").textContent = height ? height + " cm" : "Not set";
+            document.getElementById("statWeight").textContent = weight ? weight + " kg" : "Not set";
 
             // BMI
-            if (height !== "—" && weight !== "—") {
+            if (height && weight) {
                 const h = parseFloat(height) / 100;
                 const bmi = (parseFloat(weight) / (h * h)).toFixed(1);
                 document.getElementById("statBMI").textContent = bmi;
@@ -599,11 +208,11 @@
             document.getElementById("displayGender").textContent = sub || "Not set";
         }
 
-        // ── Daily tip ──
+        // Daily tip
         const today = new Date().getDay();
         document.getElementById("dailyTip").textContent = TIPS[today % TIPS.length];
 
-        // ── Modal ──
+        // Modal
         let currentField = "";
         const fieldConfig = {
             phone:  { title: "Phone Number",   key: "userPhone",  placeholder: "+62 8xx xxxx xxxx" },
@@ -616,8 +225,7 @@
             document.getElementById("modalTitle").textContent = "Edit " + cfg.title;
             document.getElementById("modalInput").placeholder = cfg.placeholder;
             document.getElementById("modalInput").value = localStorage.getItem(cfg.key) || "";
-            document.getElementById("editModal").style.display = "flex";
-            setTimeout(() => document.getElementById("modalInput").focus(), 100);
+            document.getElementById("editModal").showModal();
         }
 
         function saveField() {
@@ -629,7 +237,7 @@
         }
 
         function closeModal() {
-            document.getElementById("editModal").style.display = "none";
+            document.getElementById("editModal").close();
         }
 
         // Close modal on backdrop click
@@ -637,19 +245,16 @@
             if (e.target === this) closeModal();
         });
 
-        // ── Chat ──
+        // Chat
         function sendChat() {
             const input = document.getElementById("chatInput");
             const msg = input.value.trim();
             if (!msg) return;
 
             const container = document.getElementById("chatMessages");
-            const now = new Date();
-            const time = now.getHours().toString().padStart(2,"0") + "." + now.getMinutes().toString().padStart(2,"0");
-
             const el = document.createElement("div");
             el.className = "chat-msg user";
-            el.innerHTML = `<div class="chat-bubble">${msg}</div><div class="chat-time">${time}</div>`;
+            el.innerHTML = `<div class="chat-bubble">${escapeHtml(msg)}</div><div class="chat-time">Not sent (demo)</div>`;
             container.appendChild(el);
             container.scrollTop = container.scrollHeight;
             input.value = "";
