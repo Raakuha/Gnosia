@@ -55,6 +55,7 @@ h1, h2, h3, h4 { font-weight: 400; line-height: 1.3; text-wrap: balance; overflo
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 3px; }
 [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
 
 /* ── Panel terpotong dengan garis putih yang bergeser ── */
@@ -99,18 +100,25 @@ a { color: inherit; text-underline-offset: 3px; }
 .nav-greeting { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ── Adegan percakapan ── */
-.scene { position: relative; display: grid; align-items: end; min-height: max(660px, calc(100svh - 64px)); overflow: hidden; background: var(--space) url('gnosia/ruang-medis.webp') 50% 30% / cover; }
+.scene { position: relative; display: grid; align-items: end; min-height: max(660px, calc(100svh - 64px)); overflow: hidden; background: linear-gradient(rgba(16, 26, 36, 0.38), rgba(16, 26, 36, 0.38)), var(--space) url('gnosia/ruang-medis.webp') 50% 30% / cover; }
 .scene::after { content: ""; position: absolute; inset: 0; background: var(--scan); pointer-events: none; }
 .scene-tag { --a: 0px; --b: 16px; --fill: #cccece; position: absolute; top: 0; left: 0; z-index: 2; padding: 10px 34px 10px var(--gutter); color: var(--ink); }
 .scene-tag::after { display: none; }
-.nara { position: absolute; top: 10px; left: 50%; width: clamp(420px, calc((100svh - 439px) * 1.435), 640px); max-width: none; transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 78%, transparent 98%); mask-image: linear-gradient(#000 78%, transparent 98%); }
+.nara { position: absolute; top: 10px; left: 50%; width: clamp(420px, calc((100svh - 439px) * 1.435), 640px); aspect-ratio: 4 / 5; transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 78%, transparent 98%); mask-image: linear-gradient(#000 78%, transparent 98%); }
+.nara img, .reply-face img { position: absolute; opacity: 0; }
+.nara img { inset: 0; width: 100%; }
+.nara img.is-on, .reply-face img.is-on { opacity: 1; }
 .talk { --a: 40px; --fill: rgba(211, 223, 225, 0.93); --t: 3px; z-index: 1; width: min(1180px, 100% - 40px); margin: 380px auto 28px; padding: 44px 36px 30px 44px; color: var(--ink); }
 .talk-body { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 14px 40px; }
 .name { --a: 18px; --b: 18px; --fill: var(--leaf); --line: var(--leaf-line); --dx: 5px; --dy: -5px; position: absolute; top: -40px; left: 34px; z-index: 1; min-width: 270px; padding: 4px 28px 10px; color: var(--white); font-size: 1.5rem; line-height: 1.3; text-align: center; }
 .name small { display: block; margin: 0 0 -2px -8px; color: #dff0a8; font-family: var(--font-label); font-size: 0.8125rem; font-weight: 300; letter-spacing: 0.1em; text-align: left; text-transform: uppercase; }
-.line { font-size: clamp(1.4375rem, 1.2rem + 0.9vw, 1.875rem); line-height: 1.45; animation: speak 700ms steps(24) both; }
+.line { font-size: clamp(1.4375rem, 1.2rem + 0.9vw, 1.875rem); line-height: 1.45; }
+.unsaid { opacity: 0; }
 .line + p { color: var(--ink-soft); }
-@keyframes speak { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.talk-next { position: absolute; right: 26px; top: 12px; min-height: 44px; padding: 4px 26px 4px 8px; border: 0; background: none; color: var(--ink); font-size: 1.0625rem; }
+.talk-next::after { content: ""; position: absolute; top: calc(50% - 7px); right: 6px; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--ink-soft); animation: next 1s steps(2) infinite; }
+.talk-next kbd { margin-right: 4px; padding: 2px 8px 3px; background: var(--lilac); color: var(--white); font-family: var(--font-label); font-size: 0.8125rem; font-weight: 300; letter-spacing: 0.04em; }
+@keyframes next { to { transform: translateX(6px); } }
 .answer { margin-top: 14px; }
 .answer label { display: block; margin-bottom: 4px; }
 .answer textarea { display: block; width: 100%; min-height: 92px; max-height: 260px; padding: 10px 16px; border: 2px solid var(--ink-soft); border-left: 8px solid var(--teal); border-radius: 0; background: var(--white); color: var(--ink); line-height: 1.6; resize: vertical; }
@@ -136,10 +144,13 @@ a { color: inherit; text-underline-offset: 3px; }
 .urgent a { color: var(--red); font-weight: 700; }
 
 .reply { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 34px; margin-top: 26px; }
-.reply-face { width: 116px; height: 116px; background: var(--teal-mid) url('gnosia/nara-serius.svg') 50% 17% / 196px auto no-repeat; clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px); }
+.reply-face { position: relative; width: 116px; height: 116px; overflow: hidden; background: var(--teal-mid); clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px); }
+.reply-face img { top: -19%; left: -34.5%; width: 169%; max-width: none; }
 .reply-text { --a: 0px; --b: 18px; --dx: 6px; --dy: 6px; padding: 16px 26px; color: var(--ink); }
 .reply-text::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); }
 .reply-text i { position: absolute; top: calc(50% - 11px); left: -20px; border: solid transparent; border-width: 11px 20px 11px 0; border-right-color: var(--fog); }
+.reply-line { font-size: 1.3125rem; line-height: 1.45; }
+.reply-note { margin-top: 6px; font-family: var(--font-read); font-size: 1rem; letter-spacing: 0; }
 .notice { margin-top: 8px; padding-top: 8px; border-top: 2px solid var(--orange); font-family: var(--font-read); font-size: 1rem; }
 
 .result-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 40px; margin-top: 34px; }
@@ -180,8 +191,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .result-how { max-width: 70ch; margin-top: 26px; color: var(--fog); font-size: 0.9375rem; }
 #pdfError { margin-top: 14px; color: #ffb3ad; }
 
-.reading { padding: 40px 0 60px; }
-.reading-bar { height: 8px; margin-top: 26px; background: linear-gradient(90deg, #1ea6dc, #55b36a 50%, #e5a01a); animation: read 1.6s ease-in-out infinite; }
+.reading-bar { height: 8px; margin: 14px 0 6px; background: linear-gradient(90deg, #1ea6dc, #55b36a 50%, #e5a01a); animation: read 1.6s ease-in-out infinite; }
 @keyframes read { 0% { clip-path: inset(0 100% 0 0); } 60% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
 
 /* ── Peta kapal: jalan ke halaman lain ── */
@@ -247,15 +257,17 @@ dialog::backdrop { background: rgba(15, 22, 30, 0.75); }
     .nav-link svg { width: 24px; height: 24px; }
     .nav-link[aria-current="page"]::before { top: -2px; left: calc(50% - 9px); border-width: 10px 9px 0; border-color: var(--signal) transparent transparent; }
     .nav-join { display: none; }
-    .scene { min-height: 0; background-position: 50% 0; background-size: auto 620px; background-repeat: no-repeat; }
+    .scene { min-height: 0; background-position: 0 0, 50% 0; background-size: auto, auto 620px; background-repeat: no-repeat; }
     .nara { top: 34px; width: 330px; }
     .talk { --a: 26px; width: calc(100% - 26px); margin: 318px auto 30px 18px; padding: 40px 18px 24px 20px; }
     .name { left: 26px; min-width: 210px; font-size: 1.25rem; }
+    .talk-next { right: 14px; top: 4px; }
+    .talk-next kbd { display: none; }
     .talk-acts { flex-direction: column; gap: 16px; }
     .talk-acts .act { min-height: 54px; }
     .status, .map { padding-block: 56px; }
     .reply { grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: 28px; }
-    .reply-face { width: 76px; height: 76px; background-size: 130px auto; }
+    .reply-face { width: 76px; height: 76px; }
     .reply-text { padding: 14px 18px; }
     .reply-text i { top: 26px; }
     .result-toggle { padding-inline: 20px; }

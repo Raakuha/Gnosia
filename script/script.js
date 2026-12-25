@@ -203,7 +203,8 @@ async function handleSearch() {
   const button = document.getElementById('analyzeBtn');
   button.disabled = true;
   button.textContent = 'Sebentar...';
-  area.innerHTML = `<div class="reading"><h2 tabindex="-1">Membaca ceritamu</h2><div class="reading-bar"></div></div>`;
+  area.innerHTML = `<h2 tabindex="-1">Membaca ceritamu</h2>${naraReply('<div class="reading-bar"></div>')}`;
+  startNaraReply(area, 'pikir', 'Sebentar ya, kubaca dulu ceritamu.');
   showResultArea(area);
 
   try {
@@ -214,7 +215,8 @@ async function handleSearch() {
     console.error(err);
     area.innerHTML = `
       <h2 tabindex="-1">Ceritamu belum terbaca</h2>
-      <p class="result-lead">Server tidak menjawab. Ceritamu masih ada di kotak, jadi kamu bisa mencoba lagi sebentar lagi.</p>`;
+      ${naraReply()}`;
+    startNaraReply(area, 'serius', 'Server tidak menjawab. Ceritamu masih ada di kotak, jadi kamu bisa mencoba lagi sebentar lagi.');
   } finally {
     button.disabled = false;
     button.textContent = 'Cek gejalaku';
@@ -233,8 +235,9 @@ function showResultArea(area) {
 function renderNeedMoreDetail(area, message) {
   area.innerHTML = `
     <h2 tabindex="-1">Ceritakan sedikit lagi</h2>
-    <p class="result-lead">${escapeHtml(message)}</p>
+    ${naraReply()}
     <div class="result-actions"><button type="button" class="act act-main" onclick="editStory()">Tambah cerita</button></div>`;
+  startNaraReply(area, 'sapa', message);
 }
 
 function editStory() {
@@ -272,13 +275,9 @@ function renderResult(area, text, data) {
   area.innerHTML = `
     <p class="ghost" aria-hidden="true">Status</p>
     <h2 tabindex="-1">Lima kemungkinan dari ceritamu</h2>
-    <div class="reply">
-      <div class="reply-face" role="img" aria-label="Nara"></div>
-      <div class="reply-text cut"><i></i>
-        <p>${escapeHtml(data.disclaimer || DISCLAIMER)}</p>
-        ${data.low_confidence ? `<p class="notice">${escapeHtml(data.message)}</p>` : ''}
-      </div>
-    </div>
+    ${naraReply(`
+        <p class="reply-note">${escapeHtml(data.disclaimer || DISCLAIMER)}</p>
+        ${data.low_confidence ? `<p class="notice">${escapeHtml(data.message)}</p>` : ''}`)}
     <div class="result-grid">
     <ol class="result-list">${items}</ol>
     <div class="result-side">
@@ -289,6 +288,8 @@ function renderResult(area, text, data) {
     <p class="story-error" id="pdfError" role="alert"></p>
     <p class="result-how">Persen menunjukkan seberapa cocok ceritamu dengan tiap penyakit menurut model. Sisanya terbagi ke penyakit lain.</p>
     </div></div>`;
+  // Peringatan dan tanda IGD tampil langsung, hanya kalimat pembuka Nara yang diketik
+  startNaraReply(area, 'serius', `Dari ceritamu, yang paling mendekati ${displayName(predictions[0])}. Baca dulu penjelasannya, ya.`);
   toggleCondition(0);
 }
 
