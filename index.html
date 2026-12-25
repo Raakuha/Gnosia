@@ -1,183 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gnosia - Health Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gnosia: cerita keluhanmu, lihat lima kemungkinan penyakit</title>
+    <meta name="description" content="Tulis keluhanmu dengan bahasa sehari-hari. Gnosia menampilkan lima kemungkinan penyakit beserta pertolongan pertamanya.">
     <link rel="stylesheet" href="Assets/style.css">
 </head>
-<body style="background: #f8fafc;">
-    
-    <!-- Top Navigation -->
-    <nav>
+<body>
+    <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
-        <div style="display: flex; gap: 20px; align-items: center;">
-            <a href="index.html" style="text-decoration: none; color: var(--primary); font-weight: 600; border-bottom: 2px solid var(--primary); padding-bottom: 2px;">Home</a>
-
-            <!-- Link Gfit & Health Store: cek login dulu -->
-            <a href="gfit.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Gfit</a>
-            <a href="health-store.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Health Store</a>
-            <a href="Chat.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Chat</a>
-            
-            <!-- Tampil kalau BELUM login -->
-            <div id="nav-guest" style="display: flex; gap: 10px; align-items: center;">
-                <a href="loqin.html" class="btn btn-outline" style="padding: 8px 15px; font-size: 0.9rem;">Sign In</a>
-                <a href="register.html" class="btn btn-primary" style="padding: 8px 15px; font-size: 0.9rem;">Join Now</a>
-            </div>
-
-            <!-- Tampil kalau SUDAH login -->
-            <div id="nav-user" style="display: none; gap: 15px; align-items: center;">
-                <span style="font-weight: 600;" id="greetUserIndex">Hello, User!</span>
-                <button onclick="handleLogout()" class="btn btn-outline" style="padding: 8px 15px; font-size: 0.8rem;">Log Out</button>
-                <a href="profile.html" class="nav-profile-btn" title="Profile">
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-    </svg>
-</a>
-            </div>
+        <nav class="nav-links" aria-label="Menu utama">
+            <a href="index.html" class="nav-link" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
+            <a href="gfit.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+        </nav>
+        <div class="nav-account nav-guest" hidden>
+            <a href="loqin.html" class="btn btn-small">Masuk</a>
+            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header style="padding: 80px 8%; display: flex; align-items: center; min-height: 80vh;">
-        <div style="flex: 1;" class="animate-up">
-            <h1 style="font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px;">Your Health,<br><span style="color: var(--primary);">Simplified.</span></h1>
-            <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 40px; max-width: 500px;">
-                A smart platform for early disease prediction and personalized healthy lifestyle guidance.
-            </p>
-            
-            <!-- Search Box -->
-            <div style="max-width: 560px;">
-                <!-- Input row -->
-                <div style="display: flex; align-items: center; background: white; padding: 8px 8px 8px 16px; border-radius: 14px; box-shadow: var(--shadow); gap: 8px;">
-                    <span style="font-size: 1.1rem; flex-shrink: 0;">🔍</span>
-                    <input type="text" id="mainSearch"
-                        placeholder="Enter your symptoms (e.g., Fever, Headache)"
-                        style="flex: 1; border: none; outline: none; font-size: 0.95rem; color: var(--text-dark); background: transparent; min-width: 0;">
-                    <button onclick="openSymptomPicker()" class="btn btn-outline"
-                        style="border-radius: 10px; white-space: nowrap; padding: 9px 14px; font-size: 0.85rem; flex-shrink: 0;">
-                        🩺 Pick Symptoms
-                    </button>
-                </div>
-                <!-- Analyze button full width below -->
-                <button onclick="requireLoginToAnalyze()" class="btn btn-primary"
-                    style="width: 100%; margin-top: 10px; border-radius: 12px; padding: 13px; font-size: 1rem; font-weight: 700; letter-spacing: 0.01em;">
-                    Analyze Now
-                </button>
-            </div>
-            
-            <!-- Result Area -->
-            <div id="searchResult" style="width: 100%; margin-top: 15px;"></div>
-        </div>
-        
-        <!-- Right Illustration -->
-        <div style="flex: 1; display: flex; justify-content: center;" class="animate-up">
-            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop" alt="Doctor checking patient" style="width: 100%; max-width: 450px; border-radius: 20px; box-shadow: var(--shadow); object-fit: cover;">
+        <div class="nav-account nav-user" hidden>
+            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
         </div>
     </header>
+    <script src="script/nav.js"></script>
 
-    <!-- Ways of Working Section -->
-    <section style="padding: 80px 8%; text-align: center; background: white;">
-        <div class="animate-up">
-            <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Ways of working</h2>
-            <p style="color: var(--text-light); max-width: 600px; margin: 0 auto 50px auto;">
-                Our 3-step process turns your symptoms into actionable health recommendations in less than a minute.
-            </p>
+    <main>
+        <div class="desk">
+            <div class="book">
+                <section class="sheet sheet-story" aria-labelledby="storyTitle">
+                    <div class="story-stick">
+                        <h1 id="storyTitle">Badanmu lagi kenapa?</h1>
+                        <p class="story-lead">Cerita saja seperti ke teman. Nggak perlu istilah medis.</p>
+                        <form class="story-box" id="storyForm" novalidate>
+                            <textarea id="mainSearch" maxlength="2000" aria-labelledby="storyTitle" aria-describedby="storyHint storyError"
+                                placeholder="Dari semalam aku demam tinggi. Kepala sama sendi sakit semua, terus mual habis makan."></textarea>
+                            <p class="story-hint" id="storyHint">Makin jelas makin bagus: apa yang terasa, di bagian mana, sejak kapan.</p>
+                            <p class="story-error" id="storyError" role="alert"></p>
+                            <div class="story-actions">
+                                <button type="button" class="btn" onclick="openSymptomPicker()">Pilih dari daftar</button>
+                                <button type="submit" id="analyzeBtn" class="btn btn-primary">Cek gejalaku</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <div class="spine" aria-hidden="true"></div>
+
+                <section class="sheet" id="searchResult" aria-live="polite">
+                    <h2>Yang kamu dapat di halaman ini</h2>
+                    <ol class="how">
+                        <li><h3>Lima kemungkinan penyakit</h3><p>Diurutkan dari yang paling cocok dengan ceritamu, lengkap dengan persennya.</p></li>
+                        <li><h3>Pertolongan pertama</h3><p>Langkah yang bisa kamu lakukan sekarang untuk tiap kemungkinan.</p></li>
+                        <li><h3>Tanda bahaya</h3><p>Kapan kamu harus berhenti menunggu dan pergi ke IGD.</p></li>
+                    </ol>
+                    <p class="urgent">Sesak berat, nyeri dada hebat, atau pingsan? Jangan isi ini dulu. Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
+                </section>
+            </div>
         </div>
 
-        <div class="card-grid">
-            <div class="stat-card animate-up" style="text-align: center; box-shadow: var(--shadow);">
-                <img src="https://cdn3d.iconscout.com/3d/premium/thumb/medical-report-4993175-4161821.png" alt="Step 1" style="width: 120px; height: 120px; margin-bottom: 20px; object-fit: contain;">
-                <div style="background: #e0f2fe; color: var(--primary); padding: 5px 15px; border-radius: 20px; font-weight: bold; display: inline-block; margin-bottom: 15px;">Step 1</div>
-                <h3 style="font-size: 1.2rem;">Input Symptoms</h3>
-                <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 10px;">Tell us what you are feeling right now in the search box.</p>
-            </div>
-            
-            <div class="stat-card animate-up" style="text-align: center; animation-delay: 0.1s; box-shadow: var(--shadow);">
-                <img src="https://cdn3d.iconscout.com/3d/premium/thumb/artificial-intelligence-5379899-4498361.png" alt="Step 2" style="width: 120px; height: 120px; margin-bottom: 20px; object-fit: contain;">
-                <div style="background: #e0f2fe; color: var(--primary); padding: 5px 15px; border-radius: 20px; font-weight: bold; display: inline-block; margin-bottom: 15px;">Step 2</div>
-                <h3 style="font-size: 1.2rem;">AI Analysis</h3>
-                <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 10px;">Our machine learning model analyzes your data securely.</p>
-            </div>
-
-            <div class="stat-card animate-up" style="text-align: center; animation-delay: 0.2s; box-shadow: var(--shadow);">
-                <img src="https://cdn3d.iconscout.com/3d/premium/thumb/doctor-consultation-4993181-4161827.png" alt="Step 3" style="width: 120px; height: 120px; margin-bottom: 20px; object-fit: contain;">
-                <div style="background: #e0f2fe; color: var(--primary); padding: 5px 15px; border-radius: 20px; font-weight: bold; display: inline-block; margin-bottom: 15px;">Step 3</div>
-                <h3 style="font-size: 1.2rem;">Get Recommendation</h3>
-                <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 10px;">Receive personalized medicine and lifestyle advice.</p>
-            </div>
+        <div class="section more">
+            <section>
+                <h2>Gerak dan makan yang benar</h2>
+                <ul class="ruled more-links section-intro">
+                    <li><a href="gfit-workout.html" onclick="guardedGfitNav(event, 'gfit-workout.html')">Olahraga di rumah <span>30 menit</span></a></li>
+                    <li><a href="mealplan.html" onclick="guardedGfitNav(event, 'mealplan.html')">Isi piring seimbang <span>3 kali makan</span></a></li>
+                    <li><a href="gfit-meditation.html" onclick="guardedGfitNav(event, 'gfit-meditation.html')">Meditasi pemula <span>10 menit</span></a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Rak toko sehat</h2>
+                <div class="shelf">
+                    <img src="Assets/images/med_gaviscon.png" alt="Gaviscon" loading="lazy">
+                    <img src="Assets/images/vit_omega3.png" alt="XXL Nutrition Omega 3" loading="lazy">
+                    <img src="Assets/images/vit_naturelo.png" alt="Multivitamin Naturelo" loading="lazy">
+                </div>
+                <a href="health-store.html" class="btn">Lihat semua produk</a>
+            </section>
         </div>
-    </section>
+    </main>
 
-    <!-- Platform Footer -->
-    <footer class="hs-platform-footer">
-        <div class="hs-footer-grid">
-            <div class="hs-footer-brand">
-                <span class="logo-text">Gnosia</span>
-                <p>Empowering your health through smart technology, trusted products, and personalized care on one integrated platform.</p>
-            </div>
-            <div class="hs-footer-col">
-                <h4>Platform</h4>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="health-store.html">Health Store</a></li>
-                    <li><a href="gfit.html">Gfit</a></li>
-                </ul>
-            </div>
-            <div class="hs-footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Careers</a></li>
-                    <li><a href="#">Partners</a></li>
-                </ul>
-            </div>
-            <div class="hs-footer-col">
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Medical Disclaimer</a></li>
-                    <li><a href="#">Cookie Policy</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="hs-footer-bottom">&copy; 2026 Gnosia Team. All rights reserved.</div>
+    <footer class="site-footer">
+        <a href="index.html" class="logo">Gnosia</a>
+        <p>Gnosia memberi informasi kesehatan umum dan tidak menggantikan dokter. Keadaan gawat? Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
+        <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
     <script src="script/script.js"></script>
-    <script>
-        // Navigasi bebas — siapapun bisa akses gfit & health-store
-        function guardedNav(event, page) {
-            event.preventDefault();
-            window.location.href = page;
-        }
-
-        // -- Analyze guard: harus login dulu --
-        function requireLoginToAnalyze() {
-            if (!localStorage.getItem("isLoggedIn")) {
-                localStorage.setItem("redirectAfterLogin", "index.html");
-                window.location.href = "loqin.html";
-                return;
-            }
-            handleSearch();
-        }
-
-        // Cek status login dan update navbar
-        const isLoggedIn = localStorage.getItem("isLoggedIn");
-        const navGuest   = document.getElementById("nav-guest");
-        const navUser    = document.getElementById("nav-user");
-
-        if (isLoggedIn) {
-            navGuest.style.display = "none";
-            navUser.style.display  = "flex";
-            const email = localStorage.getItem("userEmail");
-            if (email) {
-                const name = email.split("@")[0];
-                document.getElementById("greetUserIndex").textContent = "Hello, " + name + "!";
-            }
-        }
-    </script>
+    <script>initStoryBox();</script>
 </body>
 </html>

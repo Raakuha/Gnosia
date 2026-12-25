@@ -171,6 +171,8 @@ git clone https://github.com/Raakuha/Gnosia_project.git
 cd Gnosia_project
 ```
 
+> **Windows:** klik dua kali `jalankan.bat`. File itu mengerjakan langkah 2 sampai 5 sekaligus.
+
 ### 2. Install Dependencies Backend
 Pastikan Python 3.10 sampai 3.13 sudah terinstall, lalu jalankan:
 ```bash
@@ -193,7 +195,7 @@ Backend akan berjalan di `http://127.0.0.1:8000`
 ### 4. Jalankan Frontend
 Buka terminal kedua dan jalankan:
 ```bash
-python -m http.server 5500
+python -m http.server 5500 --bind 127.0.0.1
 ```
 
 ### 5. Akses Aplikasi
@@ -201,6 +203,15 @@ Buka browser dan arahkan ke:
 ```
 http://localhost:5500/index.html
 ```
+
+### 6. Aktifkan Email Reset Password (opsional)
+Tanpa langkah ini semua fitur lain tetap jalan, hanya reset password yang belum bisa dipakai.
+
+1. Nyalakan Verifikasi 2 Langkah di akun Gmail pengirim.
+2. Buat App Password di https://myaccount.google.com/apppasswords.
+3. Jalankan `python mailer.py` (Windows: klik dua kali `atur-email.bat`), lalu isi alamat Gmail dan App Password. Email percobaan akan dikirim ke alamat itu.
+
+Pengaturan disimpan di `~/.gnosia/email.ini`, di luar folder project. Jangan pernah memasukkannya ke git.
 
 ---
 
@@ -221,7 +232,10 @@ GNOSIA_PROJECT/
 ├── script/
 │   └── script.js               # Frontend logic & API integration
 ├── app.py                      # FastAPI backend
-├── auth.py                     # Akun: daftar, login, logout (SQLite)
+├── auth.py                     # Akun: daftar, login, reset password (SQLite)
+├── mailer.py                   # Pengiriman email lewat SMTP
+├── jalankan.bat                # Pasang dan jalankan semuanya di Windows
+├── atur-email.bat              # Sambungkan Gmail pengirim di Windows
 ├── requirements.txt            # Python dependencies
 ├── requirements-bert.txt       # Dependencies tambahan untuk BERT (opsional)
 ├── index.html                  # Halaman utama
@@ -248,6 +262,8 @@ GNOSIA_PROJECT/
 | POST | `/auth/login` | Login dengan `email` dan `password` |
 | GET | `/auth/me` | Akun yang sedang login |
 | POST | `/auth/logout` | Akhiri sesi login |
+| POST | `/auth/forgot` | Kirim kode reset password ke `email` |
+| POST | `/auth/reset` | Ganti password dengan `email`, `code`, dan `password` baru |
 
 Akun disimpan di `~/.gnosia/gnosia.db`, di luar folder project supaya tidak ikut tersaji oleh `http.server`. Lokasinya bisa diganti lewat environment variable `GNOSIA_DB`. Menghapus file itu menghapus semua akun.
 
@@ -260,6 +276,8 @@ Akun disimpan di `~/.gnosia/gnosia.db`, di luar folder project supaya tidak ikut
 Respons berisi `status`, `message`, `predictions` (5 penyakit), `disclaimer`, dan `model_used`. `confidence` adalah
 probabilitas apa adanya dari 41 kelas, tidak dinormalisasi. Kalau teksnya bukan gejala atau terlalu samar, `status`
 bernilai `need_more_detail` dan `predictions` kosong.
+
+`GET /recommend/{disease}` menerima label model (field `disease`) dan mengembalikan nama Indonesia, penjelasan, pertolongan pertama, tanda harus ke IGD, saran, keparahan, dan sumbernya. Isinya ada di `data/info_penyakit.json`. **Isi ini belum ditinjau tenaga medis.** Kunci di file itu harus tetap sama dengan label model; yang boleh diubah adalah isinya.
 
 ### Contoh Request `/predict`
 
@@ -287,9 +305,9 @@ Atau gunakan model BERT untuk perbandingan:
   "model_used": "Logistic Regression + TF-IDF",
   "input_symptoms": ["itching", "skin_rash", "nodal_skin_eruptions"],
   "top_predictions": [
-    { "disease": "Fungal infection", "confidence": 92.5 },
-    { "disease": "Chicken pox", "confidence": 4.3 },
-    { "disease": "Impetigo", "confidence": 3.2 }
+    { "disease": "Fungal infection", "name": "Infeksi jamur kulit (kurap, panu, kutu air)", "confidence": 92.5 },
+    { "disease": "Chicken pox", "name": "Cacar air", "confidence": 4.3 },
+    { "disease": "Impetigo", "name": "Impetigo (infeksi kulit menular)", "confidence": 3.2 }
   ]
 }
 ```

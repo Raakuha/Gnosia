@@ -1,51 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register | Gnosia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Buat akun | Gnosia</title>
+    <meta name="description" content="Buat akun Gnosia.">
     <link rel="stylesheet" href="Assets/style.css">
 </head>
-<body>
-    <div class="split-screen">
-        <!-- Left Side: Brand Text -->
-        <div class="brand-side" style="background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);">
-            <h1 style="font-size: 3.5rem; margin-bottom: 20px;">Start Your Wellness Journey.</h1>
-            <p style="font-size: 1.2rem; opacity: 0.9;">Create an account to get personalized medical guidance and analysis.</p>
+<body class="auth-page">
+    <main class="auth">
+        <div class="auth-cover">
+            <a href="index.html" class="logo">Gnosia</a>
+            <div class="label"><div class="label-in">
+                <h1>Buku curhat kesehatanmu</h1>
+                <p>Akunmu gratis. Isi tiga kolom, langsung bisa dipakai.</p>
+            </div></div>
         </div>
-        
-        <!-- Right Side: Register Form -->
-        <div class="auth-side animate-up">
-            <div style="width: 100%; max-width: 400px;">
-                <h2 style="font-size: 2.2rem; margin-bottom: 8px;">Create Account</h2>
-                <p style="color: var(--text-light); margin-bottom: 30px;">Get started for free today.</p>
-                
+
+        <div class="auth-side">
+            <div class="auth-form">
+                <h2>Buat akun</h2>
+                <p>Sudah punya akun? <a href="loqin.html">Masuk</a></p>
+
                 <form data-auth="register" onsubmit="handleAuth(event)">
                     <div class="input-box">
-                        <label>Full Name</label>
-                        <input type="text" name="name" autocomplete="name" maxlength="100" placeholder="John Doe" required>
+                        <label for="regName">Nama</label>
+                        <input type="text" id="regName" name="name" maxlength="100" autocomplete="name" required>
                     </div>
-                    
                     <div class="input-box">
-                        <label>Email Address</label>
-                        <input type="email" name="email" autocomplete="email" placeholder="john@example.com" required>
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" name="email" autocomplete="email" placeholder="kamu@contoh.com" required>
                     </div>
-                    
                     <div class="input-box">
-                        <label>Password</label>
-                        <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required>
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" name="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Minimal 8 karakter" required>
                     </div>
-                    
-                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Create Account</button>
+                    <button type="submit" class="btn btn-primary btn-wide">Buat akun</button>
                 </form>
-                
-                <p style="margin-top: 25px; text-align: center; font-size: 0.9rem;">
-                    Already have an account? <a href="loqin.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Log in here</a>
-                </p>
             </div>
         </div>
-    </div>
-    
+    </main>
+
     <script src="script/script.js"></script>
 </body>
 </html>
