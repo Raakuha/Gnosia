@@ -15,10 +15,17 @@ AWET = "public, max-age=31536000, immutable"
 
 
 class GnosiaHandler(SimpleHTTPRequestHandler):
+    def send_response(self, code, message=None):
+        self._kode = code
+        super().send_response(code, message)
+
     def end_headers(self):
         bagian = urlsplit(self.path)
         boleh_simpan = "v=" in bagian.query or bagian.path.endswith(".woff2")
-        self.send_header("Cache-Control", AWET if boleh_simpan else "no-cache")
+        # Hanya jawaban yang berhasil yang boleh disimpan lama. Kalau 404 ikut disimpan,
+        # file yang sempat hilang (misalnya di tengah git pull) akan terus dianggap tidak ada.
+        berhasil = getattr(self, "_kode", 200) in (200, 304)
+        self.send_header("Cache-Control", AWET if boleh_simpan and berhasil else "no-cache")
         super().end_headers()
 
 
