@@ -4,170 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In | Gnosia</title>
+    <meta name="description" content="Sign in to Gnosia.">
     <link rel="stylesheet" href="Assets/style.css">
-    <style>
-        .brand-side-features {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin-top: 40px;
-        }
-        .feature-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        .feature-icon {
-            width: 40px; height: 40px;
-            border-radius: 10px;
-            background: rgba(255,255,255,0.2);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.1rem;
-            flex-shrink: 0;
-        }
-        .feature-text {
-            font-size: 0.9rem;
-            opacity: 0.9;
-            line-height: 1.4;
-        }
-        .divider {
-            display: flex; align-items: center; gap: 12px;
-            margin: 20px 0;
-        }
-        .divider::before, .divider::after {
-            content: ''; flex: 1; height: 1px; background: #e2e8f0;
-        }
-        .divider span { font-size: 0.8rem; color: #94a3b8; font-weight: 500; }
-
-        /* Alert box */
-        .alert-box {
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            margin-bottom: 20px;
-            display: none;
-        }
-        .alert-box.info {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border: 1px solid #bfdbfe;
-            display: flex; align-items: center; gap: 8px;
-        }
-    </style>
 </head>
 <body>
-    <div class="split-screen">
-
-        <!-- Left Side: Brand -->
-        <div class="brand-side" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);">
-            <a href="index.html" style="font-size:1.8rem; font-weight:800; color:white; text-decoration:none; margin-bottom:32px; display:block;">Gnosia</a>
-            <h1 style="font-size: 2.8rem; line-height:1.2; margin-bottom: 16px;">Welcome Back.</h1>
-            <p style="font-size: 1rem; opacity: 0.85; max-width: 340px; line-height:1.6;">
-                Sign in to analyze your symptoms, track your health history, and get personalized medical guidance.
-            </p>
-            <div class="brand-side-features">
-                <div class="feature-row">
-                    <div class="feature-icon">🤖</div>
-                    <div class="feature-text">AI-powered disease prediction with 98%+ accuracy</div>
-                </div>
-                <div class="feature-row">
-                    <div class="feature-icon">📋</div>
-                    <div class="feature-text">Save and track your symptom history over time</div>
-                </div>
-                <div class="feature-row">
-                    <div class="feature-icon">👨‍⚕️</div>
-                    <div class="feature-text">Chat directly with verified medical professionals</div>
-                </div>
-            </div>
+    <main class="split-screen">
+        <div class="brand-side deep-panel">
+            <a href="index.html" class="logo">Gnosia</a>
+            <h1>Welcome back</h1>
+            <p>Sign in to analyze your symptoms and open the full Gfit guides.</p>
+            <ul>
+                <li>Describe how you feel in your own words</li>
+                <li>See five possible conditions</li>
+                <li>Save the result as a PDF for your doctor</li>
+            </ul>
         </div>
 
-        <!-- Right Side: Login Form -->
-        <div class="auth-side animate-up">
-            <div style="width: 100%; max-width: 400px;">
-
-                <!-- Logo mobile -->
-                <a href="index.html" style="display:none; font-size:1.5rem; font-weight:800; color:var(--primary); text-decoration:none; margin-bottom:24px;">Gnosia</a>
-
-                <h2 style="font-size: 2rem; margin-bottom: 6px;">Sign In</h2>
-                <p style="color: var(--text-light); margin-bottom: 28px; font-size:0.9rem;">
-                    Don't have an account?
-                    <a href="register.html" style="color: var(--primary); font-weight: 700; text-decoration: none;">Create one here →</a>
-                </p>
-
-                <!-- Info redirect -->
-                <div class="alert-box info" id="redirectAlert">
-                    🔒 Please sign in to analyze your symptoms.
-                </div>
+        <div class="auth-side">
+            <div class="auth-form">
+                <h2>Sign in</h2>
+                <p>New here? <a href="register.html">Create an account</a></p>
+                <p class="notice" id="redirectAlert" hidden>Please sign in to continue.</p>
 
                 <form data-auth="login" onsubmit="handleAuth(event)">
                     <div class="input-box">
-                        <label>Email Address</label>
+                        <label for="loginEmail">Email address</label>
                         <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
                     </div>
-
                     <div class="input-box">
-                        <label>Password</label>
-                        <div style="position:relative;">
-                            <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required style="padding-right:44px;">
-                            <button type="button" onclick="togglePassword()" style="
-                                position:absolute; right:12px; top:50%; transform:translateY(-50%);
-                                background:none; border:none; cursor:pointer; color:#94a3b8; font-size:1rem;
-                                padding:0; display:flex; align-items:center;" id="eyeBtn">👁️</button>
+                        <label for="loginPassword">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Your password" required>
+                            <button type="button" onclick="togglePassword()" id="eyeBtn" aria-label="Show or hide password">Show</button>
                         </div>
                     </div>
-
-                    <div style="display:flex; justify-content:flex-end; margin: -4px 0 20px;">
-                        <a href="forgot-password.html" style="font-size:0.82rem; color:var(--text-light); text-decoration:none; font-weight:500;"
-                           onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-light)'">
-                            Forgot password?
-                        </a>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" style="width: 100%; font-size:0.95rem; padding:14px;">
-                        Sign In
-                    </button>
+                    <button type="submit" class="btn btn-primary btn-wide">Sign in</button>
                 </form>
 
-                <div class="divider"><span>or continue with</span></div>
-
-                <div style="display:flex; gap:10px;">
-                    <button onclick="alert('Google login coming soon!')" style="
-                        flex:1; padding:11px; border:1.5px solid #e2e8f0; border-radius:10px;
-                        background:white; cursor:pointer; font-size:0.85rem; font-weight:600;
-                        color:#374151; display:flex; align-items:center; justify-content:center; gap:8px;
-                        font-family:inherit; transition:all 0.2s;"
-                        onmouseover="this.style.borderColor='#3b82f6'; this.style.background='#eff6ff'"
-                        onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='white'">
-                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="16" height="16" alt="Google"> Google
-                    </button>
-                    <button onclick="alert('Apple login coming soon!')" style="
-                        flex:1; padding:11px; border:1.5px solid #e2e8f0; border-radius:10px;
-                        background:white; cursor:pointer; font-size:0.85rem; font-weight:600;
-                        color:#374151; display:flex; align-items:center; justify-content:center; gap:8px;
-                        font-family:inherit; transition:all 0.2s;"
-                        onmouseover="this.style.borderColor='#374151'; this.style.background='#f8fafc'"
-                        onmouseout="this.style.borderColor='#e2e8f0'; this.style.background='white'">
-                        🍎 Apple
-                    </button>
-                </div>
-
-                <p style="margin-top:28px; text-align:center; font-size:0.78rem; color:#94a3b8; line-height:1.6;">
-                    By signing in, you agree to our
-                    <a href="#" style="color:var(--primary); text-decoration:none;">Terms of Service</a> and
-                    <a href="#" style="color:var(--primary); text-decoration:none;">Privacy Policy</a>.
-                </p>
-
+                <p class="auth-note"><a href="forgot-password.html">Forgot your password?</a></p>
+                <p class="auth-note">Google and Apple sign-in are coming soon.</p>
             </div>
         </div>
-    </div>
+    </main>
 
     <script src="script/script.js"></script>
     <script>
         // Tampilkan alert kalau user di-redirect dari Analyze
         const redirectTarget = localStorage.getItem("redirectAfterLogin");
         if (redirectTarget) {
-            document.getElementById("redirectAlert").style.display = "flex";
+            document.getElementById("redirectAlert").hidden = false;
         }
 
         // Show/hide password
@@ -176,10 +61,10 @@
             const btn   = document.getElementById("eyeBtn");
             if (input.type === "password") {
                 input.type = "text";
-                btn.textContent = "🙈";
+                btn.textContent = "Hide";
             } else {
                 input.type = "password";
-                btn.textContent = "👁️";
+                btn.textContent = "Show";
             }
         }
     </script>

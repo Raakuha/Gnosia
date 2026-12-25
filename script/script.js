@@ -46,372 +46,311 @@ const ALL_SYMPTOMS = [
 
 let selectedSymptoms = new Set();
 
+// Teks dari pengguna atau server harus lewat sini sebelum masuk ke innerHTML
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+
 // ─────────────────────────────────────────────
-// SYMPTOM PICKER — HELPERS
+// SYMPTOM PICKER
 // ─────────────────────────────────────────────
 function formatLabel(s) {
-  return s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  const text = s.replace(/_/g, ' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function injectSymptomModal() {
   if (document.getElementById('symptomModal')) return;
   document.body.insertAdjacentHTML('beforeend', `
-    <div id="symptomModal" onclick="closeSymptomPickerOnBackdrop(event)" style="
-      display:none; position:fixed; inset:0; z-index:9999;
-      background:rgba(15,23,42,0.55); backdrop-filter:blur(4px);
-      justify-content:center; align-items:center; padding:20px;">
-      <div onclick="event.stopPropagation()" style="
-        background:white; border-radius:24px; width:100%; max-width:680px;
-        max-height:85vh; display:flex; flex-direction:column;
-        box-shadow:0 25px 60px rgba(0,0,0,0.25); overflow:hidden;">
-        <div style="padding:24px 28px 16px; border-bottom:1px solid #f1f5f9;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <div>
-              <h3 style="font-size:1.25rem; font-weight:700; color:#0f172a; margin:0;">Select Your Symptoms</h3>
-              <p style="font-size:0.8rem; color:#64748b; margin:4px 0 0;">Click symptoms to select. Click again to deselect.</p>
-            </div>
-            <button onclick="closeSymptomModal()" style="
-              background:#f1f5f9; border:none; border-radius:50%; width:36px; height:36px;
-              cursor:pointer; font-size:1.1rem; color:#64748b; display:flex;
-              align-items:center; justify-content:center;"
-              onmouseover="this.style.background='#e2e8f0'"
-              onmouseout="this.style.background='#f1f5f9'">✕</button>
-          </div>
-          <div style="position:relative;">
-            <span style="position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:0.95rem; color:#94a3b8;">🔍</span>
-            <input id="symptomSearch" type="text" placeholder="Search symptoms..."
-              oninput="filterSymptoms()" style="
-              width:100%; padding:10px 14px 10px 40px; border-radius:12px;
-              border:2px solid #e2e8f0; font-size:0.9rem; outline:none;
-              font-family:inherit; box-sizing:border-box;"
-              onfocus="this.style.borderColor='#3b82f6'"
-              onblur="this.style.borderColor='#e2e8f0'">
-          </div>
+    <dialog id="symptomModal" aria-labelledby="pickerTitle">
+      <div class="picker-head">
+        <div class="dialog-head">
+          <h2 id="pickerTitle">Pick your symptoms</h2>
+          <button type="button" class="icon-btn" aria-label="Close" onclick="closeSymptomModal()">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
         </div>
-        <div id="selectedPills" style="
-          padding:12px 28px; border-bottom:1px solid #f1f5f9;
-          display:flex; flex-wrap:wrap; gap:8px; min-height:52px; align-items:center;">
-          <span id="pillsPlaceholder" style="font-size:0.82rem; color:#94a3b8;">No symptoms selected yet.</span>
-        </div>
-        <div id="symptomGrid" style="
-          padding:16px 28px; overflow-y:auto; flex:1;
-          display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start;">
-        </div>
-        <div style="
-          padding:16px 28px; border-top:1px solid #f1f5f9;
-          display:flex; justify-content:space-between; align-items:center; background:#fafafa;">
-          <span id="selectedCount" style="font-size:0.85rem; color:#64748b; font-weight:600;">0 symptoms selected</span>
-          <div style="display:flex; gap:10px;">
-            <button onclick="clearSymptoms()" style="
-              padding:9px 18px; border-radius:10px; border:2px solid #e2e8f0;
-              background:white; cursor:pointer; font-size:0.85rem; font-weight:600;
-              color:#64748b; font-family:inherit;"
-              onmouseover="this.style.borderColor='#cbd5e1'"
-              onmouseout="this.style.borderColor='#e2e8f0'">Clear All</button>
-            <button onclick="applySymptoms()" style="
-              padding:9px 20px; border-radius:10px; border:none;
-              background:#3b82f6; color:white; cursor:pointer;
-              font-size:0.85rem; font-weight:600; font-family:inherit;"
-              onmouseover="this.style.background='#1d4ed8'"
-              onmouseout="this.style.background='#3b82f6'">Analyze Now →</button>
-          </div>
-        </div>
+        <input id="symptomSearch" type="search" class="text-input" aria-label="Search symptoms" placeholder="Search symptoms" oninput="filterSymptoms()">
+        <p class="picker-count" id="selectedCount" role="status"></p>
       </div>
-    </div>
+      <div class="picker-grid" id="symptomGrid"></div>
+      <div class="picker-foot dialog-actions">
+        <button type="button" class="btn btn-outline" onclick="clearSymptoms()">Clear</button>
+        <button type="button" class="btn btn-primary" onclick="applySymptoms()">Add to my story</button>
+      </div>
+    </dialog>
   `);
-  renderSymptomGrid(ALL_SYMPTOMS);
+  closeOnBackdrop(document.getElementById('symptomModal'));
+  filterSymptoms();
+  updateSelectedCount();
+}
+
+function closeOnBackdrop(dialog) {
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 }
 
 function renderSymptomGrid(list) {
-  const grid = document.getElementById('symptomGrid');
-  if (!grid) return;
-  grid.innerHTML = list.length === 0
-    ? `<p style="color:#94a3b8; font-size:0.9rem;">No symptoms found.</p>`
-    : list.map(s => {
-        const active = selectedSymptoms.has(s);
-        return `<button onclick="toggleSymptom('${s}')" data-symptom="${s}" style="
-          padding:7px 14px; border-radius:20px; cursor:pointer; font-size:0.8rem;
-          font-weight:500; font-family:inherit; transition:all 0.18s;
-          border:2px solid ${active ? '#3b82f6' : '#e2e8f0'};
-          background:${active ? '#eff6ff' : 'white'};
-          color:${active ? '#1d4ed8' : '#475569'};">
-          ${active ? '✓ ' : ''}${formatLabel(s)}
-        </button>`;
-      }).join('');
+  document.getElementById('symptomGrid').innerHTML = list.map(s =>
+    `<button type="button" class="picker-option" data-symptom="${s}" aria-pressed="${selectedSymptoms.has(s)}"
+      onclick="toggleSymptom('${s}')">${formatLabel(s)}</button>`
+  ).join('') || '<p>No symptoms found. Try another word, or write it in your story.</p>';
 }
 
 function toggleSymptom(s) {
   selectedSymptoms.has(s) ? selectedSymptoms.delete(s) : selectedSymptoms.add(s);
-  updateSelectedPills();
-  const btn = document.querySelector(`[data-symptom="${s}"]`);
-  if (btn) {
-    const active = selectedSymptoms.has(s);
-    btn.style.border = `2px solid ${active ? '#3b82f6' : '#e2e8f0'}`;
-    btn.style.background = active ? '#eff6ff' : 'white';
-    btn.style.color = active ? '#1d4ed8' : '#475569';
-    btn.innerHTML = `${active ? '✓ ' : ''}${formatLabel(s)}`;
-  }
+  document.querySelector(`[data-symptom="${s}"]`)?.setAttribute('aria-pressed', selectedSymptoms.has(s));
+  updateSelectedCount();
 }
 
-function updateSelectedPills() {
-  const container = document.getElementById('selectedPills');
-  const placeholder = document.getElementById('pillsPlaceholder');
-  const counter = document.getElementById('selectedCount');
-  if (!container) return;
-  const arr = [...selectedSymptoms];
-  counter.textContent = `${arr.length} symptom${arr.length !== 1 ? 's' : ''} selected`;
-  if (arr.length === 0) {
-    placeholder.style.display = 'inline';
-    container.querySelectorAll('.pill').forEach(p => p.remove());
-    return;
-  }
-  placeholder.style.display = 'none';
-  container.querySelectorAll('.pill').forEach(p => p.remove());
-  arr.forEach(s => {
-    const pill = document.createElement('span');
-    pill.className = 'pill';
-    pill.style.cssText = `display:inline-flex; align-items:center; gap:5px;
-      padding:4px 10px; border-radius:20px; font-size:0.78rem; font-weight:600;
-      background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;`;
-    pill.innerHTML = `${formatLabel(s)} <span onclick="toggleSymptom('${s}')" style="cursor:pointer; font-size:0.9rem; opacity:0.6;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">✕</span>`;
-    container.appendChild(pill);
-  });
+function updateSelectedCount() {
+  const names = [...selectedSymptoms].map(formatLabel);
+  document.getElementById('selectedCount').textContent = names.length
+    ? `${names.length} selected: ${names.join(', ')}`
+    : 'Nothing selected yet.';
 }
 
 function filterSymptoms() {
-  const q = document.getElementById('symptomSearch').value.toLowerCase().replace(/\s/g, '_');
+  const q = document.getElementById('symptomSearch').value.trim().toLowerCase().replace(/\s+/g, '_');
   renderSymptomGrid(ALL_SYMPTOMS.filter(s => s.includes(q)));
 }
 
 function openSymptomPicker() {
   injectSymptomModal();
-  document.getElementById('symptomModal').style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-  setTimeout(() => document.getElementById('symptomSearch')?.focus(), 100);
+  document.getElementById('symptomModal').showModal();
 }
-
-// BUG FIX #1: Pisahkan closeModal menjadi closeSymptomModal dan closeProductModal
-// agar tidak saling overwrite satu sama lain.
 
 function closeSymptomModal() {
-  const modal = document.getElementById('symptomModal');
-  if (modal) modal.style.display = 'none';
-  document.body.style.overflow = '';
-}
-
-// BUG FIX #2: Ganti nama fungsi backdrop symptom agar tidak konflik.
-function closeSymptomPickerOnBackdrop(e) {
-  if (e.target.id === 'symptomModal') closeSymptomModal();
+  document.getElementById('symptomModal').close();
 }
 
 function clearSymptoms() {
   selectedSymptoms.clear();
-  updateSelectedPills();
-  renderSymptomGrid(ALL_SYMPTOMS);
+  filterSymptoms();
+  updateSelectedCount();
 }
+
+// Baris gejala terakhir yang ditambahkan, supaya bisa diganti tanpa menghapus cerita
+let _pickedLine = '';
 
 function applySymptoms() {
-  if (selectedSymptoms.size === 0) { alert('Please select at least one symptom!'); return; }
-  // ── AUTH GUARD ──
-  if (!localStorage.getItem("isLoggedIn")) {
-    closeSymptomModal();
-    localStorage.setItem("redirectAfterLogin", window.location.pathname);
-    window.location.href = "loqin.html";
-    return;
-  }
-  const input = document.getElementById('mainSearch');
-  if (input) input.value = [...selectedSymptoms].join(', ');
+  const box = document.getElementById('mainSearch');
+  const story = (_pickedLine ? box.value.replace(_pickedLine, '') : box.value).trim();
+  _pickedLine = [...selectedSymptoms].map(s => s.replace(/_/g, ' ')).join(', ');
+  box.value = [story, _pickedLine].filter(Boolean).join('\n');
+  box.dispatchEvent(new Event('input'));
   closeSymptomModal();
-  handleSearch();
+  box.focus();
 }
 
 // ─────────────────────────────────────────────
-// MAIN SEARCH HANDLER
+// STORY BOX
 // ─────────────────────────────────────────────
+function initStoryBox() {
+  const box = document.getElementById('mainSearch');
+  const fitHeight = () => {
+    box.style.height = 'auto';
+    box.style.height = `${box.scrollHeight + 2}px`;
+  };
 
-// Store last result globally for PDF export
+  // Cerita disimpan di tab ini saja, supaya tidak hilang saat pindah ke halaman login
+  box.value = sessionStorage.getItem('symptomDraft') || '';
+  fitHeight();
+  box.addEventListener('input', () => {
+    sessionStorage.setItem('symptomDraft', box.value);
+    showStoryError('');
+    fitHeight();
+  });
+  document.getElementById('storyForm').addEventListener('submit', event => {
+    event.preventDefault();
+    handleSearch();
+  });
+}
+
+function showStoryError(message) {
+  document.getElementById('storyError').textContent = message;
+  document.getElementById('mainSearch').setAttribute('aria-invalid', Boolean(message));
+}
+
+// ─────────────────────────────────────────────
+// ANALYSIS
+// ─────────────────────────────────────────────
+const DISCLAIMER = 'This is an AI estimate, not a medical diagnosis. Please talk to a doctor.';
+
+// Hasil terakhir, dipakai saat menyimpan PDF
 let _lastResult = null;
 
+async function postJson(path, body) {
+  const response = await fetch(`${API_URL}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  return response;
+}
+
+const SYMPTOM_NAMES = new Set(ALL_SYMPTOMS.map(s => s.replace(/_/g, ' ')));
+
+// Pisahkan nama gejala bahasa Inggris (dari daftar pilihan) dari cerita bebas
+function splitStory(text) {
+  const story = [];
+  const symptoms = [];
+  for (const line of text.split('\n')) {
+    const names = line.toLowerCase().split(',').map(name => name.trim()).filter(Boolean);
+    if (names.length && names.every(name => SYMPTOM_NAMES.has(name))) symptoms.push(...names);
+    else story.push(line);
+  }
+  return { story: story.join('\n').trim(), symptoms };
+}
+
+async function predictFromSymptoms(symptoms) {
+  const response = await postJson('/predict', { symptoms, model: 'lr_tfidf', top_n: 5 });
+  if (!response.ok) throw new Error(`Server error: ${response.status}`);
+  return { status: 'ok', predictions: (await response.json()).top_predictions };
+}
+
+// Model curhat hanya paham bahasa Indonesia, sedangkan daftar gejala berbahasa Inggris
+// dan dikenali oleh /predict. Cerita didahulukan, daftar gejala jadi cadangannya.
+async function fetchPredictions(text) {
+  const { story, symptoms } = splitStory(text);
+  if (!story) return { ...await predictFromSymptoms(symptoms), basis: 'symptoms' };
+
+  const response = await postJson('/predict-text', { text: story, top_n: 5 });
+  // Backend lama belum punya /predict-text
+  if (response.status === 404) return { ...await predictFromSymptoms([text]), basis: 'old-model' };
+  if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
+  const data = await response.json();
+  if (!symptoms.length) return data;
+  if (data.status === 'need_more_detail') return { ...await predictFromSymptoms(symptoms), basis: 'symptoms' };
+  return { ...data, basis: 'story' };
+}
+
+const RESULT_NOTES = {
+  'old-model': 'The current model only understands symptom names in English, such as headache or high fever. Results for other text are not reliable.',
+  symptoms: 'This result uses only the symptoms you picked from the list.',
+  story: 'This result uses only the story you wrote. The symptoms you picked from the list are read by a different model and were not added.'
+};
+
 async function handleSearch() {
-    // ── AUTH GUARD ──
-    if (!localStorage.getItem("isLoggedIn")) {
-        localStorage.setItem("redirectAfterLogin", window.location.pathname);
-        window.location.href = "loqin.html";
-        return;
-    }
+  const text = document.getElementById('mainSearch').value.trim();
+  if (!text) {
+    showStoryError('Please write how you feel first.');
+    document.getElementById('mainSearch').focus();
+    return;
+  }
+  if (!localStorage.getItem('isLoggedIn')) {
+    localStorage.setItem('redirectAfterLogin', 'index.html');
+    window.location.href = 'loqin.html';
+    return;
+  }
 
-    const input = document.getElementById('mainSearch').value.trim();
-    const resultDiv = document.getElementById('searchResult');
+  const area = document.getElementById('searchResult');
+  const button = document.getElementById('analyzeBtn');
+  button.disabled = true;
+  button.textContent = 'Analyzing...';
+  area.innerHTML = '<h2 tabindex="-1">Reading your story</h2><p class="result-lead result-wait">This usually takes a moment.</p>';
 
-    if (!input) {
-        resultDiv.innerHTML = `<p style="color:#ef4444;">Please enter your symptoms first.</p>`;
-        return;
-    }
+  try {
+    const data = await fetchPredictions(text);
+    if (data.status === 'need_more_detail') renderNeedMoreDetail(area, data.message);
+    else renderResult(area, text, data);
+  } catch (err) {
+    console.error(err);
+    area.innerHTML = `
+      <h2 tabindex="-1">The analysis did not run</h2>
+      <p class="result-lead">We could not get an answer from the server. Your story is still in the box, so you can try again in a moment.</p>`;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Analyze my symptoms';
+  }
+  area.scrollIntoView({ block: 'start' });
+  area.querySelector('h2').focus({ preventScroll: true });
+}
 
-    resultDiv.innerHTML = `<span style="display:inline-block; animation:pulse 1.5s infinite; color:var(--text-light);">
-        Analyzing "<strong>${input}</strong>" using AI...</span>`;
+function renderNeedMoreDetail(area, message) {
+  area.innerHTML = `
+    <h2 tabindex="-1">Tell us a little more</h2>
+    <p class="result-lead">${escapeHtml(message)}</p>
+    <button type="button" class="btn btn-primary" style="margin-top: var(--space-4)" onclick="editStory()">Add more detail</button>`;
+}
 
-    const symptoms = input.split(/[,]+/).map(s => s.trim().replace(/\s+/g, '_').toLowerCase()).filter(Boolean);
+function editStory() {
+  const box = document.getElementById('mainSearch');
+  box.scrollIntoView({ block: 'center' });
+  box.focus({ preventScroll: true });
+}
 
-    try {
-        const response = await fetch(`${API_URL}/predict`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ symptoms, model: "lr_tfidf", top_n: 3 })
-        });
+function renderResult(area, text, data) {
+  const predictions = data.predictions.slice(0, 5);
+  _lastResult = { text, predictions, recs: {} };
 
-        if (!response.ok) throw new Error(`Server error: ${response.status}`);
-        const data = await response.json();
-        const top1 = data.top_predictions[0];
-        const allPreds = data.top_predictions;
+  const items = predictions.map((p, i) => `
+    <li>
+      <h3>
+        <button type="button" class="result-toggle" aria-expanded="false" aria-controls="condition-${i}" onclick="toggleCondition(${i})">
+          <span class="result-name">${escapeHtml(p.disease)}</span>
+          <span class="result-value">${Number(p.confidence).toFixed(1)}%</span>
+          <svg class="result-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <span class="result-bar"><span style="width: ${Math.min(Number(p.confidence), 100)}%"></span></span>
+        </button>
+      </h3>
+      <div class="result-detail" id="condition-${i}" hidden></div>
+    </li>`).join('');
 
-        // ── Normalisasi Top 3 ──
-        const totalConf = allPreds.reduce((sum, p) => sum + p.confidence, 0);
-        const normalized = allPreds.map(p => ({
-            disease: p.disease,
-            raw: p.confidence,
-            norm: ((p.confidence / totalConf) * 100).toFixed(1)
-        }));
+  area.innerHTML = `
+    <h2 tabindex="-1">Conditions that may fit your story</h2>
+    <p class="result-lead">${escapeHtml(data.disclaimer || DISCLAIMER)}</p>
+    ${data.basis ? `<p class="notice">${RESULT_NOTES[data.basis]}</p>` : ''}
+    <div class="result-layout">
+      <ol class="result-list">${items}</ol>
+      <div class="result-aside">
+        <h3>How to read this</h3>
+        <p>The percentage is how strongly the model leans toward each condition. The rest is spread over other conditions, so the numbers do not add up to 100%.</p>
+        <button type="button" class="btn btn-outline btn-wide" onclick="saveResultAsPDF()">Save as PDF</button>
+        <button type="button" class="btn btn-outline btn-wide" onclick="editStory()">Change my story</button>
+      </div>
+    </div>`;
+  toggleCondition(0);
+}
 
-        // ── Builder panel kiri (dipanggil saat toggle) ──
-        function buildLeftPanel(useNorm) {
-            const conf  = useNorm ? normalized[0].norm : normalized[0].raw;
-            const barW  = Math.min(conf, 100);
-            const othersRows = normalized.slice(1).map(p => `
-                <div style="display:flex; justify-content:space-between; align-items:center;
-                    padding:10px 0; border-top:1px solid #f1f5f9;">
-                    <span style="font-size:0.88rem; color:#374151;">${p.disease}</span>
-                    <span style="font-size:0.88rem; font-weight:700; color:#6b7280;">
-                        ${useNorm ? p.norm : p.raw}%
-                    </span>
-                </div>`).join('');
-            const toggleLabel = useNorm ? '↩ Show Raw %' : '🔄 Normalize to Top 3';
-            const noteText = useNorm
-                ? `<span style="font-size:0.7rem;color:#6b7280;display:block;margin-top:5px;font-style:italic;">Dinormalisasi dari Top 3 (total = 100%)</span>`
-                : `<span style="font-size:0.7rem;color:#6b7280;display:block;margin-top:5px;font-style:italic;">Probabilitas dari 41 kelas penyakit</span>`;
+async function loadRecommendation(result, disease) {
+  if (!result.recs[disease]) {
+    const response = await fetch(`${API_URL}/recommend/${encodeURIComponent(disease)}`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    result.recs[disease] = await response.json();
+  }
+  return result.recs[disease];
+}
 
-            return `
-                <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;
-                    color:#94a3b8;margin-bottom:10px;text-transform:uppercase;">AI Diagnosis Result</p>
+async function toggleCondition(i) {
+  const panel = document.getElementById(`condition-${i}`);
+  const button = document.querySelector(`[aria-controls="condition-${i}"]`);
+  panel.hidden = !panel.hidden;
+  button.setAttribute('aria-expanded', !panel.hidden);
+  if (panel.hidden || panel.dataset.loaded) return;
 
-                <button onclick="_toggleNorm()" style="
-                    padding:5px 12px;border-radius:20px;border:1.5px solid #3b82f6;
-                    background:#eff6ff;color:#3b82f6;font-size:0.72rem;font-weight:700;
-                    font-family:inherit;cursor:pointer;margin-bottom:14px;transition:all 0.2s;"
-                    onmouseover="this.style.background='#dbeafe'"
-                    onmouseout="this.style.background='#eff6ff'">
-                    ${toggleLabel}
-                </button>
-
-                <div style="margin-bottom:16px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <span style="font-size:1.25rem;font-weight:800;color:#0f172a;">${top1.disease}</span>
-                        <span style="font-size:1rem;font-weight:700;color:#3b82f6;">${conf}%</span>
-                    </div>
-                    <div style="width:100%;height:7px;background:#e2e8f0;border-radius:10px;overflow:hidden;">
-                        <div style="width:${barW}%;height:100%;background:#3b82f6;border-radius:10px;transition:width 0.6s ease;"></div>
-                    </div>
-                    ${noteText}
-                </div>
-
-                <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.07em;
-                    color:#94a3b8;text-transform:uppercase;margin-bottom:4px;">Other Possibilities</p>
-                ${othersRows}
-
-                <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;
-                    padding:12px 14px;margin-top:16px;display:flex;gap:10px;align-items:flex-start;">
-                    <span style="font-size:1rem;flex-shrink:0;">⚠️</span>
-                    <p style="font-size:0.78rem;color:#92400e;line-height:1.6;margin:0;">
-                        This is an AI prediction, not a medical diagnosis. Please consult a qualified doctor for professional advice.
-                    </p>
-                </div>
-
-                <button onclick="saveResultAsPDF()" style="
-                    width:100%;padding:12px;border-radius:10px;border:2px solid #3b82f6;
-                    background:white;color:#3b82f6;font-size:0.9rem;font-weight:700;
-                    font-family:inherit;cursor:pointer;margin-top:14px;transition:all 0.2s;"
-                    onmouseover="this.style.background='#eff6ff'"
-                    onmouseout="this.style.background='white'">
-                    Save Result
-                </button>`;
-        }
-
-        // ── Toggle state ──
-        let _useNorm = false;
-        window._toggleNorm = function() {
-            _useNorm = !_useNorm;
-            document.getElementById('leftPanel').innerHTML = buildLeftPanel(_useNorm);
-        };
-
-        // ── Side-by-side layout ──
-        resultDiv.innerHTML = `
-            <div id="resultWrapper" style="display:flex;gap:16px;margin-top:18px;align-items:flex-start;text-align:left;width:100%;">
-                <div id="leftPanel" style="flex:1;min-width:0;background:white;border-radius:14px;
-                    border-left:4px solid #3b82f6;box-shadow:0 4px 20px rgba(0,0,0,0.08);padding:22px;">
-                    ${buildLeftPanel(false)}
-                </div>
-                <div id="recPanel" style="flex:1.05;min-width:0;background:white;border-radius:14px;
-                    border-left:4px solid #f59e0b;box-shadow:0 4px 20px rgba(0,0,0,0.08);padding:22px;">
-                    <p style="color:#94a3b8;font-size:0.85rem;animation:pulse 1.5s infinite;">
-                        Loading disease info...</p>
-                </div>
-            </div>`;
-
-        resultDiv.classList.add('animate-up');
-
-        // ── Fetch recommendation → fill right panel ──
-        try {
-            const recRes = await fetch(`${API_URL}/recommend/${encodeURIComponent(top1.disease)}`);
-            if (!recRes.ok) throw new Error(`Server error: ${recRes.status}`);
-            const rec = await recRes.json();
-            _lastResult = { top1, others: data.top_predictions.slice(1), rec, symptoms };
-
-            const sc = rec.severity_label === 'Mild'     ? '#10b981'
-                     : rec.severity_label === 'Moderate' ? '#f59e0b' : '#ef4444';
-
-            const precHTML = rec.precautions.map(p =>
-                `<div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:8px;">
-                    <span style="color:#3b82f6; font-size:0.8rem; margin-top:2px; flex-shrink:0;">●</span>
-                    <span style="font-size:0.85rem; color:#374151;">${p}</span>
-                </div>`).join('');
-
-            document.getElementById('recPanel').innerHTML = `
-                <h4 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:12px;">
-                    About ${rec.disease}
-                </h4>
-                <p style="font-size:0.84rem; color:#6b7280; line-height:1.75; margin-bottom:14px;">
-                    ${rec.description}
-                </p>
-                <span style="display:inline-block; background:${sc}18; color:${sc};
-                    padding:5px 14px; border-radius:20px; font-size:0.8rem; font-weight:700; margin-bottom:16px;">
-                    ${rec.severity_label} Severity
-                </span>
-                <div style="border-left:3px solid #3b82f6; padding-left:14px;">
-                    <p style="font-size:0.85rem; font-weight:700; color:#0f172a; margin-bottom:10px;">Precautions:</p>
-                    ${precHTML}
-                </div>`;
-        } catch (recErr) {
-            _lastResult = { top1, others: data.top_predictions.slice(1), rec: null, symptoms };
-            document.getElementById('recPanel').innerHTML =
-                `<p style="font-size:0.85rem; color:#94a3b8;">Disease details not available.</p>`;
-            console.warn('Recommendation not available:', recErr.message);
-        }
-
-    } catch (err) {
-        resultDiv.innerHTML = `
-            <div style="background:#fef2f2; padding:15px; border-radius:12px;
-                border-left:4px solid #ef4444; margin-top:15px;">
-                <p style="color:#ef4444; font-size:0.9rem;">❌ Could not connect to AI server. Make sure the backend is running.</p>
-                <p style="color:#94a3b8; font-size:0.8rem; margin-top:5px;">Error: ${err.message}</p>
-            </div>`;
-    }
+  panel.innerHTML = '<p>Loading details...</p>';
+  try {
+    const rec = await loadRecommendation(_lastResult, _lastResult.predictions[i].disease);
+    panel.innerHTML = `
+      <p>${escapeHtml(rec.description)}</p>
+      <h4>What you can do</h4>
+      <ul>${rec.precautions.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+      <h4>Usual severity</h4>
+      <p>${escapeHtml(rec.severity_label)}</p>`;
+    panel.dataset.loaded = 'true';
+  } catch (err) {
+    console.warn('Recommendation not available:', err.message);
+    panel.innerHTML = '<p>Details for this condition are not available right now.</p>';
+  }
 }
 
 // ─────────────────────────────────────────────
 // SAVE RESULT AS PDF
 // ─────────────────────────────────────────────
-function saveResultAsPDF() {
-    if (!_lastResult) { alert('No result to save yet.'); return; }
+async function saveResultAsPDF() {
+    // PDF tetap dibuat walau penjelasan penyakitnya gagal dimuat
+    await loadRecommendation(_lastResult, _lastResult.predictions[0].disease).catch(() => {});
     if (!window.jspdf) {
         const s = document.createElement('script');
         s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
@@ -425,15 +364,18 @@ function saveResultAsPDF() {
 function _generatePDF() {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-    const { top1, others, rec, symptoms } = _lastResult;
+    const [top1, ...others] = _lastResult.predictions;
+    const rec = _lastResult.recs[top1.disease];
     const now = new Date();
     const dateStr = now.toLocaleDateString('id-ID', { day:'2-digit', month:'long', year:'numeric' });
     const timeStr = now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
     const email = localStorage.getItem('userEmail') || '—';
     const W = 210, M = 18;
+    let y = 51;
+    const ensureSpace = height => { if (y + height > 280) { doc.addPage(); y = 22; } };
 
     // Header bar
-    doc.setFillColor(37, 99, 235);
+    doc.setFillColor(11, 99, 119);
     doc.rect(0, 0, W, 28, 'F');
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
@@ -449,8 +391,8 @@ function _generatePDF() {
     doc.setTextColor(15, 23, 42);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
-    doc.text('AI Diagnosis Result', M, 40);
-    doc.setDrawColor(59, 130, 246);
+    doc.text('Conditions that may fit your story', M, 40);
+    doc.setDrawColor(11, 99, 119);
     doc.setLineWidth(0.8);
     doc.line(M, 43, W - M, 43);
 
@@ -458,27 +400,26 @@ function _generatePDF() {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(100, 116, 139);
-    doc.text('Symptoms:', M, 51);
+    doc.text('Your story:', M, 51);
     doc.setTextColor(15, 23, 42);
-    const sympText = doc.splitTextToSize(
-        symptoms.map(s => s.replace(/_/g, ' ')).join(', '), W - M * 2 - 28);
+    const sympText = doc.splitTextToSize(_lastResult.text, W - M * 2 - 28);
     doc.text(sympText, M + 28, 51);
 
-    let y = 51 + sympText.length * 5 + 6;
+    y += sympText.length * 5 + 6;
 
     // Top prediction box
-    doc.setFillColor(239, 246, 255);
+    doc.setFillColor(224, 238, 239);
     doc.roundedRect(M, y, W - M * 2, 24, 3, 3, 'F');
-    doc.setFillColor(59, 130, 246);
+    doc.setFillColor(11, 99, 119);
     doc.roundedRect(M, y, 3, 24, 1, 1, 'F');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
-    doc.text('TOP PREDICTION', M + 8, y + 7);
+    doc.text('BEST MATCH', M + 8, y + 7);
     doc.setFontSize(13);
     doc.setTextColor(15, 23, 42);
     doc.text(top1.disease, M + 8, y + 17);
-    doc.setTextColor(37, 99, 235);
+    doc.setTextColor(11, 99, 119);
     doc.setFontSize(12);
     doc.text(`${top1.confidence}%`, W - M - 5, y + 17, { align: 'right' });
 
@@ -486,7 +427,7 @@ function _generatePDF() {
     y += 26;
     doc.setFillColor(226, 232, 240);
     doc.roundedRect(M, y, W - M * 2, 4, 2, 2, 'F');
-    doc.setFillColor(59, 130, 246);
+    doc.setFillColor(11, 99, 119);
     const barW = ((W - M * 2) * Math.min(top1.confidence, 100)) / 100;
     doc.roundedRect(M, y, barW, 4, 2, 2, 'F');
 
@@ -516,6 +457,7 @@ function _generatePDF() {
 
     // Disease info
     if (rec) {
+        ensureSpace(90);
         const sc = rec.severity_label === 'Mild'     ? [16, 185, 129]
                  : rec.severity_label === 'Moderate' ? [245, 158, 11] : [239, 68, 68];
 
@@ -554,18 +496,20 @@ function _generatePDF() {
         y += 7;
 
         rec.precautions.forEach(p => {
-            doc.setFillColor(59, 130, 246);
+            doc.setFillColor(11, 99, 119);
             doc.circle(M + 2, y - 1.5, 1.2, 'F');
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9);
             doc.setTextColor(55, 65, 81);
             const lines = doc.splitTextToSize(p, W - M * 2 - 8);
+            ensureSpace(lines.length * 5 + 2);
             doc.text(lines, M + 7, y);
             y += lines.length * 5 + 2;
         });
     }
 
     y += 6;
+    ensureSpace(18);
 
     // Disclaimer
     doc.setFillColor(255, 251, 235);
@@ -613,7 +557,7 @@ function showAuthError(form, message) {
     if (!box) {
         box = document.createElement("p");
         box.setAttribute("role", "alert");
-        box.style.cssText = "color:#b91c1c; font-size:0.88rem; margin:0 0 14px;";
+        box.className = "story-error";
         form.querySelector('button[type="submit"]').before(box);
     }
     box.textContent = message;
@@ -688,16 +632,6 @@ async function syncSession() {
     }
 }
 syncSession();
-
-// ─────────────────────────────────────────────
-// SCROLL ANIMATION
-// ─────────────────────────────────────────────
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('animate-up');
-    });
-});
-document.querySelectorAll('.stat-card, header > div').forEach(el => observer.observe(el));
 
 // ─────────────────────────────────────────────
 // HEALTH STORE — PRODUCT INFO MODAL
@@ -894,89 +828,59 @@ const PRODUCT_DATA = {
   }
 };
 
-// ── AUTH-GATED wrappers ──────────────────────────────────────────
+// ─────────────────────────────────────────────
+// PINTU MASUK UNTUK TAMU
+// ─────────────────────────────────────────────
+function showLoginDialog(message) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "dialog-small";
+    dialog.setAttribute("aria-labelledby", "loginDialogTitle");
+    dialog.innerHTML = `
+        <h2 id="loginDialogTitle" style="font-size: var(--text-title)">Sign in to continue</h2>
+        <p>${escapeHtml(message)} No account yet? <a href="register.html">Create one for free</a>.</p>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-outline">Not now</button>
+            <a href="loqin.html" class="btn btn-primary">Sign in</a>
+        </div>`;
+    dialog.querySelector("button").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => dialog.remove());
+    closeOnBackdrop(dialog);
+    document.body.appendChild(dialog);
+    dialog.showModal();
+}
+
 function guardedProductModal(productId) {
-    if (!localStorage.getItem("isLoggedIn")) {
-        localStorage.setItem("redirectAfterLogin", "health-store.html");
-        // Tampilkan mini-prompt dulu biar UX lebih smooth
-        const overlay = document.createElement("div");
-        overlay.id = "loginPromptOverlay";
-        overlay.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9998;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.2s ease;";
-        overlay.innerHTML = `
-            <div style="background:white;border-radius:20px;padding:36px 32px;max-width:380px;width:90%;text-align:center;box-shadow:0 24px 64px rgba(15,23,42,0.18);animation:slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);">
-                <div style="width:56px;height:56px;border-radius:16px;background:#eff6ff;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.5rem;">🔒</div>
-                <h3 style="font-size:1.2rem;font-weight:700;color:#0f172a;margin-bottom:10px;">Login Required</h3>
-                <p style="font-size:0.88rem;color:#64748b;line-height:1.6;margin-bottom:24px;">Sign in to view full product details, ingredients, and health recommendations.</p>
-                <div style="display:flex;gap:10px;">
-                    <button onclick="document.getElementById('loginPromptOverlay').remove()" style="flex:1;padding:11px;border:1.5px solid #e2e8f0;border-radius:10px;background:white;cursor:pointer;font-size:0.88rem;font-weight:600;color:#374151;font-family:inherit;">Cancel</button>
-                    <a href="loqin.html" style="flex:1;padding:11px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;font-size:0.88rem;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;">Sign In</a>
-                </div>
-                <p style="margin-top:14px;font-size:0.78rem;color:#94a3b8;">No account yet? <a href="register.html" style="color:#3b82f6;font-weight:600;text-decoration:none;">Register for free →</a></p>
-            </div>`;
-        overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
-        document.body.appendChild(overlay);
+    if (localStorage.getItem("isLoggedIn")) {
+        openProductModal(productId);
         return;
     }
-    openProductModal(productId);
+    localStorage.setItem("redirectAfterLogin", "health-store.html");
+    showLoginDialog("Product details and ingredients are for members.");
 }
 
 function guardedGfitNav(event, page) {
+    if (localStorage.getItem("isLoggedIn")) return;
     event.preventDefault();
-    if (localStorage.getItem("isLoggedIn")) {
-        window.location.href = page;
-    } else {
-        localStorage.setItem("redirectAfterLogin", page);
-        const overlay = document.createElement("div");
-        overlay.id = "loginPromptOverlay";
-        overlay.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.55);z-index:9998;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.2s ease;";
-        overlay.innerHTML = `
-            <div style="background:white;border-radius:20px;padding:36px 32px;max-width:380px;width:90%;text-align:center;box-shadow:0 24px 64px rgba(15,23,42,0.18);animation:slideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);">
-                <div style="width:56px;height:56px;border-radius:16px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.5rem;">🌿</div>
-                <h3 style="font-size:1.2rem;font-weight:700;color:#0f172a;margin-bottom:10px;">Members Only</h3>
-                <p style="font-size:0.88rem;color:#64748b;line-height:1.6;margin-bottom:24px;">Sign in to access full workout guides, meal plans, and meditation sessions.</p>
-                <div style="display:flex;gap:10px;">
-                    <button onclick="document.getElementById('loginPromptOverlay').remove()" style="flex:1;padding:11px;border:1.5px solid #e2e8f0;border-radius:10px;background:white;cursor:pointer;font-size:0.88rem;font-weight:600;color:#374151;font-family:inherit;">Cancel</button>
-                    <a href="loqin.html" style="flex:1;padding:11px;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:white;font-size:0.88rem;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;">Sign In</a>
-                </div>
-                <p style="margin-top:14px;font-size:0.78rem;color:#94a3b8;">No account yet? <a href="register.html" style="color:#10b981;font-weight:600;text-decoration:none;">Register for free →</a></p>
-            </div>`;
-        overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.remove(); });
-        document.body.appendChild(overlay);
-    }
+    localStorage.setItem("redirectAfterLogin", page);
+    showLoginDialog("The full workout, meal and meditation guides are for members.");
 }
 
 function openProductModal(id) {
   const p = PRODUCT_DATA[id];
   if (!p) return;
-  document.getElementById('pm-badge').textContent = p.badge;
-  document.getElementById('pm-name').textContent = p.name;
-  document.getElementById('pm-komposisi').textContent = p.komposisi;
-  document.getElementById('pm-indikasi').textContent = p.indikasi;
-  document.getElementById('pm-dosis').textContent = p.dosis;
-  document.getElementById('pm-aturan').textContent = p.aturan;
-  document.getElementById('pm-alternatif').textContent = p.alternatif;
-  document.getElementById('pm-efek').textContent = p.efek;
+  const fields = { badge: p.badge, name: p.name, komposisi: p.komposisi, indikasi: p.indikasi,
+                   dosis: p.dosis, aturan: p.aturan, alternatif: p.alternatif, efek: p.efek };
+  Object.entries(fields).forEach(([key, value]) => {
+    document.getElementById(`pm-${key}`).textContent = value;
+  });
   const modal = document.getElementById('productModal');
-  modal.style.display = 'flex';
-  document.body.style.overflow = 'hidden';
+  modal.showModal();
+  modal.scrollTop = 0;
 }
 
-// BUG FIX #3: closeProductModal sekarang punya fungsi closenya sendiri
-// dan memeriksa e.target dengan benar sebelum menutup modal.
-function closeProductModal(e) {
-  if (e && e.target.id !== 'productModal') return;
-  const modal = document.getElementById('productModal');
-  if (modal) modal.style.display = 'none';
-  document.body.style.overflow = '';
+function closeProductModal() {
+  document.getElementById('productModal').close();
 }
 
-// BUG FIX #4: Satu event listener ESC terpadu untuk menutup modal manapun yang sedang terbuka.
-// Menggantikan dua addEventListener('keydown') yang duplikat di kode asli.
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    const symptomModal = document.getElementById('symptomModal');
-    const productModal = document.getElementById('productModal');
-    if (symptomModal && symptomModal.style.display === 'flex') closeSymptomModal();
-    if (productModal && productModal.style.display === 'flex') closeProductModal(null);
-  }
-});
+const productModal = document.getElementById('productModal');
+if (productModal) closeOnBackdrop(productModal);

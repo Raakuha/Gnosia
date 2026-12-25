@@ -3,803 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mindfulness & Meditation | Gnosia Gfit</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Mindfulness &amp; Meditation | Gnosia Gfit</title>
+    <meta name="description" content="A guided 10-minute meditation with a timer for each phase.">
     <link rel="stylesheet" href="Assets/style.css">
     <style>
-        :root {
-            --navy:      #1a2e6e;
-            --navy-dark: #0f1d4a;
-            --navy-mid:  #1e3a8a;
-            --blue:      #3b82f6;
-            --green:     #0d5c3a;
-            --green-mid: #0e6b44;
-            --light-bg:  #e8eef8;
-            --card-bg:   #f0f5ff;
-            --white:     #ffffff;
-            --text-main: #0f172a;
-            --text-soft: #64748b;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #f0f4fb;
-            color: var(--text-main);
-            overflow-x: hidden;
-        }
-
-        /* ── HERO ── */
-        .med-hero {
-            position: relative;
-            width: 100%;
-            height: 460px;
-            overflow: hidden;
-        }
-        .med-hero-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 30%;
-            filter: brightness(0.55);
-        }
-        .med-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(10,20,60,0.35) 0%, rgba(10,20,60,0.65) 100%);
-        }
-        .med-hero-content {
-            position: absolute;
-            bottom: 60px;
-            left: 8%;
-            max-width: 620px;
-        }
-        .med-hero-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #10b981;
-            color: white;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 5px 13px;
-            border-radius: 20px;
-            margin-bottom: 18px;
-        }
-        .med-hero-title {
-            font-size: 2.7rem;
-            font-weight: 800;
-            color: white;
-            line-height: 1.2;
-            margin-bottom: 14px;
-        }
-        .med-hero-desc {
-            font-size: 0.95rem;
-            color: rgba(255,255,255,0.85);
-            line-height: 1.7;
-            max-width: 500px;
-        }
-
-        /* ── SECTIONS WRAPPER ── */
-        .med-section {
-            padding: 72px 8%;
-        }
-        .med-section-title {
-            font-size: 1.7rem;
-            font-weight: 800;
-            color: var(--navy);
-            text-align: center;
-            margin-bottom: 10px;
-        }
-        .med-section-sub {
-            font-size: 0.88rem;
-            color: var(--text-soft);
-            text-align: center;
-            max-width: 560px;
-            margin: 0 auto 44px;
-            line-height: 1.7;
-        }
-
-        /* ── PREP CARDS ── */
-        .prep-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-        .prep-card {
-            background: white;
-            border-radius: 18px;
-            padding: 30px 26px;
-            border: 1.5px solid #e2e8f0;
-            transition: box-shadow 0.25s, transform 0.25s;
-        }
-        .prep-card:hover {
-            box-shadow: 0 12px 32px rgba(30,58,138,0.1);
-            transform: translateY(-4px);
-        }
-        .prep-icon-wrap {
-            width: 50px; height: 50px;
-            border-radius: 14px;
-            background: var(--navy);
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 18px;
-        }
-        .prep-icon-wrap svg { color: white; }
-        .prep-card h3 {
-            font-size: 1rem; font-weight: 700;
-            color: var(--text-main); margin-bottom: 10px;
-        }
-        .prep-card p {
-            font-size: 0.85rem; color: var(--text-soft); line-height: 1.7;
-        }
-
-        /* ── GUIDE SECTION ── */
-        .guide-section {
-            background: var(--light-bg);
-            padding: 72px 8%;
-        }
-        .guide-layout {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 48px;
-            align-items: start;
-        }
-        .guide-sidebar h2 {
-            font-size: 1.5rem; font-weight: 800;
-            color: var(--navy); line-height: 1.3; margin-bottom: 14px;
-        }
-        .guide-sidebar p {
-            font-size: 0.85rem; color: var(--text-soft); line-height: 1.7; margin-bottom: 24px;
-        }
-        .guide-meta-card {
-            background: white;
-            border-radius: 14px;
-            padding: 18px 20px;
-            border: 1.5px solid #e2e8f0;
-        }
-        .guide-meta-row {
-            display: flex; align-items: center; gap: 10px;
-            font-size: 0.85rem; color: var(--text-main); font-weight: 500;
-            padding: 6px 0;
-        }
-        .guide-meta-row:not(:last-child) { border-bottom: 1px solid #f1f5f9; }
-        .guide-meta-icon {
-            width: 28px; height: 28px; border-radius: 8px;
-            background: #eff6ff;
-            display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0;
-        }
-
-        /* Steps */
-        .guide-steps { display: flex; flex-direction: column; gap: 18px; }
-        .guide-step {
-            background: white;
-            border-radius: 16px;
-            overflow: hidden;
-            display: grid;
-            border: 1.5px solid #e2e8f0;
-            transition: box-shadow 0.25s, transform 0.25s;
-            cursor: pointer;
-        }
-        .guide-step:hover {
-            box-shadow: 0 10px 28px rgba(30,58,138,0.1);
-            transform: translateY(-2px);
-        }
-
-        /* Odd: img left */
-        .guide-step.img-left { grid-template-columns: 200px 1fr; }
-        /* Even: img right */
-        .guide-step.img-right { grid-template-columns: 1fr 200px; }
-
-        .guide-step-img {
-            width: 100%; height: 200px;
-            object-fit: cover;
-        }
-        .guide-step.img-right .guide-step-img { order: 2; }
-        .guide-step.img-right .guide-step-body { order: 1; }
-
-        .guide-step-body {
-            padding: 26px 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .guide-step-num {
-            font-size: 2rem; font-weight: 800;
-            color: var(--blue); line-height: 1;
-            margin-bottom: 6px;
-        }
-        .guide-step-title {
-            font-size: 1rem; font-weight: 700;
-            color: var(--text-main); margin-bottom: 10px;
-        }
-        .guide-step-desc {
-            font-size: 0.84rem; color: var(--text-soft);
-            line-height: 1.75; text-align: justify;
-        }
-
-        /* ── TIMER ── */
-        .timer-section {
-            padding: 72px 8%;
-            text-align: center;
-        }
-        .timer-wrap {
-            max-width: 380px;
-            margin: 0 auto;
-        }
-        .timer-ring-wrap {
-            position: relative;
-            width: 220px; height: 220px;
-            margin: 32px auto;
-        }
-        .timer-ring-svg {
-            transform: rotate(-90deg);
-        }
-        .timer-ring-bg {
-            fill: none;
-            stroke: #e2e8f0;
-            stroke-width: 10;
-        }
-        .timer-ring-progress {
-            fill: none;
-            stroke: var(--blue);
-            stroke-width: 10;
-            stroke-linecap: round;
-            stroke-dasharray: 628;
-            stroke-dashoffset: 628;
-            transition: stroke-dashoffset 0.5s linear;
-        }
-        .timer-display {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        .timer-digits {
-            font-size: 2.8rem; font-weight: 800;
-            color: var(--navy); line-height: 1;
-        }
-        .timer-label {
-            font-size: 0.78rem; color: var(--text-soft);
-            font-weight: 600; margin-top: 4px;
-            text-transform: uppercase; letter-spacing: 0.07em;
-        }
-
-        .timer-phase {
-            font-size: 0.9rem; font-weight: 600;
-            color: var(--blue); margin-bottom: 8px;
-        }
-        .timer-phase-desc {
-            font-size: 0.82rem; color: var(--text-soft);
-            line-height: 1.6; margin-bottom: 28px;
-        }
-
-        .timer-controls { display: flex; gap: 12px; justify-content: center; }
-        .timer-btn {
-            padding: 11px 28px;
-            border-radius: 12px;
-            font-size: 0.88rem; font-weight: 700;
-            cursor: pointer; border: none;
-            transition: all 0.2s;
-            font-family: 'Poppins', sans-serif;
-        }
-        .timer-btn-primary {
-            background: var(--navy);
-            color: white;
-        }
-        .timer-btn-primary:hover {
-            background: var(--blue);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(59,130,246,0.3);
-        }
-        .timer-btn-secondary {
-            background: white;
-            color: var(--navy);
-            border: 1.5px solid #e2e8f0;
-        }
-        .timer-btn-secondary:hover {
-            background: #f0f5ff;
-            border-color: var(--blue);
-        }
-
-        .timer-phase-bar {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            margin-top: 26px;
-        }
-        .phase-chip {
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-size: 0.75rem; font-weight: 600;
-            background: white;
-            border: 1.5px solid #e2e8f0;
-            color: var(--text-soft);
-            transition: all 0.2s;
-        }
-        .phase-chip.active {
-            background: var(--navy);
-            color: white;
-            border-color: var(--navy);
-        }
-
-        /* ── BENEFITS ── */
-        .benefits-section {
-            padding: 72px 8%;
-            background: var(--light-bg);
-        }
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: auto auto;
-            gap: 16px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .benefit-card {
-            border-radius: 18px;
-            padding: 28px 26px;
-            transition: transform 0.25s, box-shadow 0.25s;
-            cursor: default;
-        }
-        .benefit-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 14px 34px rgba(0,0,0,0.12);
-        }
-
-        .benefit-card.navy {
-            background: var(--navy);
-            color: white;
-            grid-column: 1; grid-row: 1;
-        }
-        .benefit-card.light-blue {
-            background: var(--card-bg);
-            color: var(--text-main);
-            grid-column: 2; grid-row: 1;
-        }
-        .benefit-card.blue {
-            background: #3b82f6;
-            color: white;
-            grid-column: 1; grid-row: 2;
-        }
-        .benefit-card.green {
-            background: var(--green);
-            color: white;
-            grid-column: 2; grid-row: 2;
-        }
-
-        .benefit-icon-wrap {
-            width: 42px; height: 42px; border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 18px;
-            background: rgba(255,255,255,0.15);
-        }
-        .benefit-card.light-blue .benefit-icon-wrap {
-            background: rgba(59,130,246,0.12);
-        }
-        .benefit-card h3 {
-            font-size: 1rem; font-weight: 700; margin-bottom: 10px;
-        }
-        .benefit-card.light-blue h3 { color: var(--navy); }
-        .benefit-card p {
-            font-size: 0.82rem; line-height: 1.7;
-            opacity: 0.88;
-        }
-        .benefit-card.light-blue p { color: var(--text-soft); opacity: 1; }
-
-        /* Emotional Regulation – wide row */
-        .benefit-card.green {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-        .benefit-card.green .benefit-text h3 { font-size: 1.1rem; }
-        .benefit-card.green .benefit-icon-wrap { flex-shrink: 0; }
-
-        /* ── FOOTER ── */
-        .med-footer {
-            background: var(--navy);
-            color: #e0e7ff;
-            padding: 48px 8% 28px;
-        }
-        .med-footer-grid {
-            display: grid;
-            grid-template-columns: 1.4fr repeat(3, 1fr);
-            gap: 40px;
-            max-width: 1100px;
-            margin: 0 auto 36px;
-        }
-        .med-footer-brand .logo-text {
-            font-size: 1.5rem; font-weight: 800;
-            color: white; display: flex;
-            align-items: center; gap: 8px; margin-bottom: 12px;
-        }
-        .med-footer-brand .logo-icon {
-            width: 32px; height: 32px; border-radius: 8px;
-            background: var(--blue);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1rem;
-        }
-        .med-footer-brand p {
-            font-size: 0.85rem; color: #bfdbfe;
-            line-height: 1.7; max-width: 240px;
-        }
-        .med-footer-col h4 {
-            font-size: 0.75rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.08em;
-            color: #93c5fd; margin-bottom: 16px;
-        }
-        .med-footer-col ul { list-style: none; }
-        .med-footer-col li { margin-bottom: 10px; }
-        .med-footer-col a {
-            color: #dbeafe; text-decoration: none;
-            font-size: 0.88rem; font-weight: 500;
-            transition: color 0.2s;
-        }
-        .med-footer-col a:hover { color: white; }
-        .med-footer-bottom {
-            text-align: center; padding-top: 24px;
-            border-top: 1px solid rgba(255,255,255,0.12);
-            font-size: 0.82rem; color: #93c5fd;
-        }
-
-        /* ── SCROLL REVEAL ── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(36px);
-            transition: opacity 0.65s cubic-bezier(0.4,0,0.2,1),
-                        transform 0.65s cubic-bezier(0.4,0,0.2,1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-
-        /* ── RESPONSIVE ── */
-        @media (max-width: 1024px) {
-            .guide-layout { grid-template-columns: 1fr; }
-            .guide-sidebar { max-width: 400px; }
-            .prep-grid { grid-template-columns: 1fr 1fr; }
-        }
+        .steps { margin-top: var(--space-6); }
+        .step { display: grid; grid-template-columns: minmax(0, 1fr) 240px; align-items: center; gap: var(--space-6); }
+        .step img { width: 100%; height: 160px; border-radius: var(--radius-card); object-fit: cover; }
+        .step .step-time { margin-top: 0; color: var(--brand); font-weight: 600; }
+        .timer { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .timer-phases { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-5); }
+        .phase-chip { padding: var(--space-1) var(--space-3); border-radius: var(--radius-control); color: var(--muted); font-size: var(--text-small); font-weight: 600; }
+        .phase-chip.active { background: var(--brand); color: var(--on-brand); }
+        .timer-ring { position: relative; margin: var(--space-6) 0 var(--space-5); }
+        .timer-ring svg { display: block; transform: rotate(-90deg); }
+        .ring-bg, .ring-progress { fill: none; stroke: var(--line); stroke-width: 10; }
+        .ring-progress { stroke: var(--brand); stroke-linecap: round; }
+        .timer-display { position: absolute; inset: 0; display: grid; place-content: center; color: var(--muted); }
+        .timer-digits { color: var(--ink); font-family: var(--font-display); font-size: var(--text-hero); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+        .timer-phase { font-weight: 600; }
+        .timer-desc { min-height: 5em; max-width: 44ch; color: var(--muted); }
+        .timer-controls { display: flex; gap: var(--space-3); }
         @media (max-width: 768px) {
-            .med-hero { height: 360px; }
-            .med-hero-title { font-size: 1.9rem; }
-            .prep-grid { grid-template-columns: 1fr; }
-            .guide-step.img-left,
-            .guide-step.img-right { grid-template-columns: 1fr; }
-            .guide-step.img-right .guide-step-img { order: 0; }
-            .guide-step.img-right .guide-step-body { order: 1; }
-            .guide-step-img { height: 180px; }
-            .benefits-grid { grid-template-columns: 1fr; }
-            .benefit-card.navy,
-            .benefit-card.light-blue,
-            .benefit-card.blue,
-            .benefit-card.green {
-                grid-column: 1; grid-row: auto;
-            }
-            .med-footer-grid { grid-template-columns: 1fr; gap: 24px; }
+            .steps > li { grid-template-columns: 32px minmax(0, 1fr); }
+            .step { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
         }
     </style>
 </head>
-
-<!-- AUTH GUARD -->
 <script>
     if (!localStorage.getItem("isLoggedIn")) {
         window.location.href = "loqin.html";
     }
 </script>
-
 <body>
-
-    <!-- Navigation -->
-    <nav>
+    <nav class="site-nav" aria-label="Main">
         <a href="index.html" class="logo">Gnosia</a>
-        <div style="display:flex;gap:20px;align-items:center;">
-            <a href="index.html" style="text-decoration:none;color:var(--text-dark);font-weight:600;">Home</a>
-            <a href="health-store.html" style="text-decoration:none;color:var(--text-dark);font-weight:600;">Health Store</a>
-            <a href="gfit.html" style="text-decoration:none;color:var(--primary);font-weight:600;border-bottom:2px solid var(--primary);padding-bottom:2px;">Gfit</a>
-            <a href="Chat.html" style="text-decoration:none;color:var(--text-dark);font-weight:600;">Chat</a>
-            <span style="font-weight:600;margin-left:6px;" id="greetUser">Hello, User!</span>
-            <button onclick="handleLogout()" class="btn btn-outline" style="padding:8px 15px;font-size:0.8rem;">Log Out</button>
-            <a href="profile.html" class="nav-profile-btn" title="Profile">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                </svg>
-            </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="gfit.html" class="nav-link" aria-current="page">Gfit</a>
+            <a href="health-store.html" class="nav-link">Health Store</a>
+            <a href="Chat.html" class="nav-link">Chat</a>
+            <div class="nav-guest" hidden>
+                <a href="loqin.html" class="btn btn-outline btn-small">Sign In</a>
+                <a href="register.html" class="btn btn-primary btn-small">Join Now</a>
+            </div>
+            <div class="nav-user" hidden>
+                <span class="nav-greeting">Hello!</span>
+                <button type="button" class="nav-logout btn btn-outline btn-small">Log Out</button>
+                <a href="profile.html" class="nav-profile-btn" title="Profile" aria-label="Profile"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a>
+            </div>
         </div>
     </nav>
+    <script src="script/nav.js"></script>
 
-    <!-- ── HERO ── -->
-    <section class="med-hero">
-        <img class="med-hero-img"
-             src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1400&auto=format&fit=crop"
-             alt="Meditation by the lake at sunset">
-        <div class="med-hero-overlay"></div>
-        <div class="med-hero-content animate-up">
-            <span class="med-hero-tag">
-                <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18a8 8 0 110-16 8 8 0 010 16zm1-13h-2v6l5.25 3.15.75-1.23-4-2.42V7z"/></svg>
-                Mental Wellness Guide
-            </span>
-            <h1 class="med-hero-title">Mindfulness &amp; Meditation:<br>Finding Mental Clarity.</h1>
-            <p class="med-hero-desc">Learn simple techniques to calm your mind, reduce stress, and improve focus through a structured 10-minute daily meditation practice.</p>
-        </div>
-    </section>
-
-    <!-- ── PREPARING SECTION ── -->
-    <section class="med-section">
-        <h2 class="med-section-title reveal">Preparing Your Space &amp; Mind</h2>
-        <p class="med-section-sub reveal reveal-delay-1">Before beginning, it is important to create an environment that supports relaxation and mindfulness.</p>
-
-        <div class="prep-grid">
-            <!-- Card 1 -->
-            <div class="prep-card reveal reveal-delay-1">
-                <div class="prep-icon-wrap">
-                    <svg width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
-                    </svg>
-                </div>
-                <h3>Choose a Quiet Space</h3>
-                <p>Find a calm and comfortable place where you can sit without interruptions for 10 minutes. Minimize visual and auditory distractions.</p>
+    <main>
+        <header class="guide-hero">
+            <div class="guide-hero-copy">
+                <h1>10 minutes to clear your mind</h1>
+                <p>Simple techniques to calm your mind, reduce stress, and improve focus.</p>
             </div>
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1200&auto=format&fit=crop" alt="Meditation by the lake at sunset">
+        </header>
 
-            <!-- Card 2 -->
-            <div class="prep-card reveal reveal-delay-2">
-                <div class="prep-icon-wrap">
-                    <svg width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                        <rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 12h6M12 9v6"/>
-                    </svg>
-                </div>
-                <h3>Comfortable Seating Support</h3>
-                <p>Use a cushion, meditation mat, or a comfortable chair. Ensure your back is supported while maintaining an upright posture.</p>
-            </div>
+        <section class="band split">
+            <h2>Prepare your space and mind</h2>
+            <ul class="rows">
+                <li><h3>Choose a quiet space</h3><p>Find a calm, comfortable place where you can sit without interruptions for 10 minutes.</p></li>
+                <li><h3>Sit comfortably</h3><p>Use a cushion, meditation mat, or chair. Keep your back supported and upright.</p></li>
+                <li><h3>Silence your phone</h3><p>Turn off notifications and activate "Do Not Disturb" mode.</p></li>
+            </ul>
+        </section>
 
-            <!-- Card 3 -->
-            <div class="prep-card reveal reveal-delay-3">
-                <div class="prep-icon-wrap">
-                    <svg width="22" height="22" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/><line x1="1" y1="1" x2="23" y2="23"/>
-                    </svg>
-                </div>
-                <h3>Silent Mode</h3>
-                <p>Turn off notifications and activate "Do Not Disturb" mode. Dedicate this time entirely to yourself and your mental wellness.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ── 10-MINUTE GUIDE ── -->
-    <section class="guide-section">
-        <div class="guide-layout">
-            <!-- Sidebar -->
-            <div class="guide-sidebar reveal">
-                <h2>10-Minute Meditation Guide</h2>
-                <p>Follow these guided steps to achieve relaxation, mindfulness, and greater mental clarity.</p>
-                <div class="guide-meta-card">
-                    <div class="guide-meta-row">
-                        <div class="guide-meta-icon">
-                            <svg width="14" height="14" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
-                            </svg>
-                        </div>
-                        Duration: 10 Minutes
+        <section class="band band-surface">
+            <h2>The guide, step by step</h2>
+            <p>Four phases, 10 minutes, for beginners.</p>
+            <ol class="rows rows-numbered steps">
+                <li>
+                    <div class="step">
+                        <div><h3>Posture setup</h3><p class="step-time">2 minutes</p><p>Sit with your back straight and shoulders relaxed. Imagine a gentle string lifting the top of your head upward. Rest your hands on your lap or knees.</p></div>
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop" alt="Sitting posture" loading="lazy">
                     </div>
-                    <div class="guide-meta-row">
-                        <div class="guide-meta-icon">
-                            <svg width="14" height="14" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24">
-                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
-                            </svg>
-                        </div>
-                        Level: Beginner
+                </li>
+                <li>
+                    <div class="step">
+                        <div><h3>Mindful breathing</h3><p class="step-time">3 minutes</p><p>Inhale slowly through your nose and exhale gently through your mouth. Do not try to control your breath, just observe its natural rhythm.</p></div>
+                        <img src="https://images.unsplash.com/photo-1530908295418-a12e326966ba?q=80&w=600&auto=format&fit=crop" alt="Water ripples" loading="lazy">
                     </div>
-                </div>
-            </div>
-
-            <!-- Steps -->
-            <div class="guide-steps">
-
-                <!-- Step 1 — img left -->
-                <div class="guide-step img-left reveal reveal-delay-1">
-                    <img class="guide-step-img"
-                         src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop"
-                         alt="Posture setup meditation">
-                    <div class="guide-step-body">
-                        <div class="guide-step-num">01</div>
-                        <div class="guide-step-title">Posture Setup (2 Minutes)</div>
-                        <p class="guide-step-desc">Sit comfortably with your back straight and shoulders relaxed. Imagine a gentle string lifting the top of your head upward. Rest your hands on your lap or knees naturally.</p>
+                </li>
+                <li>
+                    <div class="step">
+                        <div><h3>Focus and acceptance</h3><p class="step-time">4 minutes</p><p>If your mind begins to wander, gently acknowledge the thought and return your attention to your breath.</p></div>
+                        <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?q=80&w=600&auto=format&fit=crop" alt="Soft light" loading="lazy">
                     </div>
-                </div>
-
-                <!-- Step 2 — img right -->
-                <div class="guide-step img-right reveal reveal-delay-2">
-                    <div class="guide-step-body">
-                        <div class="guide-step-num">02</div>
-                        <div class="guide-step-title">Mindful Breathing (3 Minutes)</div>
-                        <p class="guide-step-desc">Focus on your breathing. Inhale slowly through your nose and exhale gently through your mouth. Do not try to control your breath—simply observe its natural rhythm.</p>
+                </li>
+                <li>
+                    <div class="step">
+                        <div><h3>Closing reflection</h3><p class="step-time">1 minute</p><p>Bring your awareness back to your surroundings. Gently move your fingers and toes, then open your eyes slowly.</p></div>
+                        <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=600&auto=format&fit=crop" alt="Sunlight through leaves" loading="lazy">
                     </div>
-                    <img class="guide-step-img"
-                         src="https://images.unsplash.com/photo-1530908295418-a12e326966ba?q=80&w=600&auto=format&fit=crop"
-                         alt="Mindful breathing water ripples">
-                </div>
+                </li>
+            </ol>
+        </section>
 
-                <!-- Step 3 — img left -->
-                <div class="guide-step img-left reveal reveal-delay-3">
-                    <img class="guide-step-img"
-                         src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?q=80&w=600&auto=format&fit=crop"
-                         alt="Focus light meditation">
-                    <div class="guide-step-body">
-                        <div class="guide-step-num">03</div>
-                        <div class="guide-step-title">Focus &amp; Acceptance (4 Minutes)</div>
-                        <p class="guide-step-desc">If your mind begins to wander, gently acknowledge the thought and return your attention to your breath. This process of returning focus is a core part of mindfulness practice.</p>
-                    </div>
-                </div>
-
-                <!-- Step 4 — img right -->
-                <div class="guide-step img-right reveal reveal-delay-4">
-                    <div class="guide-step-body">
-                        <div class="guide-step-num">04</div>
-                        <div class="guide-step-title">Closing Reflection (1 Minute)</div>
-                        <p class="guide-step-desc">Gradually bring your awareness back to your surroundings. Gently move your fingers and toes. Open your eyes slowly and notice the sense of calm you have created.</p>
-                    </div>
-                    <img class="guide-step-img"
-                         src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=600&auto=format&fit=crop"
-                         alt="Peaceful closing reflection plants">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ── INTERACTIVE TIMER ── -->
-    <section class="timer-section">
-        <h2 class="med-section-title reveal">Start Your Session</h2>
-        <p class="med-section-sub reveal reveal-delay-1">Follow along with the guided 10-minute timer. Each phase switches automatically.</p>
-
-        <div class="timer-wrap reveal reveal-delay-2">
-            <!-- Phase chips -->
-            <div class="timer-phase-bar">
+        <section class="band timer">
+            <h2>Start your session</h2>
+            <p>Each phase switches automatically.</p>
+            <div class="timer-phases">
                 <span class="phase-chip active" id="chip-0">Posture</span>
                 <span class="phase-chip" id="chip-1">Breathing</span>
                 <span class="phase-chip" id="chip-2">Focus</span>
                 <span class="phase-chip" id="chip-3">Closing</span>
             </div>
-
-            <div class="timer-ring-wrap">
-                <svg class="timer-ring-svg" width="220" height="220" viewBox="0 0 220 220">
-                    <circle class="timer-ring-bg" cx="110" cy="110" r="100"/>
-                    <circle class="timer-ring-progress" id="timerRing" cx="110" cy="110" r="100"/>
+            <div class="timer-ring">
+                <svg width="240" height="240" viewBox="0 0 220 220" aria-hidden="true">
+                    <circle class="ring-bg" cx="110" cy="110" r="100"/>
+                    <circle class="ring-progress" id="timerRing" cx="110" cy="110" r="100"/>
                 </svg>
                 <div class="timer-display">
                     <div class="timer-digits" id="timerDisplay">02:00</div>
-                    <div class="timer-label" id="timerLabel">Posture Setup</div>
+                    <div id="timerLabel">Posture Setup</div>
                 </div>
             </div>
-
             <p class="timer-phase" id="timerPhase">Phase 1 of 4</p>
-            <p class="timer-phase-desc" id="timerDesc">Sit comfortably, back straight, shoulders relaxed. Imagine a gentle string lifting the top of your head.</p>
-
+            <p class="timer-desc" id="timerDesc"></p>
             <div class="timer-controls">
-                <button class="timer-btn timer-btn-secondary" id="timerResetBtn" onclick="resetTimer()">Reset</button>
-                <button class="timer-btn timer-btn-primary" id="timerStartBtn" onclick="toggleTimer()">Start Session</button>
+                <button class="btn btn-outline" id="timerResetBtn" onclick="resetTimer()">Reset</button>
+                <button class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()">Start Session</button>
             </div>
+        </section>
+
+        <section class="band band-tint split">
+            <h2>What regular practice can do</h2>
+            <ul class="rows">
+                <li><h3>Less chronic stress</h3><p>Helps your body return to a calm, balanced state.</p></li>
+                <li><h3>Sharper focus</h3><p>Supports attention and concentration in daily activities and work.</p></li>
+                <li><h3>Better sleep</h3><p>Makes it easier to fall asleep and rest deeply.</p></li>
+                <li><h3>Steadier emotions</h3><p>Builds self-awareness and empathy in social interactions.</p></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-row">
+            <a href="index.html" class="logo">Gnosia</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gfit.html">Gfit</a></li>
+                <li><a href="health-store.html">Health Store</a></li>
+                <li><a href="Chat.html">Chat demo</a></li>
+            </ul>
         </div>
-    </section>
-
-    <!-- ── BENEFITS ── -->
-    <section class="benefits-section">
-        <h2 class="med-section-title reveal">Benefits of Consistent Practice</h2>
-        <p class="med-section-sub reveal reveal-delay-1">Scientific research shows that regular meditation can positively influence brain function and overall well-being.</p>
-
-        <div class="benefits-grid">
-            <!-- Big navy -->
-            <div class="benefit-card navy reveal reveal-delay-1">
-                <div class="benefit-icon-wrap">
-                    <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                    </svg>
-                </div>
-                <h3>Reduced Chronic Stress</h3>
-                <p>Significantly lowers cortisol levels, helping the body maintain a healthy state of balance and resilience.</p>
-            </div>
-
-            <!-- Light blue -->
-            <div class="benefit-card light-blue reveal reveal-delay-2">
-                <div class="benefit-icon-wrap">
-                    <svg width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    </svg>
-                </div>
-                <h3>Sharper Focus</h3>
-                <p>Improves attention span and concentration, supporting better performance in daily activities and work.</p>
-            </div>
-
-            <!-- Blue sleep -->
-            <div class="benefit-card blue reveal reveal-delay-3">
-                <div class="benefit-icon-wrap">
-                    <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-                    </svg>
-                </div>
-                <h3>Better Sleep Quality</h3>
-                <p>Makes it easier to transition into sleep and promotes deeper, more restorative rest.</p>
-            </div>
-
-            <!-- Green emotional -->
-            <div class="benefit-card green reveal reveal-delay-4">
-                <div class="benefit-icon-wrap" style="width:54px;height:54px;">
-                    <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                        <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
-                    </svg>
-                </div>
-                <div class="benefit-text">
-                    <h3>Emotional Regulation</h3>
-                    <p>Strengthens emotional resilience, improves self-awareness, and enhances empathy in social interactions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ── FOOTER ── -->
-    <footer class="med-footer">
-        <div class="med-footer-grid">
-            <div class="med-footer-brand">
-                <span class="logo-text">
-                    <span class="logo-icon">+</span>
-                    Gnosia
-                </span>
-                <p>Advanced symptom checker and health companion. Not a substitute for professional medical advice.</p>
-            </div>
-            <div class="med-footer-col">
-                <h4>Platform</h4>
-                <ul>
-                    <li><a href="index.html">Symptom Checker</a></li>
-                    <li><a href="Chat.html">Find a Doctor</a></li>
-                    <li><a href="health-store.html">Medicine Directory</a></li>
-                </ul>
-            </div>
-            <div class="med-footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Career</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </div>
-            <div class="med-footer-col">
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Medical Disclaimer</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="med-footer-bottom">&copy; 2026 Gnosia. All rights reserved.</div>
+        <p>Gnosia gives general health information. It does not replace a doctor. &copy; 2026 Gnosia Team</p>
     </footer>
 
     <script src="script/script.js"></script>
     <script>
-        /* ── Greet user ── */
-        const _e = localStorage.getItem("userEmail");
-        if (_e) document.getElementById("greetUser").textContent = "Hello, " + _e.split("@")[0] + "!";
-
-        /* ── Scroll Reveal ── */
-        const revealEls = document.querySelectorAll('.reveal');
-        const revealObs = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.12 });
-        revealEls.forEach(el => revealObs.observe(el));
-
         /* ── Timer Logic ── */
         const PHASES = [
             { label: 'Posture Setup',     duration: 120, desc: 'Sit comfortably, back straight, shoulders relaxed. Imagine a gentle string lifting the top of your head.' },
@@ -865,14 +226,12 @@
                         if (phaseIndex >= PHASES.length) {
                             clearInterval(timerInterval);
                             timerRunning = false;
-                            startBtn.textContent = 'Completed ✓';
-                            startBtn.style.background = '#10b981';
-                            dispEl.textContent = 'Done';
+                            startBtn.textContent = 'Completed';
+                                            dispEl.textContent = 'Done';
                             labelEl.textContent = 'Session Complete';
                             phaseEl.textContent = 'Great job!';
                             descEl.textContent  = 'You have completed your 10-minute meditation. Take a moment to notice how you feel.';
                             ringEl.style.strokeDashoffset = 0;
-                            ringEl.style.stroke = '#10b981';
                             return;
                         }
                         timeLeft = PHASES[phaseIndex].duration;
@@ -888,8 +247,6 @@
             phaseIndex   = 0;
             timeLeft     = PHASES[0].duration;
             startBtn.textContent = 'Start Session';
-            startBtn.style.background = '';
-            ringEl.style.stroke = '';
             ringEl.style.strokeDashoffset = CIRCUMFERENCE;
             updateUI();
         }
