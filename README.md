@@ -199,8 +199,12 @@ Backend akan berjalan di `http://127.0.0.1:8000`
 ### 4. Jalankan Frontend
 Buka terminal kedua dan jalankan:
 ```bash
-python -m http.server 5500 --bind 127.0.0.1
+python web_server.py
 ```
+
+`web_server.py` menyajikan halaman seperti `python -m http.server`, tetapi meminta browser selalu memeriksa versi terbaru.
+
+> Kalau mengubah `Assets/style.css`, `script/script.js`, atau `script/nav.js`, naikkan juga angka `?v=` pada tautannya di semua halaman HTML. Dengan begitu browser tidak memakai file lama.
 
 ### 5. Akses Aplikasi
 Buka browser dan arahkan ke:

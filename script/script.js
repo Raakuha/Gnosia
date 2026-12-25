@@ -176,11 +176,11 @@ let _lastResult = null;
 // Gambar buku dari Uiverse.io, vinodjangid07/tall-termite-75 (MIT)
 const READING_BOOK = `
   <div class="reading-book" aria-hidden="true">
-    <svg viewBox="0 0 126 75" fill="#fdfdff" stroke="currentColor" stroke-width="5">
+    <svg width="126" height="75" viewBox="0 0 126 75" fill="#fdfdff" stroke="currentColor" stroke-width="5">
       <rect x="2.5" y="2.5" width="121" height="70" rx="7.5"/><path d="M63.5 0v75"/>
       <path stroke-width="4" stroke-linecap="round" d="M25 20h25M101 20H76M16 30h34M110 30H76"/>
     </svg>
-    <svg class="reading-page" viewBox="0 0 65 75" fill="#fff1bf" stroke="currentColor" stroke-width="5">
+    <svg width="65" height="75" class="reading-page" viewBox="0 0 65 75" fill="#fff1bf" stroke="currentColor" stroke-width="5">
       <path d="M2.5 2.5H55a7.5 7.5 0 0 1 7.5 7.5v55a7.5 7.5 0 0 1-7.5 7.5H2.5z"/>
       <path stroke-width="4" stroke-linecap="round" d="M40 20H15M49 30H15"/>
     </svg>
@@ -272,7 +272,7 @@ function renderResult(area, text, data) {
         <button type="button" class="result-toggle" aria-expanded="false" aria-controls="condition-${i}" onclick="toggleCondition(${i})">
           <span class="result-name">${escapeHtml(displayName(p))}</span>
           <span class="result-value">${formatPercent(p.confidence)}</span>
-          <svg class="result-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          <svg width="24" height="24" class="result-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
           <span class="result-bar" aria-hidden="true"><span style="width: ${Math.min(Number(p.confidence), 100)}%"></span></span>
         </button>
       </h3>
@@ -657,13 +657,13 @@ const PRODUCT_DATA = {
     efek:'Bau ikan pada napas/sendawa, diare dosis tinggi, dapat meningkatkan risiko perdarahan pada dosis >3g/hari'
   },
   'vit-d3': {
-    badge:'Vitamin', name:'Solgar Vitamin D3 2000 IU',
-    komposisi:'Cholecalciferol (Vitamin D3) 2000 IU (50mcg) dalam minyak olive oil sebagai carrier',
+    badge:'Vitamin', name:'Solgar Vitamin D3 2200 IU',
+    komposisi:'Cholecalciferol (Vitamin D3) 2200 IU (55mcg) per kapsul nabati',
     indikasi:'Mencegah dan mengatasi defisiensi Vitamin D, mendukung kepadatan tulang, imunitas, dan metabolisme kalsium',
-    dosis:'1 softgel per hari, atau sesuai anjuran dokter berdasarkan hasil tes darah 25(OH)D',
+    dosis:'1 kapsul per hari, atau sesuai anjuran dokter berdasarkan hasil tes darah 25(OH)D',
     aturan:'Konsumsi bersama makanan berlemak untuk penyerapan optimal. Cek kadar vitamin D secara berkala saat konsumsi rutin',
     alternatif:'Vitamin D3 + K2 combo (untuk kesehatan tulang optimal), Naturelo Multivitamin (sudah mengandung D3)',
-    efek:'Jarang pada dosis 2000 IU. Overdosis kronis (>10.000 IU/hari) dapat menyebabkan hiperkalsemia, mual, lemah otot'
+    efek:'Jarang pada dosis 2200 IU. Overdosis kronis (>10.000 IU/hari) dapat menyebabkan hiperkalsemia, mual, lemah otot'
   },
   'immune-canprev': {
     badge:'Daya tahan tubuh', name:'CanPrev Pro-Biotik',

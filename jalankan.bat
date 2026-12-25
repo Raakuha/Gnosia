@@ -22,7 +22,7 @@ if errorlevel 1 (
 )
 
 start "Gnosia backend" .venv\Scripts\python.exe -m uvicorn app:app --port 8000
-start "Gnosia web" .venv\Scripts\python.exe -m http.server 5500 --bind 127.0.0.1
+start "Gnosia web" .venv\Scripts\python.exe web_server.py
 timeout /t 8 /nobreak >nul
 start "" http://127.0.0.1:5500/index.html
 echo Gnosia berjalan. Tutup dua jendela "Gnosia backend" dan "Gnosia web" untuk mematikannya.
