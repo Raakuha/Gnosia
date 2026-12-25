@@ -43,14 +43,18 @@ Aplikasi ini memiliki beberapa fitur utama yang mendukung fungsionalitasnya:
 
 TF-IDF kata dan potongan huruf + Logistic Regression, ditambah penyaring teks yang bukan gejala.
 
-| Ukuran di data uji terpisah (328 curhat, 8 per penyakit) | Hasil |
-|---|---|
-| **Penyakit yang benar masuk top 5** (curhat yang salah ditolak dihitung gagal) | **93,6%** (95% CI 90,9–96,0%) |
-| Sama, tanpa curhat yang menyebut nama penyakitnya | 93,2% |
-| Penyakit yang benar di urutan pertama (tanpa penyaring) | 81,7% |
-| Teks bukan gejala yang berhasil ditolak (55 teks) | 92,7% |
+Target: penyakit yang benar masuk **top 3** pada lebih dari 89% curhat uji.
 
-> **Data latih dan data uji sama-sama sintetis**, ditulis AI, dan belum ditinjau tenaga medis. Akurasi pada curhat
+| Ukuran di data uji terpisah | Data uji utama (328 curhat) | Curhat berbahasa santai (123 curhat) |
+|---|---|---|
+| **Penyakit yang benar masuk top 3** | **94,2%** (95% CI 91,8–96,7%) | **96,7%** (95% CI 93,5–99,2%) |
+| Masuk top 5 | 97,0% | 96,7% |
+| Di urutan pertama | 80,8% | 92,7% |
+
+Curhat yang salah ditolak penyaring dihitung gagal. Dari 55 teks bukan gejala, 94,5% berhasil ditolak.
+
+> **Data latih dan data uji sama-sama sintetis**, ditulis AI yang sama, dan belum ditinjau tenaga medis. Angka curhat
+> santai kemungkinan terlalu tinggi karena curhat latih santai ditulis setelahnya oleh penulis yang sama. Akurasi pada
 > pengguna sungguhan kemungkinan lebih rendah. Rinciannya ada di `data/README.md` dan `models/curhat_metrics.json`.
 
 Latih ulang dengan `python train_curhat.py`.
@@ -273,9 +277,10 @@ Akun disimpan di `~/.gnosia/gnosia.db`, di luar folder project supaya tidak ikut
 { "text": "Kepala sebelah kiri nyut-nyutan dari pagi, silau lihat lampu, terus mual" }
 ```
 
-Respons berisi `status`, `message`, `predictions` (5 penyakit), `disclaimer`, dan `model_used`. `confidence` adalah
+Respons berisi `status`, `message`, `low_confidence`, `predictions` (5 penyakit), `disclaimer`, dan `model_used`. `confidence` adalah
 probabilitas apa adanya dari 41 kelas, tidak dinormalisasi. Kalau teksnya bukan gejala atau terlalu samar, `status`
-bernilai `need_more_detail` dan `predictions` kosong.
+bernilai `need_more_detail` dan `predictions` kosong. Kalau `low_confidence` bernilai `true`, `message` berisi catatan
+bahwa model kurang yakin.
 
 `GET /recommend/{disease}` menerima label model (field `disease`) dan mengembalikan nama Indonesia, penjelasan, pertolongan pertama, tanda harus ke IGD, saran, keparahan, dan sumbernya. Isinya ada di `data/info_penyakit.json`. **Isi ini belum ditinjau tenaga medis.** Kunci di file itu harus tetap sama dengan label model; yang boleh diubah adalah isinya.
 
