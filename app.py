@@ -5,12 +5,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import List, Literal, Optional
 import joblib
+import json
 import re
 import numpy as np
 import os
 import warnings
 warnings.filterwarnings("ignore")
-import pandas as pd
 
 from auth import router as auth_router
 from curhat_model import DISCLAIMER, NEED_DETAIL_MESSAGE, CurhatModel
@@ -107,7 +107,8 @@ class PredictRequest(BaseModel):
     top_n: Optional[int] = 3
 
 class Prediction(BaseModel):
-    disease: str
+    disease: str  # label model
+    name: str     # nama tampilan bahasa Indonesia
     confidence: float
 
 class PredictResponse(BaseModel):
@@ -156,6 +157,7 @@ def predict(req: PredictRequest):
         top_preds = [
             Prediction(
                 disease=lr_tfidf.classes_[i],
+                name=display_name(lr_tfidf.classes_[i]),
                 confidence=round(float(probas[i]) * 100, 2)
             )
             for i in top_indices
@@ -193,6 +195,7 @@ def predict(req: PredictRequest):
         top_preds = [
             Prediction(
                 disease=classes[i],
+                name=display_name(classes[i]),
                 confidence=round(float(probas[i]) * 100, 2)
             )
             for i in top_indices
@@ -232,7 +235,7 @@ def predict_text(req: PredictTextRequest):
     return PredictTextResponse(
         status="need_more_detail" if ranked is None else "ok",
         message=NEED_DETAIL_MESSAGE if ranked is None else "Ini kemungkinan yang paling cocok dengan ceritamu.",
-        predictions=[Prediction(disease=d.strip(), confidence=c) for d, c in ranked or []],
+        predictions=[Prediction(disease=d.strip(), name=display_name(d), confidence=c) for d, c in ranked or []],
         disclaimer=DISCLAIMER,
         model_used="Curhat TF-IDF + Logistic Regression",
     )
@@ -263,52 +266,74 @@ def disease_key(name: str) -> str:
     key = " ".join(name.split()).lower()
     return DISEASE_ALIASES.get(key, key)
 
-def load_disease_table(path: str) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    df["Disease"] = df["Disease"].str.strip()
-    return df.set_index(df["Disease"].map(disease_key))
+def load_disease_info(path: str) -> dict:
+    with open(path, encoding="utf-8") as f:
+        return {disease_key(label): info for label, info in json.load(f)["penyakit"].items()}
 
 try:
-    df_desc = load_disease_table("data/symptom_Description.csv")
-    df_prec = load_disease_table("data/symptom_precaution.csv")
-    df_sev  = load_disease_table("data/disease_severity.csv")
-    RECOMMEND_AVAILABLE = True
-    print("Recommendation tables loaded!")
+    DISEASE_INFO = load_disease_info("data/info_penyakit.json")
+    print("Info penyakit loaded!")
 except Exception as e:
-    RECOMMEND_AVAILABLE = False
-    print(f"Recommendation tables gagal load: {e}")
+    DISEASE_INFO = {}
+    print(f"Info penyakit gagal load: {e}")
+
+REVIEW_NOTE = (
+    "Informasi ini dirangkum dari sumber medis tepercaya, tetapi belum ditinjau tenaga medis. "
+    "Dalam keadaan darurat, hubungi 119 atau segera ke IGD terdekat."
+)
+
+def display_name(label: str) -> str:
+    """Nama tampilan bahasa Indonesia untuk label model."""
+    info = DISEASE_INFO.get(disease_key(label))
+    return info["name"] if info else label.strip()
 
 
 # ── Schema ──
+class Source(BaseModel):
+    title: str
+    url: str
+
 class RecommendResponse(BaseModel):
-    disease: str
+    disease: str                # label model
+    name: str                   # nama tampilan
     description: str
+    first_aid: List[str]        # langkah berurutan
+    emergency_signs: List[str]  # tanda harus segera ke IGD
     precautions: List[str]
-    severity_score: int
+    severity_score: int         # skala 1-7
+    severity_level: Literal["mild", "moderate", "severe"]
     severity_label: str
+    sources: List[Source]
+    reviewed: bool              # sudah ditinjau tenaga medis?
+    review_note: str
 
 
 # ── Endpoint ──
 @app.get("/recommend/{disease}", response_model=RecommendResponse)
 def recommend(disease: str):
-    if not RECOMMEND_AVAILABLE:
-        raise HTTPException(status_code=503, detail="Recommendation data tidak tersedia")
+    if not DISEASE_INFO:
+        raise HTTPException(status_code=503, detail="Info penyakit tidak tersedia")
 
-    key = disease_key(disease)
-    if any(key not in df.index for df in (df_desc, df_prec, df_sev)):
+    info = DISEASE_INFO.get(disease_key(disease))
+    if info is None:
         raise HTTPException(status_code=404, detail=f"Penyakit '{disease}' tidak ditemukan")
 
-    prec_cols = ["Precaution_1", "Precaution_2", "Precaution_3", "Precaution_4"]
-    precautions = [str(df_prec.loc[key, c]) for c in prec_cols if pd.notna(df_prec.loc[key, c])]
-
-    # Keparahan umum penyakit pada skala 1-7
-    severity = int(df_sev.loc[key, "Severity"])
-    label = "Mild" if severity <= 3 else "Moderate" if severity <= 5 else "Severe"
+    severity = info["severity"]
+    level, label = (("mild", "Ringan") if severity <= 3
+                    else ("moderate", "Sedang") if severity <= 5
+                    else ("severe", "Berat"))
 
     return RecommendResponse(
-        disease=df_desc.loc[key, "Disease"],
-        description=df_desc.loc[key, "Description"],
-        precautions=precautions,
+        disease=disease.strip(),
+        name=info["name"],
+        description=info["description"],
+        first_aid=info["first_aid"],
+        emergency_signs=info["emergency_signs"],
+        precautions=info["precautions"],
         severity_score=severity,
-        severity_label=label
+        severity_level=level,
+        severity_label=label,
+        sources=info["sources"],
+        reviewed=False,
+        review_note=REVIEW_NOTE,
     )

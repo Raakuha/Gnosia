@@ -277,6 +277,8 @@ Respons berisi `status`, `message`, `predictions` (5 penyakit), `disclaimer`, da
 probabilitas apa adanya dari 41 kelas, tidak dinormalisasi. Kalau teksnya bukan gejala atau terlalu samar, `status`
 bernilai `need_more_detail` dan `predictions` kosong.
 
+`GET /recommend/{disease}` menerima label model (field `disease`) dan mengembalikan nama Indonesia, penjelasan, pertolongan pertama, tanda harus ke IGD, saran, keparahan, dan sumbernya. Isinya ada di `data/info_penyakit.json`. **Isi ini belum ditinjau tenaga medis.** Kunci di file itu harus tetap sama dengan label model; yang boleh diubah adalah isinya.
+
 ### Contoh Request `/predict`
 
 Gunakan model Logistic Regression (default):
@@ -303,9 +305,9 @@ Atau gunakan model BERT untuk perbandingan:
   "model_used": "Logistic Regression + TF-IDF",
   "input_symptoms": ["itching", "skin_rash", "nodal_skin_eruptions"],
   "top_predictions": [
-    { "disease": "Fungal infection", "confidence": 92.5 },
-    { "disease": "Chicken pox", "confidence": 4.3 },
-    { "disease": "Impetigo", "confidence": 3.2 }
+    { "disease": "Fungal infection", "name": "Infeksi jamur kulit (kurap, panu, kutu air)", "confidence": 92.5 },
+    { "disease": "Chicken pox", "name": "Cacar air", "confidence": 4.3 },
+    { "disease": "Impetigo", "name": "Impetigo (infeksi kulit menular)", "confidence": 3.2 }
   ]
 }
 ```
