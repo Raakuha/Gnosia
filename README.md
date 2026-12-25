@@ -230,6 +230,7 @@ GNOSIA_PROJECT/
 ├── Assets/
 │   ├── gnosia.css              # Gaya Gnosia bersama dan Beranda
 │   ├── halaman.css             # Gaya Gnosia untuk halaman lain
+│   ├── peta.css                # Gaya peta kapal 3D
 │   ├── fonts/                  # Huruf (lisensi OFL)
 │   └── gnosia/                 # Nara, latar kapal, logo (sumber di SUMBER.md)
 ├── models/
@@ -241,7 +242,11 @@ GNOSIA_PROJECT/
 │       ├── pytorch_model.bin    # Bobot model BERT
 │       └── tokenizer/           # Tokenizer BERT
 ├── script/
-│   └── script.js               # Frontend logic & API integration
+│   ├── script.js               # Frontend logic & API integration
+│   ├── pindah.js               # Transisi antarhalaman (dipasang di <head>)
+│   ├── peta.js                 # Peta kapal 3D
+│   ├── pemandu.js              # Nara chibi di pojok halaman
+│   └── nara.js, ruang.js, nav.js
 ├── app.py                      # FastAPI backend
 ├── auth.py                     # Akun: daftar, login, reset password (SQLite)
 ├── mailer.py                   # Pengiriman email lewat SMTP
@@ -250,6 +255,7 @@ GNOSIA_PROJECT/
 ├── requirements.txt            # Python dependencies
 ├── requirements-bert.txt       # Dependencies tambahan untuk BERT (opsional)
 ├── index.html                  # Halaman utama
+├── peta.html                   # Peta kapal 3D ke semua ruangan
 ├── loqin.html                  # Halaman login
 ├── register.html               # Halaman registrasi
 ├── forgot-password.html        # Halaman lupa password
