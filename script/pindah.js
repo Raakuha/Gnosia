@@ -90,7 +90,10 @@
 
     // View Transitions bisa dibatalkan browser (misalnya tab sedang tersembunyi). Itu tidak
     // apa-apa, halamannya tetap terbuka; janjinya ditangkap supaya tidak jadi error di konsol.
-    const tangkap = e => { const vt = e.viewTransition; if (vt) { vt.ready.catch(() => {}); vt.finished.catch(() => {}); } };
+    const tangkap = e => {
+        const vt = e.viewTransition;
+        if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach(janji => janji && janji.catch(() => {}));
+    };
     addEventListener("pagereveal", tangkap);
     addEventListener("pageswap", tangkap);
 
