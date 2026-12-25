@@ -21,7 +21,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-start "Gnosia backend" .venv\Scripts\python.exe -m uvicorn app:app --port 8000
+start "Gnosia backend" .venv\Scripts\python.exe -m uvicorn app:app --port 8010
 start "Gnosia web" .venv\Scripts\python.exe web_server.py
 timeout /t 8 /nobreak >nul
 start "" http://127.0.0.1:5500/index.html

@@ -190,11 +190,11 @@ pip install -r requirements-bert.txt
 ### 3. Jalankan Backend (FastAPI)
 Buka terminal pertama dan jalankan:
 ```bash
-python -m uvicorn app:app --reload --port 8000
+python -m uvicorn app:app --reload --port 8010
 ```
-Backend akan berjalan di `http://127.0.0.1:8000`
+Backend akan berjalan di `http://127.0.0.1:8010`
 
-> Cek status API di `http://127.0.0.1:8000/docs` untuk melihat dokumentasi endpoint secara interaktif.
+> Cek status API di `http://127.0.0.1:8010/docs` untuk melihat dokumentasi endpoint secara interaktif.
 
 ### 4. Jalankan Frontend
 Buka terminal kedua dan jalankan:
