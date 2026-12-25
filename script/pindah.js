@@ -24,6 +24,7 @@
     const diam = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
     const halaman = url => decodeURIComponent(url.pathname.split("/").pop());
     const bersihkan = () => root.classList.remove(...KELAS);
+    const bersihkanTiba = () => root.classList.remove("tiba", "tiba-geser", "tiba-peta");
 
     // Datang dari halaman lain lewat transisi: buka tirainya. Kelasnya baru dilepas setelah
     // tirai DAN isi halaman selesai bergerak; kalau dilepas di tengah, isi halaman meloncat.
@@ -33,14 +34,24 @@
         if (info && Date.now() - info.t < 5000 && !diam()) {
             root.dataset.tujuan = info.nama;
             root.classList.add("tiba", info.cara === "peta" ? "tiba-peta" : "tiba-geser");
+            // Penting: pendengar ini dilepas setelah selesai, dan hanya kelas "tiba" yang dilepas.
+            // Dulu pendengarnya tertinggal, jadi saat tirai "pergi" berikutnya selesai menutup,
+            // tirainya ikut dihapus dan halaman lama muncul lagi sekejap sebelum pindah (kedipan).
             const sisa = new Set(["tirai", "isi"]);
-            const selesai = bagian => { sisa.delete(bagian); if (!sisa.size) bersihkan(); };
-            root.addEventListener("animationend", e => {
-                if (e.target === root && e.pseudoElement === "::before") selesai("tirai");
-                else if (e.target.tagName === "MAIN" && /^isi-/.test(e.animationName)) selesai("isi");
-            });
+            let cadangan = 0;
+            const selesai = () => {
+                root.removeEventListener("animationend", dengar);
+                clearTimeout(cadangan);
+                bersihkanTiba();
+            };
+            const dengar = e => {
+                if (e.target === root && e.pseudoElement === "::before" && /^(tirai-buka|kabut-keluar)$/.test(e.animationName)) sisa.delete("tirai");
+                else if (e.target.tagName === "MAIN" && /^isi-/.test(e.animationName)) sisa.delete("isi");
+                if (!sisa.size) selesai();
+            };
+            root.addEventListener("animationend", dengar);
             // Cadangan kalau animationend tidak datang (tab di latar, atau halaman tanpa <main>).
-            setTimeout(bersihkan, 2400);
+            cadangan = setTimeout(selesai, 2400);
         }
     } catch (e) { /* sessionStorage bisa ditolak di mode privat */ }
 
