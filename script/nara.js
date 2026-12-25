@@ -152,7 +152,7 @@ function startNaraScene() {
   const nara = createNara(document.getElementById('nara'), 'sapa');
   const question = line.textContent.trim();
   const introduced = sessionStorage.getItem('naraIntroduced') || box.value;
-  const lines = introduced ? [question] : ['Hai, aku Nara, petugas medis di kapal ini.', question];
+  const lines = introduced ? [question] : ['Hai, aku Nara, medis di sini.', question];
 
   sessionStorage.setItem('naraIntroduced', 'true');
   nextButton.hidden = false;
