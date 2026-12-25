@@ -171,7 +171,9 @@
             label.className = "dek-label";
             label.dataset.ruang = id;
             const kunci = BUTUH_AKUN.has(r.page) && !sudahMasuk;
-            label.innerHTML = `<span>${r.nama}${kunci ? '<small>Perlu akun</small>' : ""}</span>`;
+            // Satu baris saja (gembok kecil, bukan tulisan kedua) supaya label tetangga tidak
+            // bertumpuk. Kalau masih bertumpuk, rapikanLabel() menaikkan salah satunya.
+            label.innerHTML = `<span>${kunci ? `<svg class="gembok" viewBox="0 0 10 12" aria-hidden="true"><path d="M2.5 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="0.5" y="5" width="9" height="6.5" fill="currentColor"/></svg>` : ""}${r.nama}${kunci ? '<span class="sr-only">, perlu akun</span>' : ""}</span>`;
             label.style.setProperty("--x", `${x + w / 2}px`);
             label.style.setProperty("--y", `${y + h / 2}px`);
             g.append(label);
@@ -227,19 +229,50 @@
     }
 
     // ── Ukuran pas layar ──
+    // Label yang bertumpuk di layar dinaikkan (dengan garis penunjuk ke ruangnya) sampai lepas.
+    // Penanda "Kamu" tidak ikut digeser. Diukur saat kamera di posisi diam.
+    function rapikanLabel() {
+        const label = [...dek.querySelectorAll(".dek-label")];
+        const kamu = dek.querySelector(".dek-kamu span");
+        label.forEach(l => l.style.setProperty("--naik", "0px"));
+        for (let putaran = 0; putaran < 10; putaran++) {
+            const kotak = label.map(l => l.firstElementChild.getBoundingClientRect());
+            const lain = [...kotak.map((k, j) => [j, k]), [-1, kamu.getBoundingClientRect()]];
+            let ada = false;
+            kotak.forEach((a, i) => {
+                const kena = lain.find(([j, b]) => {
+                    if (j === i) return false;
+                    const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                    const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                    const diAtas = j === -1 || a.top < b.top || (a.top === b.top && i < j);
+                    return x > 2 && y > -3 && diAtas;
+                });
+                if (!kena) return;
+                const naik = parseFloat(label[i].style.getPropertyValue("--naik")) + a.bottom - kena[1].top + 5;
+                label[i].style.setProperty("--naik", `${Math.min(naik, 140).toFixed(1)}px`);
+                ada = true;
+            });
+            if (!ada) break;
+        }
+    }
+
     function ukur() {
         const vw = view.clientWidth, vh = view.clientHeight;
         const potret = vw / vh < 0.95;
         rest.rz = potret ? -82 : -32;
         rest.rx = potret ? 46 : 54;
         dek.getAnimations().forEach(a => a.cancel());
+        dek.querySelectorAll(".ruang").forEach(g => g.getAnimations().forEach(a => a.finish()));
         pasang({ ...rest, s: 1 });
         const b = dek.getBoundingClientRect();
         rest.s = Math.min(vw * (potret ? 1.02 : 0.98) / b.width, vh * (potret ? 0.9 : 0.94) / b.height);
         dek.style.setProperty("--inv", (1 / rest.s).toFixed(4));
+        // Kapal yang digambar kecil (jendela sempit) memakai label yang lebih ringkas.
+        dek.classList.toggle("label-kecil", rest.s < 0.75);
         dek.style.setProperty("--rx", `${rest.rx}deg`);
         dek.style.setProperty("--rz", `${rest.rz}deg`);
         pasang({ ...rest });
+        rapikanLabel();
     }
 
     // ── Sorot ruang ──
