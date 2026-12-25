@@ -1,11 +1,9 @@
 // Nara bicara seperti di visual novel: teks muncul berurutan, mulut dan mata bergerak.
 // Mengganti gambar Nara cukup di NARA_FRAMES. Semua gambar satu ekspresi harus berukuran sama.
+// Gambar Nara dibuat di Adobe Firefly (lihat Assets/gnosia/SUMBER.md); untuk sekarang semua suasana memakai satu set.
 const NARA_PATH = 'Assets/gnosia/nara-';
-const NARA_FRAMES = {
-  sapa: { idle: 'sapa-diam', blink: 'sapa-kedip', talk: ['sapa-setengah', 'sapa-buka'] },
-  serius: { idle: 'serius-diam', blink: 'serius-kedip', talk: ['serius-setengah', 'serius-buka'] },
-  pikir: { idle: 'pikir-diam', talk: ['pikir-setengah', 'pikir-buka'] }
-};
+const NARA_SET = { idle: 'diam', blink: 'kedip', talk: ['setengah', 'buka'] };
+const NARA_FRAMES = { sapa: NARA_SET, serius: NARA_SET, pikir: NARA_SET };
 
 const LETTER_MS = 34;
 const COMMA_MS = 170;

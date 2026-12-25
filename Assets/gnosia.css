@@ -106,7 +106,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .scene::after { content: ""; position: absolute; inset: 0; background: var(--scan); pointer-events: none; }
 .scene-tag { --a: 0px; --b: 16px; --fill: #cccece; position: absolute; top: 0; left: 0; z-index: 2; padding: 10px 34px 10px var(--gutter); color: var(--ink); }
 .scene-tag::after { display: none; }
-.nara { position: absolute; top: 0; left: 50%; width: clamp(430px, (100svh - 332px) * 1.02, 820px); aspect-ratio: 3 / 5; transform: translate(calc(-50% + var(--look-x, 0) * -9px), calc(-7% + var(--look-y, 0) * -4px)); }
+.nara { position: absolute; top: 0; left: 50%; width: clamp(480px, (100svh - 332px) * 1.32, 900px); aspect-ratio: 1064 / 1478; transform: translate(calc(-50% + var(--look-x, 0) * -9px), calc(-1% + var(--look-y, 0) * -4px)); }
 .nara img, .reply-face img { position: absolute; opacity: 0; }
 .nara img { inset: 0; width: 100%; transform-origin: 50% 100%; animation: breathe 4.6s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scaleY(1.006); } }
@@ -148,7 +148,7 @@ a { color: inherit; text-underline-offset: 3px; }
 
 .reply { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 34px; margin-top: 26px; }
 .reply-face { position: relative; width: 116px; height: 116px; overflow: hidden; background: var(--teal-mid); clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px); }
-.reply-face img { top: -28%; left: -28%; width: 158%; max-width: none; }
+.reply-face img { top: -82%; left: -98%; width: 360%; max-width: none; }
 .reply-text { --a: 0px; --b: 18px; --dx: 6px; --dy: 6px; padding: 16px 26px; color: var(--ink); }
 .reply-text::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); }
 .reply-text i { position: absolute; top: calc(50% - 11px); left: -20px; border: solid transparent; border-width: 11px 20px 11px 0; border-right-color: var(--fog); }
@@ -262,7 +262,7 @@ dialog::backdrop { background: rgba(15, 22, 30, 0.75); }
     .nav-join { display: none; }
     .scene { min-height: 0; background-position: 50% 0; background-size: auto 620px; background-repeat: no-repeat; }
     .room { height: 620px; }
-    .nara { top: 22px; width: 372px; }
+    .nara { top: 16px; width: 420px; }
     .talk { --a: 26px; width: calc(100% - 26px); margin: 318px auto 30px 18px; padding: 40px 18px 24px 20px; }
     .name { left: 26px; min-width: 210px; font-size: 1.25rem; }
     .talk-next { right: 14px; top: 4px; }
