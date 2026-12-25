@@ -34,7 +34,6 @@
     --font-ghost: 'Libre Caslon Text', Georgia, serif;
 
     --gutter: max(20px, calc((100% - 1180px) / 2));
-    --tabbar: 0px;
     --scan: repeating-linear-gradient(rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 5px, rgba(20, 30, 40, 0.035) 5px 6px, transparent 6px 10px);
     --lift: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -87,33 +86,36 @@ a { color: inherit; text-underline-offset: 3px; }
 .act-small { min-height: 44px; padding: 8px 18px; font-size: 1.0625rem; --b: 10px; --dx: -4px; --dy: -4px; }
 .act:disabled { --fill: var(--fog-dim); color: var(--ink); cursor: progress; }
 
-/* ── Menu ── */
-.site-nav { position: relative; z-index: 20; display: flex; align-items: stretch; gap: 36px; min-height: 64px; padding-inline: var(--gutter); background: var(--space); border-bottom: 2px solid var(--teal-mid); }
+/* ── Tanpa menu atas: pindah antarhalaman lewat peta kapal ──
+   Yang tersisa melayang di atas halaman tanpa bilah: papan logo (selalu ke peta.html),
+   tombol Nara, dan akun. --atas = tinggi yang dipakai papan-papan ini; bagian pertama
+   tiap halaman memberi jarak sebesar itu supaya isinya tidak tertutup. */
+:root { --atas: 96px; }
+.site-nav {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px var(--gutter) 0; pointer-events: none;
+}
+.site-nav > * { pointer-events: auto; }
 .logo { display: block; align-self: center; flex-shrink: 0; width: 164px; aspect-ratio: 338 / 78; background: url('gnosia/logo.svg') center / contain no-repeat; color: transparent; font-size: 0; }
-.nav-links { display: flex; }
-.nav-link { position: relative; display: flex; align-items: center; gap: 9px; padding: 0 20px 0 24px; color: var(--fog); font-size: 1.1875rem; text-decoration: none; }
-.nav-link svg { width: 22px; height: 22px; }
-.nav-link:hover { color: var(--signal); }
-.nav-link[aria-current="page"] { color: var(--signal); }
-.nav-link[aria-current="page"]::before { content: ""; position: absolute; top: calc(50% - 7px); left: 5px; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--signal); }
+.ke-peta {
+    --a: 0px; --b: 14px; --t: 2px; --dx: -5px; --dy: -5px; --fill: rgba(18, 20, 28, 0.86);
+    display: grid; gap: 3px; padding: 9px 22px 10px 16px; border-left: 3px solid var(--teal-mid); text-decoration: none;
+}
+.ke-peta-tag { display: flex; align-items: center; gap: 7px; color: var(--teal-pale); font: 300 0.8125rem/1 var(--font-label); letter-spacing: 0.24em; text-transform: uppercase; }
+.ke-peta-tag svg { width: 13px; height: 13px; }
+.ke-peta:hover, .ke-peta[aria-current="page"] { border-left-color: var(--signal); }
+.ke-peta:hover .ke-peta-tag, .ke-peta[aria-current="page"] .ke-peta-tag { color: var(--signal); }
 .nav-account { display: flex; align-items: center; gap: 18px; margin-left: auto; }
 .nav-greeting { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (min-width: 761px) and (max-width: 1080px) {
-    .site-nav { gap: 14px; }
-    .logo { width: 128px; }
-    .nav-link { padding: 0 10px 0 22px; }
-    .nav-account { gap: 10px; }
-    .nav-greeting { max-width: 84px; }
-}
 
 /* ── Adegan percakapan ── */
-.scene { position: relative; display: grid; align-items: end; min-height: max(660px, calc(100svh - 64px)); overflow: hidden; background: var(--space) url('gnosia/ruang-medis.webp') 50% 47% / cover; }
+.scene { position: relative; display: grid; align-items: end; min-height: max(724px, 100svh); overflow: hidden; background: var(--space) url('gnosia/ruang-medis.webp') 50% 47% / cover; }
 .room { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Latar dan Nara bergeser berlawanan arah supaya terasa berjarak */
 .scene::after { content: ""; position: absolute; inset: 0; background: var(--scan); pointer-events: none; }
-.scene-tag { --a: 0px; --b: 16px; --fill: #cccece; position: absolute; top: 0; left: 0; z-index: 2; padding: 10px 34px 10px var(--gutter); color: var(--ink); }
+.scene-tag { --a: 0px; --b: 16px; --fill: #cccece; position: absolute; top: var(--atas); left: 0; z-index: 2; padding: 10px 34px 10px var(--gutter); color: var(--ink); }
 .scene-tag::after { display: none; }
-.nara { position: absolute; top: 0; left: 50%; width: clamp(480px, (100svh - 332px) * 1.32, 900px); aspect-ratio: 1064 / 1478; transform: translate(calc(-50% + var(--look-x, 0) * -9px), calc(-1% + var(--look-y, 0) * -4px)); }
+.nara { position: absolute; top: 64px; left: 50%; width: clamp(480px, (100svh - 332px) * 1.32, 900px); aspect-ratio: 1064 / 1478; transform: translate(calc(-50% + var(--look-x, 0) * -9px), calc(-1% + var(--look-y, 0) * -4px)); }
 .nara img, .reply-face img { position: absolute; opacity: 0; }
 .nara img { inset: 0; width: 100%; transform-origin: 50% 100%; animation: breathe 4.6s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scaleY(1.006); } }
@@ -214,7 +216,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .map-buka:hover img { transform: translateY(-8px) scale(1.01); }
 .map-buka .act { margin-top: -28px; }
 
-.site-footer { padding: 34px var(--gutter) calc(34px + var(--tabbar)); background: var(--space); color: var(--fog); font-family: var(--font-read); font-size: 0.9375rem; letter-spacing: 0; }
+.site-footer { padding: 34px var(--gutter) calc(34px + env(safe-area-inset-bottom)); background: var(--space); color: var(--fog); font-family: var(--font-read); font-size: 0.9375rem; letter-spacing: 0; }
 .site-footer p { margin-top: 10px; }
 
 /* ── Dialog pilihan gejala ── */
@@ -248,20 +250,18 @@ dialog::backdrop { background: rgba(15, 22, 30, 0.75); }
 }
 
 @media (max-width: 760px) {
-    .logo { width: 136px; }
+    :root { --atas: 74px; }
+    .site-nav { gap: 10px; padding-top: 10px; }
+    .logo { width: 120px; }
+    .ke-peta { padding: 7px 16px 8px 12px; }
+    .ke-peta-tag { gap: 6px; font-size: 0.75rem; letter-spacing: 0.2em; }
     .nav-account .act { padding-inline: 12px; }
-    .nav-greeting { max-width: 104px; }
-    :root { --tabbar: calc(64px + env(safe-area-inset-bottom)); }
-    .site-nav { min-height: 58px; }
-    .nav-links { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--tabbar); padding-bottom: env(safe-area-inset-bottom); border-top: 2px solid var(--teal-mid); background: var(--space); }
-    .nav-link { flex-direction: column; justify-content: center; gap: 3px; padding: 4px; font-size: 1rem; line-height: 1.1; }
-    .nav-link svg { width: 24px; height: 24px; }
-    .nav-link[aria-current="page"]::before { top: -2px; left: calc(50% - 9px); border-width: 10px 9px 0; border-color: var(--signal) transparent transparent; }
+    .nav-greeting { max-width: 150px; }
     .nav-join { display: none; }
-    .scene { min-height: 0; background-position: 50% 0; background-size: auto 620px; background-repeat: no-repeat; }
-    .room { height: 620px; }
-    .nara { top: 16px; width: 420px; }
-    .talk { --a: 26px; width: calc(100% - 26px); margin: 338px auto 30px 18px; padding: 40px 18px 24px 20px; }
+    .scene { min-height: 0; background-position: 50% 0; background-size: auto 678px; background-repeat: no-repeat; }
+    .room { height: 678px; }
+    .nara { top: 74px; width: 420px; }
+    .talk { --a: 26px; width: calc(100% - 26px); margin: 396px auto 30px 18px; padding: 40px 18px 24px 20px; }
     .name { left: 26px; min-width: 210px; font-size: 1.25rem; }
     .talk-next { right: 14px; top: 4px; }
     .talk-next kbd { display: none; }
@@ -281,15 +281,17 @@ dialog::backdrop { background: rgba(15, 22, 30, 0.75); }
     .picker-foot { padding: 18px 26px 22px 20px; }
 }
 
-/* HP kecil (320-400 px): menu atas tetap muat walau ada tombol Nara */
+/* HP kecil (320-400 px): papan logo, tombol Nara, dan akun tetap muat sebaris */
 @media (max-width: 400px) {
-    .site-nav { gap: 10px; }
-    .logo { width: 112px; }
-    .nav-greeting { max-width: 72px; }
+    .site-nav { gap: 8px; }
+    .logo { width: 104px; }
+    .ke-peta { padding-right: 12px; }
+    .ke-peta-tag { letter-spacing: 0.14em; }
+    .nav-greeting { max-width: calc(100vw - 250px); }
 }
 
 /* ── Nara chibi (script/pemandu.js): menyapa di pojok kanan bawah, dipanggil lagi lewat tombol di menu ── */
-.pemandu-mini { position: fixed; right: 18px; bottom: calc(14px + var(--tabbar)); z-index: 40; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; animation: pm-muncul 520ms var(--lift) both; }
+.pemandu-mini { position: fixed; right: 18px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; animation: pm-muncul 520ms var(--lift) both; }
 .pemandu-mini.pergi { animation: pm-pergi 260ms ease-in both; }
 .pm-nara { width: 112px; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); animation: pm-goyang 2.6s 600ms ease-in-out infinite; }
 .pm-kata {
@@ -325,7 +327,7 @@ dialog::backdrop { background: rgba(15, 22, 30, 0.75); }
 @keyframes pm-goyang { 50% { transform: translateY(-5px); } }
 @keyframes pm-kata { from { transform: translateX(16px); opacity: 0; } }
 @media (max-width: 760px) {
-    .pemandu-mini { right: 10px; bottom: calc(10px + var(--tabbar)); gap: 4px; }
+    .pemandu-mini { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); gap: 4px; }
     .pm-nara { width: 66px; }
     .pm-kata { width: calc(100vw - 96px); margin-bottom: 56px; padding: 26px 34px 10px 14px; }
     .pemandu-mini[data-posisi="kanan-atas"] .pm-kata { margin-top: 30px; }

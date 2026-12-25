@@ -1,7 +1,7 @@
 /* Peta kapal 3D (peta.html, script/peta.js) */
 .peta {
     position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 410px);
-    height: max(560px, calc(100svh - 64px)); overflow: hidden;
+    height: max(620px, 100svh); overflow: hidden;
     background: #03050a;
     /* Peta dipakai dengan klik, bukan untuk disalin: jangan sampai muncul sorotan biru */
     -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
@@ -18,7 +18,7 @@
 
 /* ── Panel kiri ── */
 .peta-hud {
-    position: relative; z-index: 2; order: 2; display: flex; flex-direction: column; gap: 16px; padding: 28px 30px 26px 24px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--teal-mid) transparent;
+    position: relative; z-index: 2; order: 2; display: flex; flex-direction: column; gap: 16px; padding: 82px 30px 26px 24px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--teal-mid) transparent;
     background: var(--scan), linear-gradient(270deg, rgba(23, 33, 43, 0.96), rgba(23, 33, 43, 0.86)); border-left: 2px solid var(--teal-mid);
 }
 .peta-kode { color: var(--teal-pale); font: 300 0.875rem/1 var(--font-label); letter-spacing: 0.32em; text-transform: uppercase; }
@@ -47,8 +47,8 @@
 .peta-daftar a.aktif span, .peta-daftar a:focus-visible span, .peta-daftar a.aktif .kunci { color: var(--ink-soft); }
 
 /* ── Ruang 3D ── */
-.peta-view { position: relative; z-index: 1; min-height: 520px; overflow: hidden; perspective: 1800px; perspective-origin: 50% 30%; }
-.peta-cam { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.peta-view { position: relative; z-index: 1; min-height: 520px; overflow: hidden; perspective: 1800px; perspective-origin: 50% calc(30% + var(--atas) * 0.7); }
+.peta-cam { position: absolute; left: 50%; top: calc(50% + var(--atas) / 2); width: 0; height: 0; transform-style: preserve-3d; }
 .dek { position: absolute; left: 0; top: 0; width: 1200px; height: 760px; transform-origin: 0 0; transform-style: preserve-3d; }
 .dek .lantai { position: absolute; inset: 0; width: 1200px; height: 760px; max-width: none; overflow: visible; }
 .dek .ruang, .dek .balok { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
@@ -110,7 +110,7 @@
     .peta { display: flex; flex-direction: column; height: auto; overflow: visible; }
     .peta-view { overflow: hidden; }
     .peta-planet { top: 34%; width: 190%; }
-    .peta-view { order: -1; height: min(66svh, 520px); min-height: 400px; perspective: 1300px; }
+    .peta-view { order: -1; height: calc(min(66svh, 520px) + var(--atas)); min-height: calc(400px + var(--atas)); perspective: 1300px; }
     .peta-hud { overflow: visible; padding: 26px 18px 34px; border-top: 2px solid var(--teal-mid); border-left: 0; background: var(--scan), var(--space); }
     .pemandu { grid-template-columns: minmax(0, 1fr) 64px; }
     .pemandu-wajah { width: 64px; }
