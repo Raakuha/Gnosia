@@ -1,10 +1,9 @@
 fastapi==0.111.0
 uvicorn==0.29.0
 python-multipart==0.0.9
-pydantic==2.7.1
-scikit-learn==1.4.2
-joblib==1.4.0
-numpy==1.26.4
-transformers==4.41.0
-torch==2.3.0
- 
+pydantic==2.10.6
+# Harus sama dengan versi saat file di models/ dibuat
+scikit-learn==1.6.1
+joblib==1.4.2
+numpy==2.2.6
+pandas==2.2.3

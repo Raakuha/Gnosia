@@ -1,7 +1,9 @@
 // ─────────────────────────────────────────────
 // CONFIG
 // ─────────────────────────────────────────────
-const API_URL = "http://127.0.0.1:8000";
+// Host disamakan dengan halaman web, karena cookie login tidak dikirim
+// dari localhost ke 127.0.0.1 atau sebaliknya.
+const API_URL = `http://${window.location.hostname === "localhost" ? "localhost" : "127.0.0.1"}:8000`;
 
 // ─────────────────────────────────────────────
 // SYMPTOM LIST
@@ -360,35 +362,34 @@ async function handleSearch() {
         // ── Fetch recommendation → fill right panel ──
         try {
             const recRes = await fetch(`${API_URL}/recommend/${encodeURIComponent(top1.disease)}`);
-            if (recRes.ok) {
-                const rec = await recRes.json();
-                _lastResult = { top1, others: data.top_predictions.slice(1), rec, symptoms };
+            if (!recRes.ok) throw new Error(`Server error: ${recRes.status}`);
+            const rec = await recRes.json();
+            _lastResult = { top1, others: data.top_predictions.slice(1), rec, symptoms };
 
-                const sc = rec.severity_label === 'Mild'     ? '#10b981'
-                         : rec.severity_label === 'Moderate' ? '#f59e0b' : '#ef4444';
+            const sc = rec.severity_label === 'Mild'     ? '#10b981'
+                     : rec.severity_label === 'Moderate' ? '#f59e0b' : '#ef4444';
 
-                const precHTML = rec.precautions.map(p =>
-                    `<div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:8px;">
-                        <span style="color:#3b82f6; font-size:0.8rem; margin-top:2px; flex-shrink:0;">●</span>
-                        <span style="font-size:0.85rem; color:#374151;">${p}</span>
-                    </div>`).join('');
+            const precHTML = rec.precautions.map(p =>
+                `<div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:8px;">
+                    <span style="color:#3b82f6; font-size:0.8rem; margin-top:2px; flex-shrink:0;">●</span>
+                    <span style="font-size:0.85rem; color:#374151;">${p}</span>
+                </div>`).join('');
 
-                document.getElementById('recPanel').innerHTML = `
-                    <h4 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:12px;">
-                        About ${rec.disease}
-                    </h4>
-                    <p style="font-size:0.84rem; color:#6b7280; line-height:1.75; margin-bottom:14px;">
-                        ${rec.description}
-                    </p>
-                    <span style="display:inline-block; background:${sc}18; color:${sc};
-                        padding:5px 14px; border-radius:20px; font-size:0.8rem; font-weight:700; margin-bottom:16px;">
-                        ${rec.severity_label} Severity
-                    </span>
-                    <div style="border-left:3px solid #3b82f6; padding-left:14px;">
-                        <p style="font-size:0.85rem; font-weight:700; color:#0f172a; margin-bottom:10px;">Precautions:</p>
-                        ${precHTML}
-                    </div>`;
-            }
+            document.getElementById('recPanel').innerHTML = `
+                <h4 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:12px;">
+                    About ${rec.disease}
+                </h4>
+                <p style="font-size:0.84rem; color:#6b7280; line-height:1.75; margin-bottom:14px;">
+                    ${rec.description}
+                </p>
+                <span style="display:inline-block; background:${sc}18; color:${sc};
+                    padding:5px 14px; border-radius:20px; font-size:0.8rem; font-weight:700; margin-bottom:16px;">
+                    ${rec.severity_label} Severity
+                </span>
+                <div style="border-left:3px solid #3b82f6; padding-left:14px;">
+                    <p style="font-size:0.85rem; font-weight:700; color:#0f172a; margin-bottom:10px;">Precautions:</p>
+                    ${precHTML}
+                </div>`;
         } catch (recErr) {
             _lastResult = { top1, others: data.top_predictions.slice(1), rec: null, symptoms };
             document.getElementById('recPanel').innerHTML =
@@ -590,31 +591,96 @@ function _generatePDF() {
 // ─────────────────────────────────────────────
 // AUTH HANDLER — Login & Register
 // ─────────────────────────────────────────────
-function handleAuth(event) {
+const PROFILE_KEYS = ["userPhone", "userGender", "userAge", "userHeight", "userWeight"];
+
+// Salinan data akun untuk tampilan. Yang menentukan login tetap sesi di backend.
+function saveUser(user) {
+    // Jangan tampilkan data profil milik akun sebelumnya di browser yang sama
+    const owner = localStorage.getItem("profileOwner");
+    if (owner && owner !== user.email) PROFILE_KEYS.forEach(k => localStorage.removeItem(k));
+    localStorage.setItem("profileOwner", user.email);
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("userEmail", user.email);
+    localStorage.setItem("userName", user.name);
+}
+
+function clearUser() {
+    ["isLoggedIn", "userEmail", "userName"].forEach(k => localStorage.removeItem(k));
+}
+
+function showAuthError(form, message) {
+    let box = form.querySelector('[role="alert"]');
+    if (!box) {
+        box = document.createElement("p");
+        box.setAttribute("role", "alert");
+        box.style.cssText = "color:#b91c1c; font-size:0.88rem; margin:0 0 14px;";
+        form.querySelector('button[type="submit"]').before(box);
+    }
+    box.textContent = message;
+}
+
+// Dipakai form login dan daftar; data-auth pada form berisi "login" atau "register"
+async function handleAuth(event) {
     event.preventDefault();
-    const passwordInputs = event.target.querySelectorAll('input[type="password"]');
-    if (passwordInputs.length > 0) {
-        if (passwordInputs[0].value.length < 8) {
-            alert("Password must be at least 8 characters long!");
+    const form = event.target;
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+        const response = await fetch(`${API_URL}/auth/${form.dataset.auth}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            showAuthError(form, typeof data.detail === "string"
+                ? data.detail : "Please check your details and try again.");
             return;
         }
+        saveUser(data);
+    } catch (err) {
+        showAuthError(form, "Could not connect to the server. Make sure the backend is running.");
+        return;
+    } finally {
+        button.disabled = false;
     }
 
-    // Simpan status login ke localStorage
-    const emailInput = event.target.querySelector('input[type="email"]');
-    const email = emailInput ? emailInput.value : "user@example.com";
-    localStorage.setItem("isLoggedIn", "true");
-    localStorage.setItem("userEmail", email);
-
-    window.location.href = "dashboard.html";
+    // Kembali ke halaman asal kalau ada, atau ke beranda
+    const redirect = localStorage.getItem("redirectAfterLogin");
+    localStorage.removeItem("redirectAfterLogin");
+    window.location.href = redirect || "index.html";
 }
 
 // Fungsi logout — panggil saat tombol Log Out diklik
-function handleLogout() {
-    localStorage.removeItem("isLoggedIn");
-    localStorage.removeItem("userEmail");
+async function handleLogout() {
+    try {
+        const response = await fetch(`${API_URL}/auth/logout`, { method: "POST", credentials: "include" });
+        if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    } catch (err) {
+        alert("Could not log out because the server is not responding. Please try again.");
+        return;
+    }
+    clearUser();
     window.location.href = "index.html";
 }
+
+// Cocokkan status login di browser dengan sesi di backend. Kalau sesinya sudah
+// tidak berlaku, muat ulang supaya penjaga halaman mengarahkan ke login.
+async function syncSession() {
+    if (!localStorage.getItem("isLoggedIn")) return;
+    let response;
+    try {
+        response = await fetch(`${API_URL}/auth/me`, { credentials: "include" });
+    } catch (err) {
+        return; // backend mati: biarkan tampilan apa adanya
+    }
+    if (response.status === 401) {
+        clearUser();
+        window.location.reload();
+    }
+}
+syncSession();
 
 // ─────────────────────────────────────────────
 // SCROLL ANIMATION

@@ -20,20 +20,20 @@
                 <h2 style="font-size: 2.2rem; margin-bottom: 8px;">Create Account</h2>
                 <p style="color: var(--text-light); margin-bottom: 30px;">Get started for free today.</p>
                 
-                <form onsubmit="handleAuth(event)">
+                <form data-auth="register" onsubmit="handleAuth(event)">
                     <div class="input-box">
                         <label>Full Name</label>
-                        <input type="text" placeholder="John Doe" required>
+                        <input type="text" name="name" autocomplete="name" maxlength="100" placeholder="John Doe" required>
                     </div>
                     
                     <div class="input-box">
                         <label>Email Address</label>
-                        <input type="email" placeholder="john@example.com" required>
+                        <input type="email" name="email" autocomplete="email" placeholder="john@example.com" required>
                     </div>
                     
                     <div class="input-box">
                         <label>Password</label>
-                        <input type="password" placeholder="Create a password" required>
+                        <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required>
                     </div>
                     
                     <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Create Account</button>

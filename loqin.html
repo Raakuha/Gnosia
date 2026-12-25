@@ -100,16 +100,16 @@
                     🔒 Please sign in to analyze your symptoms.
                 </div>
 
-                <form onsubmit="handleAuth(event)">
+                <form data-auth="login" onsubmit="handleAuth(event)">
                     <div class="input-box">
                         <label>Email Address</label>
-                        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                        <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
                     </div>
 
                     <div class="input-box">
                         <label>Password</label>
                         <div style="position:relative;">
-                            <input type="password" id="loginPassword" placeholder="Enter your password" required style="padding-right:44px;">
+                            <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required style="padding-right:44px;">
                             <button type="button" onclick="togglePassword()" style="
                                 position:absolute; right:12px; top:50%; transform:translateY(-50%);
                                 background:none; border:none; cursor:pointer; color:#94a3b8; font-size:1rem;
@@ -182,26 +182,6 @@
                 btn.textContent = "👁️";
             }
         }
-
-        // Override handleAuth untuk redirect ke tujuan semula
-        const _origHandleAuth = window.handleAuth;
-        window.handleAuth = function(event) {
-            event.preventDefault();
-            const pw = document.getElementById("loginPassword");
-            if (pw && pw.value.length < 8) {
-                alert("Password must be at least 8 characters long!");
-                return;
-            }
-            const emailInput = document.getElementById("loginEmail");
-            const email = emailInput ? emailInput.value : "user@example.com";
-            localStorage.setItem("isLoggedIn", "true");
-            localStorage.setItem("userEmail", email);
-
-            // Redirect ke halaman asal kalau ada, atau ke dashboard
-            const redirect = localStorage.getItem("redirectAfterLogin");
-            localStorage.removeItem("redirectAfterLogin");
-            window.location.href = redirect || "index.html";
-        };
     </script>
 </body>
 </html>

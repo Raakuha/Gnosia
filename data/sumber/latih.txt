@@ -1,0 +1,557 @@
+# Bahan data latih.
+# "## <nama kelas>" membuka satu penyakit. Awalan tiap baris:
+#   !  gejala khas; minimal satu dipakai di setiap curhat rakitan
+#   -  gejala pendukung
+#   k  konteks atau faktor risiko
+#   =  curhat utuh yang ditulis langsung
+# Varian dalam satu baris dipisah dengan " | ".
+
+## (vertigo) Paroymsal  Positional Vertigo
+! kepala berputar tiap mengubah posisi | pusing berputar kalau kepala digerakkan | sekeliling terasa berputar waktu rebahan | vertigo muncul begitu menengok
+! pusingnya sebentar, hilang sendiri dalam hitungan detik | serangan berputarnya singkat tapi berulang | berputarnya kurang dari semenit
+- mual | pengen muntah | perut jadi enek | muntah waktu serangan datang
+- jalan jadi oleng | badan limbung | susah menjaga keseimbangan | jalannya sempoyongan
+- bola mata bergerak sendiri | pandangan goyang | mata susah fokus waktu kambuh
+- sakit kepala ringan | kepala terasa melayang
+k munculnya waktu bangkit dari tempat tidur | kambuh kalau membungkuk ambil barang | kumat waktu menoleh ke satu sisi | muncul waktu tiduran lalu bangun
+= Kalau tidur telentang terus ganti menghadap samping, plafon rasanya ikut berputar dan aku harus merem dulu.
+= Vertigo saya kambuh, begitu kepala digoyang sedikit langsung mutar semua, takut jatuh di tangga.
+= Bangun pagi kepala langsung muter hebat, didiamkan sebentar hilang, nanti gerak lagi muter lagi.
+= Lagi ikat tali sepatu mendadak pusing tujuh keliling sampai harus duduk di lantai.
+
+## AIDS
+! gampang sekali kena infeksi | daya tahan tubuh rasanya hancur | sakit silih berganti tidak ada habisnya | imun lemah banget
+! berat badan turun drastis tanpa sebab | badan menyusut terus | makin kurus padahal tidak diet
+! sariawan jamur di mulut tidak sembuh | lidah dipenuhi lapisan putih jamur | infeksi jamur di mulut berulang
+- demam berkepanjangan | demam yang tidak jelas sebabnya | panas hilang timbul berminggu-minggu
+- diare kronis | mencret lebih dari sebulan | buang air encer lama sekali
+- keringat berlebih di malam hari | tidur sampai bajunya kuyup
+- kelenjar getah bening membengkak | ada benjolan di leher, ketiak, dan lipat paha
+- muncul bercak keunguan di kulit | ruam kulit yang aneh | herpes sering kambuh
+- lelah berat setiap hari | tidak ada tenaga sama sekali
+k pernah seks tanpa kondom dengan beberapa orang | dulu pakai jarum suntik bergantian | pasangan positif HIV | punya riwayat hubungan berisiko | belum pernah berani tes HIV
+= Saya takut kena HIV, soalnya setelah hubungan berisiko dulu sekarang kurus, diare lama, dan mulut penuh jamur.
+= Sudah positif HIV tapi berhenti minum ARV, sekarang infeksinya datang satu demi satu.
+= Tiga bulan ini diare, demam, dan turun 10 kg, dokter umum menyarankan tes HIV.
+= CD4 saya rendah sekali, badan rapuh, kena batuk pilek sedikit saja harus dirawat.
+
+## Acne
+! muka banyak jerawat | wajah penuh jerawat meradang | jerawat batu di pipi | jerawat tumbuh terus di dahi
+! banyak komedo | komedo putih dan hitam menumpuk | pori-pori tersumbat komedo
+! jerawat bernanah | benjolan merah berisi nanah di wajah | bintik merah berujung putih di muka
+- kulit wajah berminyak | muka cepat berminyak | minyak berlebih di hidung dan dahi
+- meninggalkan bekas hitam | bekasnya bopeng | noda jerawat susah hilang
+- nyeri waktu disentuh | terasa sakit kalau dipencet
+- tumbuh juga di punggung | dada dan bahu ikut kena
+k makin parah menjelang menstruasi | muncul sejak puber | habis coba kosmetik baru | lagi stres dan kurang tidur | jarang cuci muka
+= Jerawatku makin menjadi sejak pakai krim abal-abal, merah semua dan ada isinya.
+= Gimana ya biar wajah bersih, jerawat hilang satu tumbuh tiga, komedo juga banyak.
+= Pas lagi hormon naik jerawat muncul di rahang, besar-besar dan sakit.
+= Remaja 16 tahun, jerawat di seluruh wajah dan punggung, sudah nggak pede sekolah.
+
+## Alcoholic hepatitis
+! kebiasaan minum alkohol tiap hari | sudah lama kecanduan alkohol | peminum berat bertahun-tahun | sering mabuk minuman keras
+- kulit dan mata menguning | badan jadi kuning | bagian putih mata berwarna kuning
+- perut membesar berisi cairan | perut buncit dan tegang | perut kembung makin besar
+- nyeri perut kanan atas | sakit di area hati | perut sebelah kanan ngilu
+- mual muntah | muntah darah | sering mual terutama pagi
+- tidak nafsu makan | makan sedikit sekali | badan kurus kurang gizi
+- sering linglung | bicara kacau | susah konsentrasi
+- demam ringan | lemas terus | kaki bengkak
+k sehari bisa habis beberapa botol | susah berhenti minum | barusan pesta miras | minum oplosan sejak remaja | sudah diperingatkan dokter soal alkohol
+= Aku pemabuk lama, sekarang badan kuning dan perut membesar, apa hatiku rusak karena alkohol?
+= Setiap malam minum wiski, sebulan terakhir hilang selera makan, mual, dan mata menguning.
+= Ayah alkoholik, perutnya makin buncit berisi cairan dan tadi muntah darah.
+= Habis minum miras banyak, sisi kanan perut sakit, demam, kulit agak kuning.
+
+## Allergy
+! bersin terus-menerus | bersin berkali-kali tiap pagi | bersin tidak bisa berhenti kalau ada debu
+! mata gatal dan berair | mata merah gatal | mata bengkak karena gatal
+! biduran | kulit bentol-bentol gatal | gatal-gatal muncul mendadak | kaligata di tangan dan kaki
+- hidung gatal dan berair | ingus bening encer | hidung tersumbat
+- bibir bengkak | tenggorokan terasa gatal | kelopak mata sembap
+- tidak ada demam | badan tidak panas | tidak meriang
+k habis kena debu | dekat kucing atau anjing | sehabis makan seafood | makan kacang | cuaca dingin | kena serbuk sari | punya turunan alergi | ganti deterjen baru
+= Kayaknya aku alergi dingin, tiap masuk ruangan AC kulit bentol dan gatal.
+= Makan kepiting sedikit saja langsung gatal sebadan dan bibir tebal.
+= Setiap ganti sprei berdebu, aku bersin-bersin dan mata berair, setelah itu normal lagi.
+= Punya anjing baru, sejak itu hidung gatal, bersin, dan kulit merah.
+
+## Arthritis
+! sendi bengkak dan nyeri | persendian meradang | sendi terasa panas dan bengkak | sendi jari bengkak
+! kaku sendi di pagi hari lama sekali | sendi kaku waktu bangun tidur | jari susah ditekuk di pagi hari
+- nyeri di banyak sendi sekaligus | kena di kedua sisi tubuh | sendi kiri dan kanan sama-sama sakit
+- gerakan jadi terbatas | susah menggenggam | sulit bergerak bebas
+- otot terasa lemah | badan cepat lelah | agak demam
+- jalan terasa sakit | sakit waktu melangkah | leher ikut kaku
+- jari mulai berubah bentuk | kulit di atas sendi kemerahan
+k sudah kambuh-kambuhan | nenek juga rematik | umur masih muda | dokter bilang ada peradangan | kambuh waktu udara dingin
+= Rematikku kambuh, semua sendi tangan bengkak dan pagi-pagi nggak bisa pegang sikat gigi.
+= Sendi pergelangan, siku, dan lutut meradang bergantian, badan rasanya habis terus.
+= Tangan kanan kiri kaku tiap pagi sampai siang, sendinya merah dan hangat.
+= Artritis kata dokter dulu, sekarang sendi bengkak lagi dan jalan jadi sakit.
+
+## Bronchial Asthma
+! napas berbunyi ngik | mengi | napas bunyi kalau menghembuskan udara | bengek kambuh
+! sesak napas kambuhan | sesak datang tiba-tiba | napas terasa pendek | sulit bernapas lega
+- dada terasa sempit | dada seperti tertekan | dada terasa ketat
+- batuk di malam hari | batuk kering terus | batuk dengan lendir bening
+- cepat lelah | sulit tidur karena sesak
+- membaik setelah pakai inhaler | lega setelah diuap | reda dengan obat semprot
+k kambuh kalau kena debu | muncul saat udara dingin | habis olahraga | ada turunan asma dari ibu | kena asap | punya asma sejak kecil | lagi capek dan stres
+= Asmaku kumat, napas bunyi dan susah tidur telentang.
+= Setiap hujan turun napasku mulai sesak dan berbunyi, inhaler hampir habis.
+= Anakku tiap malam batuk dan napasnya berbunyi, siangnya biasa saja.
+= Kena bulu hewan langsung sesak, dada sempit, harus pakai nebulizer.
+
+## Cervical spondylosis
+! leher sakit dan kaku | leher susah menoleh | nyeri leher menahun | tengkuk nyeri terus
+! nyeri menjalar dari leher ke lengan | sakit leher sampai ke bahu dan tangan | bahu dan lengan ikut nyeri
+- tangan kesemutan | jari mati rasa | lengan kebas
+- lengan lemah | genggaman tangan melemah | sering menjatuhkan barang
+- sakit kepala bagian belakang | pusing kalau leher digerakkan
+- leher berbunyi waktu diputar | punggung atas pegal | keseimbangan agak terganggu
+k kerja menunduk terus | seharian di depan komputer | kebanyakan main HP | sering angkat beban berat | umur sudah kepala lima | pernah cedera leher
+= Saraf leherku kejepit kali ya, nyeri dari tengkuk sampai ujung jari.
+= Penjahit, tiap hari menunduk, sekarang leher kaku dan tangan sering kebas.
+= Leher rasanya terkunci, pundak nyeri, lengan kiri lemah buat angkat tas.
+= Pengapuran leher sudah lama, belakangan jari makin sering mati rasa.
+
+## Chicken pox
+! bintik berisi air di seluruh badan | lenting berair gatal | muncul lepuhan kecil berisi cairan | cacar air di badan
+! ruam merah yang berubah jadi lenting | bintik merah lalu melepuh | bentol merah jadi berisi air
+- gatal sekali | gatalnya bikin tidak bisa tidur | kulit gatal di mana-mana
+- demam ringan | badan panas sebelum bintiknya keluar | meriang
+- lemas dan tidak nafsu makan | sakit kepala | badan pegal
+- sebagian sudah mengering | ada yang jadi koreng | menyebar dari badan ke wajah
+k teman sekelas ada yang cacar | adik baru sembuh dari cacar air | belum pernah kena cacar | belum divaksin cacar | tertular dari sepupu
+= Kayaknya cacar air, awalnya di dada terus menyebar ke wajah, isinya air semua.
+= Anakku pulang sekolah demam, malamnya keluar bintik-bintik berair yang gatal.
+= Aku ketularan cacar dari adik, lentingnya sampai di dalam mulut.
+= Bintik di badan ada yang baru, ada yang pecah, ada yang mengering, gatal semua.
+
+## Chronic cholestasis
+! gatal seluruh tubuh tanpa bentol | gatal parah di telapak tangan dan kaki | kulit gatal menahun tidak ada ruamnya
+! aliran empedu tersumbat | ada gangguan saluran empedu lama | empedu tidak lancar
+! tinja pucat | kotoran berwarna dempul | BAB berminyak dan pucat
+- kulit kuning yang lama tidak hilang | mata kuning berbulan-bulan | kuningnya pelan-pelan makin pekat
+- kencing gelap | urine berwarna cokelat tua
+- mual | muntah | tidak selera makan | perut kanan atas tidak nyaman
+- badan lelah terus | berat badan turun
+- ada endapan lemak di kelopak mata | mata dan mulut kering
+k sudah berbulan-bulan | pernah batu empedu | gatalnya makin hebat waktu malam | hasil lab enzim empedu tinggi
+= Kolestasis kata dokter, gatalnya luar biasa sampai kulit luka-luka karena digaruk.
+= Sudah setengah tahun kulit gatal terus, kuning, dan tinja warnanya pucat.
+= Obat gatal dan salep nggak mempan, ternyata masalahnya di empedu, mata juga kuning.
+= Gatal di telapak tangan tiap malam, capek kronis, kencing gelap.
+
+## Common Cold
+! pilek | hidung meler | ingus keluar terus | hidung mampet
+! bersin-bersin | sering bersin sejak kemarin
+- tenggorokan sakit | tenggorokan gatal | suara agak serak
+- batuk ringan | batuk pilek biasa | batuk sedikit berdahak
+- badan agak hangat | demam ringan | sedikit meriang
+- kepala berat | pusing ringan | badan pegal sedikit
+- hilang penciuman | makanan terasa hambar | mata berair
+k habis kehujanan | ketularan teman kantor | lagi musim pancaroba | kurang istirahat | baru dua hari | satu keluarga kena flu
+= Flu biasa kayaknya, hidung mampet dan bersin, tapi masih bisa aktivitas.
+= Masuk angin nih, meler dan tenggorokan nggak enak sejak kemarin sore.
+= Hidung tersumbat bikin susah tidur, ingusnya kental, badan sedikit pegal.
+= Pilek nggak sembuh sudah empat hari, batuk ringan juga, nggak demam.
+
+## Dengue
+! demam tinggi mendadak | panas tinggi beberapa hari tidak turun | demam 40 derajat tiba-tiba
+! muncul bintik merah di kulit | bintik perdarahan di tangan dan kaki | ruam merah kecil-kecil
+! nyeri di belakang mata | mata sakit kalau melirik
+- nyeri sendi dan otot | badan ngilu semua | tulang terasa patah | punggung sakit sekali
+- mimisan | gusi berdarah | gampang memar
+- mual muntah | nafsu makan hilang | sakit perut
+- sakit kepala berat | lemas sekali | menggigil
+- trombosit turun | hasil lab trombosit rendah
+k lingkungan rumah banyak nyamuk | tetangga kena DBD | lagi musim hujan | banyak genangan air dekat rumah | demam hari ketiga
+= Takut DBD, sudah empat hari panas tinggi, badan ngilu, dan ada bintik merah.
+= Demamnya turun tapi muncul bintik-bintik di kaki dan badan makin lemas.
+= Anak panas tinggi mendadak, mengeluh matanya sakit, muntah, dan mimisan.
+= Kena demam berdarah nggak ya, trombosit turun jadi 95 ribu dan sendi nyeri.
+
+## Diabetes 
+! sering haus | haus terus walau sudah minum banyak | mulut kering dan selalu ingin minum
+! sering kencing terutama malam | buang air kecil terus | kencing banyak sekali
+! gula darah tinggi | hasil cek gula di atas normal | kadar gula naik
+- cepat lapar | makan banyak tapi tetap lapar | nafsu makan berlebihan
+- berat badan turun | badan makin kurus | malah kegemukan
+- luka susah sembuh | luka di kaki lama kering | gampang infeksi kulit
+- kaki kesemutan | ujung jari kebas | telapak kaki mati rasa
+- penglihatan kabur | mata buram | gampang lelah | cepat mengantuk
+k keturunan kencing manis | suka minuman manis | jarang olahraga | berat badan berlebih | umur 45 tahun
+= Curiga kencing manis, haus melulu, kencing terus, dan luka di kaki nggak sembuh.
+= Setiap malam bangun empat kali untuk kencing, siangnya haus dan lemas.
+= Gula darah sewaktu 280, mata mulai kabur dan kaki sering kesemutan.
+= Makan porsi besar tetap lapar, berat turun terus, minum pun nggak puas-puas.
+
+## Dimorphic hemmorhoids(piles)
+! BAB berdarah | keluar darah merah waktu buang air besar | darah menetes setelah BAB
+! ada benjolan di anus | benjolan keluar dari dubur | wasir keluar | ambeien membengkak
+! nyeri di anus | dubur terasa perih | sakit waktu duduk
+- susah BAB | sembelit | tinja keras | harus mengejan kuat
+- anus gatal | terasa mengganjal di dubur | keluar lendir
+k kebanyakan duduk | sedang hamil | jarang makan serat | habis melahirkan | kurang minum | sering angkat barang berat
+= Wasirku kumat, duduk nggak nyaman dan tiap BAB ada darah.
+= Setelah melahirkan muncul benjolan di dubur yang sakit saat BAB.
+= Sembelit seminggu, begitu bisa keluar malah berdarah dan anus perih.
+= Ada daging tumbuh di pantat dekat lubang, gatal, kadang berdarah.
+
+## Drug Reaction
+! kulit ruam setelah minum obat | badan gatal habis minum obat | merah-merah setelah minum antibiotik
+! alergi obat | muncul reaksi setelah obat baru | tidak cocok dengan obat
+- bibir dan mata bengkak | wajah bengkak | kulit bentol
+- kulit melepuh | kulit mengelupas | sariawan di mulut
+- demam | pusing | mual | jantung berdebar
+- perih waktu kencing | kencing terasa panas | perut tidak enak
+k baru minum penisilin | habis minum ibuprofen | sejak dikasih obat dari klinik | setelah disuntik | baru mulai obat asam urat | sehabis minum obat antikejang | keluhannya berkurang begitu obat dihentikan
+= Dikasih obat sama dokter, malamnya langsung gatal dan merah seluruh tubuh.
+= Kayaknya nggak cocok sama antibiotiknya, muncul bentol dan muka bengkak.
+= Minum asam mefenamat satu butir, bibir jadi tebal dan kulit gatal.
+= Setelah seminggu obat baru, kulit mengelupas dan mulut penuh luka.
+
+## Fungal infection
+! kulit gatal dengan bercak melingkar | kurap | ada lingkaran merah bersisik di kulit | bercak bulat pinggirnya merah
+! panu di badan | bercak putih bersisik | bercak beda warna di kulit punggung
+! kutu air di sela kaki | sela jari kaki gatal dan mengelupas | jamur di kaki
+- selangkangan gatal | lipatan kulit merah dan gatal | gatal di ketiak dan paha
+- makin gatal kalau berkeringat | bercaknya melebar | kulitnya bersisik
+- kuku menebal dan rusak | kuku berubah warna | kulit kepala gatal dan rambut rontok setempat
+k sering pakai baju lembap | gampang berkeringat | pinjam handuk orang | jarang ganti kaus kaki | sering berenang | udara panas dan lembap
+= Jamur kulit kali ya, gatalnya di selangkangan dan makin lebar tiap minggu.
+= Panu di leher sama punggung nggak hilang walau sudah pakai salep.
+= Kakiku kena kutu air, gatal dan kulitnya lembek putih.
+= Ada kurap di perut, bulat, pinggirnya merah, gatalnya parah kalau malam.
+
+## GERD
+! dada terasa panas terbakar | heartburn | panas di dada setelah makan | rasa terbakar di ulu hati sampai dada
+! asam lambung naik | mulut terasa asam | mulut pahit | cairan asam naik ke kerongkongan
+- sering sendawa | perut begah | kembung sehabis makan
+- tenggorokan mengganjal | susah menelan | suara serak | batuk kering lama
+- mual | nyeri ulu hati | nyeri dada tapi bukan jantung
+- makin parah kalau berbaring | susah tidur karena dada panas
+k habis makan pedas | suka ngopi | langsung tiduran setelah makan | telat makan | sedang stres | makan kekenyangan | berat badan berlebih
+= Maagku kayaknya sudah jadi GERD, asam naik terus dan dada panas.
+= Tiap malam asam lambung naik sampai tenggorokan perih, tidur jadi susah.
+= Minum kopi sedikit langsung dada terbakar dan sendawa asam.
+= Habis makan gorengan perut begah, mulut pahit, dada nggak nyaman.
+
+## Gastroenteritis
+! diare | mencret berkali-kali | buang air besar cair | BAB encer terus
+! muntah-muntah | muntah dan diare bersamaan | muntaber
+- perut mulas | kram perut | perut melilit
+- mata cekung | badan kekurangan cairan | mulut kering | lemas sekali
+- demam ringan | tidak nafsu makan | mual terus
+k habis makan di warung | makan makanan basi | teman makan bareng juga sakit | baru sejak tadi malam | minum air mentah | baru pulang bepergian
+= Salah makan kayaknya, dari pagi muntah dan mencret nggak berhenti.
+= Diare sudah delapan kali, perut mulas, dan badan lemas banget.
+= Anak muntaber sejak semalam, minum sedikit langsung muntah lagi.
+= Perut kram lalu BAB cair terus, takut dehidrasi.
+
+## Heart attack
+! nyeri dada kiri hebat | dada seperti ditekan benda berat | dada sakit seperti diremas | nyeri dada tiba-tiba
+! nyeri menjalar ke lengan kiri | sakitnya sampai rahang | nyeri dada tembus ke punggung | leher dan bahu ikut sakit
+- keringat dingin | berkeringat banyak | muka pucat
+- sesak napas | napas berat | susah bernapas
+- mual | muntah | pusing mau pingsan | jantung berdebar
+k punya penyakit jantung | perokok berat | kolesterol tinggi | umur di atas 50 | punya darah tinggi dan diabetes | sudah lebih dari lima belas menit | tidak reda saat istirahat
+= Tolong, dada saya sakit sekali seperti ditekan dan lengan kiri kebas, keringat dingin.
+= Suami mengeluh dada berat, sesak, dan pucat, apa ini serangan jantung?
+= Nyeri dada sejak tadi, menjalar ke rahang, badan dingin berkeringat.
+= Tiba-tiba dada sesak dan sakit saat menonton TV, punggung kiri ikut nyeri.
+
+## Hepatitis B
+! hasil tes HBsAg positif | dibilang karier hepatitis B | ada virus hepatitis B di darah
+! tertular dari ibu sejak lahir | pasangan mengidap hepatitis B | ibu punya riwayat hepatitis B
+- kulit dan mata kuning | badan menguning | mata agak kuning
+- lelah berkepanjangan | badan lesu | gampang capek
+- perut kanan atas nyeri | mual | nafsu makan turun
+- kencing berwarna gelap | nyeri sendi | demam | gatal
+k belum pernah vaksin hepatitis B | habis tato | pernah berhubungan tanpa pengaman | tertusuk jarum bekas | berbagi pisau cukur | satu keluarga ada yang kena
+= Baru tahu HBsAg saya reaktif waktu tes kerja, badan memang sering lelah.
+= Suami positif hepatitis B, sekarang aku mual, kencing gelap, dan mata kuning.
+= Ada virus hepatitis di tubuhku dari lahir, belakangan perut kanan sering sakit.
+= Belum vaksin, habis tindik sembarangan sekarang lemas, sendi nyeri, dan kuning.
+
+## Hepatitis C
+! tes anti-HCV positif | dinyatakan kena hepatitis C | ada virus hepatitis C di darah
+! pernah transfusi darah | sering berbagi jarum suntik | rutin hemodialisis | bekas pengguna narkoba suntik
+- cepat lelah bertahun-tahun | capek terus tanpa sebab | badan lemas menahun
+- kulit menguning | mata kuning | kencing gelap
+- tidak nafsu makan | mual | berat badan turun
+- gampang memar | mudah berdarah | kaki bengkak | perut membesar
+- enzim hati tinggi | fungsi hati jelek | hati mulai sirosis
+k transfusinya sudah lama sekali | dulu tidak ada keluhan | ditindik dengan alat tidak steril | baru ketahuan waktu cek kesehatan
+= Dulu pernah narkoba suntik, sekarang tes hepatitis C positif dan badan gampang lelah.
+= Setelah kecelakaan dulu dapat transfusi, bertahun-tahun kemudian hati dibilang rusak kena virus.
+= Pasien cuci darah, belakangan mata kuning, nafsu makan hilang, HCV reaktif.
+= SGPT tinggi terus, bukan karena alkohol, ada riwayat suntikan bekas pakai.
+
+## Hepatitis D
+! punya hepatitis B lalu mendadak memburuk | sudah lama hepatitis B, sekarang makin parah | penderita hepatitis B yang tiba-tiba drop
+! kena virus delta di atas hepatitis B | infeksi hati ganda | dokter curiga superinfeksi virus hati
+- mata dan kulit kuning pekat | badan makin kuning | kuningnya cepat bertambah
+- muntah | mual terus | tidak nafsu makan
+- nyeri perut kanan | perut membesar | sakit perut
+- urine gelap | lemas berat | nyeri sendi | demam
+- mulai linglung | kesadaran menurun
+k pengguna jarum suntik | pasangan juga kena hepatitis B | padahal rutin kontrol | sebelumnya stabil bertahun-tahun
+= Hepatitis B saya tadinya tenang, sekarang mendadak kuning berat dan muntah, katanya mungkin virus D.
+= Pasien hepatitis B kronis, sebulan ini kondisi hati turun cepat dan perut membesar.
+= Dites anti-HDV positif, padahal sudah punya hepatitis B, badan lemas dan kuning.
+= Adik karier hepatitis B, pakai suntikan, kini kuning dan kesadarannya menurun.
+
+## Hepatitis E
+! mata kuning setelah minum air tercemar | kuning sehabis minum air sungai | sakit kuning gara-gara air kotor
+! warga sekitar banyak yang kuning | satu desa kena sakit kuning | wabah kuning setelah banjir
+! sedang hamil dan badan menguning | hamil trimester tiga, mata kuning
+- demam | mual | muntah | tidak nafsu makan
+- kencing gelap | urine seperti teh | tinja pucat
+- nyeri perut kanan | nyeri sendi | lemas | gatal
+k sumber air dari sumur keruh | tinggal di pengungsian | makan daging babi kurang matang | makan daging buruan setengah matang | sanitasi di rumah buruk | baru dari Asia Selatan
+= Air di kampung kotor sehabis banjir, sekarang aku kuning, mual, dan demam.
+= Ibu hamil delapan bulan, mata kuning dan muntah, sumber airnya dari kali.
+= Makan hati babi kurang matang, tiga minggu kemudian badan kuning dan lemas.
+= Beberapa tetangga kuning karena air sumur, sekarang giliran saya mual dan kencing gelap.
+
+## Hypertension 
+! tekanan darah tinggi | tensi 160/100 | hasil tensi selalu tinggi | darah tinggi kambuh
+- sakit kepala bagian belakang | tengkuk terasa berat | leher belakang tegang | kepala pusing
+- jantung berdebar | dada berdebar | dada tidak nyaman
+- telinga berdenging | pandangan kabur | mimisan | muka terasa panas
+- susah konsentrasi | keseimbangan terganggu | gampang emosi | susah tidur
+k suka makanan asin | keluarga banyak yang darah tinggi | lupa minum obat tensi | habis makan sate kambing | kelebihan berat badan | umur 50-an | sedang hamil | banyak pikiran
+= Darah tinggiku naik lagi, tengkuk berat dan pusing sejak pagi.
+= Diukur di posyandu tensi 180, kepala sakit dan telinga berdenging.
+= Sering pusing dan leher tegang, ternyata tensinya 155/95.
+= Obat tensi habis tiga hari lalu, sekarang kepala belakang sakit dan berdebar.
+
+## Hyperthyroidism
+! jantung berdebar kencang terus | detak jantung cepat | nadi cepat walau istirahat
+! berat badan turun walau makan banyak | makin kurus padahal nafsu makan naik
+! leher bagian depan membesar | gondok | mata menonjol | mata melotot
+- tangan gemetar | jari bergetar | tremor halus
+- tidak tahan panas | keringat berlebihan | selalu gerah
+- gampang cemas | mudah marah | gelisah | sulit tidur
+- haid tidak teratur | sering BAB | rambut rontok | otot lemah | cepat lelah
+k tiroid tinggi kata dokter | keluarga ada yang gondok | sudah beberapa bulan | hasil TSH rendah
+= Tiroidku berlebihan kata dokter, jantung berdebar dan tangan gemetar.
+= Makan makin banyak tapi berat turun terus, gerah dan gampang panik.
+= Leher membengkak di depan, mata menonjol, keringat terus.
+= Nggak bisa tidur, jantung cepat, tangan bergetar saat menulis.
+
+## Hypoglycemia
+! gemetar karena belum makan | badan gemetaran kalau telat makan | tangan bergetar waktu lapar
+! gula darah rendah | gula darah drop | hasil cek gula 60
+! membaik setelah makan yang manis | pulih begitu minum sirup | reda sesudah makan permen
+- keringat dingin | berkeringat banyak | muka pucat
+- pusing | mau pingsan | pandangan kabur | kepala ringan
+- jantung berdebar | gelisah | gampang marah | bingung
+- lapar sekali | lemas mendadak | bicara tidak jelas | bibir kesemutan
+k habis suntik insulin | belum sarapan | minum obat diabetes tapi tidak makan | sedang puasa | olahraga berat dengan perut kosong | sedang diet
+= Kalau lapar aku gemetar dan keringatan, minum manis langsung enakan.
+= Penderita diabetes, setelah suntik insulin malah lemas, bingung, dan berkeringat dingin.
+= Belum makan dari pagi, sekarang pusing, tangan gemetar, jantung berdebar.
+= Gula drop lagi, cek cuma 55, badan dingin dan mau pingsan.
+
+## Hypothyroidism
+! berat badan naik tanpa sebab | badan makin gemuk padahal makan sedikit | berat terus bertambah
+! gampang kedinginan | tidak tahan dingin | tangan dan kaki dingin terus
+! tiroid rendah | kelenjar tiroid kurang aktif | gondok tapi badan lesu
+- lelah terus | mengantuk sepanjang hari | lesu tidak bertenaga
+- kulit kering | rambut rontok | kuku rapuh
+- susah BAB | sembelit | wajah bengkak | mata sembap
+- haid tidak teratur | mens banyak | suara serak
+- susah fokus | pelupa | murung | gerak terasa lambat | denyut jantung lambat
+k habis operasi tiroid | sudah beberapa bulan | hasil TSH tinggi | setelah melahirkan | ibu juga punya masalah tiroid
+= Hipotiroid kata dokter, badan gemuk, lesu, dan selalu kedinginan.
+= Makan sedikit tapi berat naik, kulit kering, dan rambut banyak rontok.
+= Capek terus, sembelit, muka bengkak kalau bangun, mood jelek.
+= Selalu pakai selimut walau siang, mengantuk terus, dan jadi pelupa.
+
+## Impetigo
+! luka berkerak kuning di wajah | keropeng warna madu di sekitar mulut | koreng kuning di dekat hidung
+! lepuhan yang pecah dan berair | gelembung kecil berisi nanah lalu pecah | luka basah yang cepat menyebar
+- kulit di sekitarnya merah | luka terasa gatal | agak perih
+- menyebar ke tangan | muncul juga di kaki | bertambah banyak
+- tidak demam | kelenjar dekat luka bengkak | demam ringan
+k anak umur empat tahun | teman di PAUD juga korengan | berawal dari gigitan serangga | habis digaruk | suka main tanah | berbagi handuk dengan saudara
+= Anakku korengan di sekitar mulut, keraknya kuning dan menular ke kakaknya.
+= Bekas gigitan nyamuk jadi luka bernanah dan berkerak, makin menyebar.
+= Lepuh di dagu pecah, keluar cairan kuning lengket, lalu jadi keropeng.
+= Impetigo mungkin ya, di bawah hidung balita saya luka basah berkerak madu.
+
+## Jaundice
+! mata menguning | kulit kuning | seluruh badan berubah kuning | putih matanya jadi kuning
+! bilirubin tinggi | sakit kuning | hasil lab bilirubin naik
+- kencing warna teh | urine gelap | kencing cokelat pekat
+- tinja pucat | BAB berwarna terang
+- gatal | kulit terasa gatal | badan lelah
+- mual | muntah | perut nyeri | berat badan turun | demam
+k baru sadar waktu bercermin | bayi baru lahir | dibilang orang mukanya kuning | tidak tahu sebabnya | sudah seminggu | muncul kalau kurang tidur
+= Tiba-tiba mata dan kulit jadi kuning, nggak tahu kenapa.
+= Bayi saya baru seminggu, badannya kuning dan banyak tidur.
+= Keluarga bilang badanku kuning, kencing juga gelap, tapi nggak demam.
+= Kuning di mata makin jelas, kulit gatal, dan cepat capek.
+
+## Malaria
+! demam menggigil berkala | menggigil hebat lalu panas lalu berkeringat | demam kambuh tiap dua atau tiga hari
+! baru pulang dari daerah malaria | habis tinggal di Papua | baru pulang dari hutan
+- keringat banyak setelah demam | baju basah sesudah panas turun
+- sakit kepala | nyeri otot | badan pegal
+- mual | muntah | diare
+- pucat | kurang darah | agak kuning | lemas
+k digigit nyamuk waktu di sana | tidak minum obat pencegah malaria | kerja di perkebunan pedalaman | pernah malaria sebelumnya | tidur tanpa kelambu
+= Sepulang dari Papua demamku datang pergi, menggigil dulu baru panas.
+= Malaria kambuh lagi mungkin, menggigil hebat lalu keringat membanjir.
+= Kerja di hutan sebulan, sekarang demam tiap dua hari dan kepala sakit.
+= Menggigil sampai badan berguncang, setelah itu panas tinggi, lalu berkeringat dan normal lagi.
+
+## Migraine
+! sakit kepala sebelah | kepala sebelah berdenyut | nyeri berdenyut di satu sisi kepala | migrain kambuh
+! tidak tahan cahaya terang | silau dan pusing | suara berisik bikin tambah sakit | sensitif bau dan cahaya
+! melihat kilatan cahaya sebelum sakit | pandangan berkunang-kunang sebelum pusing | ada garis berkelip di penglihatan
+- mual | muntah | mau muntah
+- berlangsung berjam-jam | sakitnya seharian | sering kambuh tiap bulan
+- leher tegang | gampang marah | pandangan kabur
+k kurang tidur | menjelang haid | lagi stres kerja | habis makan cokelat | telat makan | ibu juga punya migrain | lama menatap layar
+= Migrain lagi, sebelah kanan kepala berdenyut dan harus tidur di tempat gelap.
+= Kepala sakit sebelah sejak pagi, mual, dan silau lihat layar.
+= Tiap stres kepala sebelah kiri berdenyut sampai muntah.
+= Muncul cahaya berkedip di mata lalu kepala sakit berdenyut berjam-jam.
+
+## Osteoarthristis
+! lutut sakit kalau dipakai jalan | nyeri lutut waktu naik tangga | dengkul sakit | nyeri pinggul saat berjalan
+! lutut berbunyi | sendi bunyi kalau digerakkan | lutut gemeretak
+! pengapuran sendi | bantalan sendi menipis | tulang rawan lutut aus
+- kaku sebentar setelah duduk lama | kaku pagi hari cuma beberapa menit
+- lutut bengkak setelah aktivitas | sendi susah ditekuk | jongkok sakit
+- reda kalau istirahat | makin sakit kalau banyak bergerak
+- leher ikut nyeri | jalan jadi pincang | bentuk lutut berubah
+k umur sudah 60-an | kelebihan berat badan | dulu sering angkat berat | pernah cedera lutut | sudah bertahun-tahun | mantan pemain bola
+= Lututku pengapuran, naik tangga sakit dan bunyi krek krek.
+= Nenek 70 tahun susah berdiri dari kursi karena lututnya nyeri.
+= Badan gemuk, lutut nyeri tiap jalan, duduk sebentar membaik.
+= Sendi pinggul aus kata dokter, jalan jauh sedikit langsung sakit.
+
+## Paralysis (brain hemorrhage)
+! separuh badan lumpuh | tangan dan kaki sebelah tidak bisa digerakkan | lemah sebelah tubuh mendadak
+! bicara pelo | mendadak susah bicara | mulut mencong | wajah turun sebelah
+! sakit kepala hebat mendadak | kepala seperti meledak
+- muntah | muntah menyembur | mual
+- kesadaran menurun | pingsan | bingung mendadak | kejang
+- kebas sebelah badan | penglihatan hilang tiba-tiba | sulit menelan
+k punya darah tinggi | terjadi baru saja | habis jatuh di kamar mandi | tidak rutin minum obat tensi | umur 65 tahun | minum obat pengencer darah
+= Tolong, ayah mendadak pelo dan tangan kirinya lumpuh, sepertinya stroke.
+= Kepala sakit hebat tiba-tiba, muntah, lalu sebelah badan nggak bisa gerak.
+= Ibu pingsan, begitu sadar mulutnya miring dan bicaranya tidak jelas.
+= Badan sebelah kanan mendadak lemah dan mati rasa, ada riwayat hipertensi.
+
+## Peptic ulcer diseae
+! ulu hati perih waktu lapar | lambung perih kalau perut kosong | nyeri lambung tengah malam
+! tukak lambung | ada luka di lambung | hasil endoskopi lambung luka
+! BAB hitam | tinja hitam lengket | muntah kecokelatan seperti kopi
+- nyeri perut bagian atas | perut atas panas | sakit seperti ditusuk di ulu hati
+- mual | muntah | cepat kenyang | tidak nafsu makan
+- kembung | sendawa | berat badan turun
+- mendingan setelah makan | reda sebentar dengan obat maag
+k sering minum obat antinyeri | ada infeksi H. pylori | perokok | sering telat makan | minum aspirin tiap hari | sudah berminggu-minggu
+= Maag parah, lambung perih tiap perut kosong dan kemarin BAB hitam.
+= Nyeri ulu hati bangunin aku tengah malam, makan sedikit baru reda.
+= Kebanyakan minum obat sakit kepala, sekarang lambung perih dan mual.
+= Lambung luka kata dokter, perut atas sakit seperti terbakar dan kembung.
+
+## Pneumonia
+! batuk berdahak kental dengan demam tinggi | dahak hijau | dahak kecokelatan | batuk berdahak dan panas
+! dada sakit waktu menarik napas | nyeri dada saat batuk | dada nyeri kalau napas dalam
+! napas cepat | sesak napas dan demam | napas ngos-ngosan
+- menggigil | berkeringat | demam tinggi
+- lemas sekali | tidak nafsu makan | jantung berdebar
+- bibir membiru | saturasi oksigen turun | jadi bingung
+k berawal dari flu | paru-paru basah kata dokter | umur 70 tahun | masih balita | baru beberapa hari | sehabis dirawat di rumah sakit
+= Paru-paru basah kayaknya, batuk berdahak hijau, panas tinggi, dan sesak.
+= Anak demam, batuk, napasnya cepat sekali dan dadanya tertarik ke dalam.
+= Habis flu bukannya sembuh malah demam menggigil dan dada sakit saat batuk.
+= Kakek batuk berdahak, sesak, lemas, saturasinya 90.
+
+## Psoriasis
+! bercak merah tebal bersisik putih | kulit bersisik keperakan | plak merah bersisik di siku dan lutut
+! kulit mengelupas tebal | sisik putih rontok dari kulit | kulit menebal dan bersisik
+- gatal | kulit kering dan pecah | terasa perih | kadang berdarah
+- kulit kepala bersisik tebal | bercak juga di punggung | muncul di pinggang
+- kuku berlubang kecil | kuku rusak | kuku menebal
+- sendi ikut nyeri | jari bengkak
+k kambuh kalau stres | sudah menahun | ayah punya sakit kulit sama | hilang timbul | tidak menular ke orang rumah | membaik kena sinar matahari
+= Psoriasisku kambuh, siku dan lutut merah bersisik tebal.
+= Kulit di punggung merah menebal, sisiknya putih dan kering, sudah tahunan.
+= Kulit kepala penuh sisik tebal, bukan ketombe biasa, kuku juga bolong-bolong.
+= Bercak bersisik di kaki kalau dikelupas berdarah, sendi jari ikut sakit.
+
+## Tuberculosis
+! batuk lebih dari tiga minggu | batuk lama tidak sembuh | batuk berbulan-bulan
+! batuk berdarah | dahak bercampur darah
+! berkeringat malam tanpa aktivitas | keringat dingin tiap malam
+- berat badan turun | badan makin kurus | nafsu makan hilang
+- demam ringan sore hari | meriang lama | sumeng tiap sore
+- dada sakit | sesak | dahak kental
+- badan lemah | kelenjar leher bengkak | cepat capek
+k serumah dengan penderita TBC | tetangga kena TB paru | pernah berobat TBC tidak tuntas | tinggal di tempat padat | rontgen paru ada flek
+= Takut TBC, batuk sudah dua bulan, kurus, dan malam berkeringat.
+= Ada flek di paru kata dokter, batuk berdahak lama dan demam sore.
+= Batuk nggak sembuh walau sudah antibiotik, kadang keluar darah.
+= Kakak pasien TB, sekarang aku batuk lama, lemas, dan berat turun.
+
+## Typhoid
+! demam naik di malam hari | demam lebih dari seminggu | panas makin tinggi tiap sore
+! lidah putih | lidah kotor di tengah | tes widal positif | kena tipes
+- sakit perut | perut kembung | perut tidak nyaman
+- sembelit | diare | susah buang air besar
+- sakit kepala | badan lemas | pegal-pegal | menggigil
+- mual | muntah | tidak nafsu makan
+k sering jajan sembarangan | makan di pinggir jalan | pernah tipes sebelumnya | kecapekan kerja | tinggal di kos | jarang cuci tangan
+= Gejala tipes kayaknya, demam tiap malam, perut sakit, lidah putih.
+= Sudah delapan hari demam, siang turun, malam naik, badan lemas.
+= Tifus kambuh karena kecapekan, demam, mual, dan sembelit.
+= Panas nggak sembuh seminggu, perut kembung, dan tidak mau makan.
+
+## Urinary tract infection
+! kencing sakit | perih saat buang air kecil | kencing terasa panas | anyang-anyangan
+! ingin kencing terus tapi sedikit | sering kencing sedikit-sedikit | kencing tidak lampias
+- kencing keruh | urine berbau menyengat | kencing berdarah
+- nyeri perut bawah | bawah pusar sakit | pinggang sakit
+- demam | menggigil | mual | tidak bisa menahan kencing
+k sering menahan pipis | kurang minum | habis berhubungan intim | sedang hamil | habis pakai kateter | pernah kena infeksi saluran kencing
+= Infeksi saluran kemih kambuh, kencing perih dan bolak-balik kamar mandi.
+= Tiap kencing sakit di ujung, keluarnya sedikit, dan warnanya keruh.
+= Kurang minum seminggu ini, sekarang anyang-anyangan dan perut bawah nyeri.
+= Kencing agak merah dan perih, badan mulai demam.
+
+## Varicose veins
+! urat kaki menonjol | varises di betis | pembuluh darah kaki membengkak | urat biru terlihat di kaki
+! urat berkelok di tungkai | pembuluh ungu di paha dan betis | urat betis seperti tali
+- kaki terasa berat | tungkai pegal | betis nyeri
+- kaki bengkak | pergelangan kaki bengkak di sore hari
+- kram betis malam hari | kaki kesemutan | kaki terasa panas
+- kulit sekitar urat gatal | kulit kaki menggelap | gampang memar di kaki
+k kerja banyak berdiri | sedang hamil | ibu juga varises | berat badan berlebih | sering pakai hak tinggi | berdiri melayani pembeli
+= Varisesku makin parah, urat di betis besar-besar dan kaki pegal.
+= Pramuniaga, berdiri tiap hari, sekarang urat kaki biru menonjol.
+= Setelah hamil urat di paha dan betis kelihatan, malam sering kram.
+= Kaki berat dan bengkak, uratnya menonjol keunguan, tapi enak kalau diangkat.
+
+## hepatitis A
+! mata kuning setelah makan makanan kotor | kuning sehabis makan kerang mentah | sakit kuning setelah jajan sembarangan
+! teman satu sekolah banyak yang kuning | tertular sakit kuning di asrama | makan bareng orang yang sakit kuning
+- demam | badan pegal seperti flu | meriang di awal
+- mual | muntah | hilang selera makan
+- kencing gelap | urine pekat | tinja pucat
+- nyeri perut kanan atas | nyeri sendi | lemas | diare
+k jarang cuci tangan | belum vaksin hepatitis A | alat makan dipakai bergantian | makan lalapan tidak dicuci | baru dua minggu | tinggal di pesantren
+= Hepatitis A lagi mewabah di sekolah, sekarang aku demam, mual, dan mata kuning.
+= Makan tiram mentah lalu beberapa minggu kemudian badan kuning dan lemas.
+= Awalnya demam dan mual, seminggu kemudian mata kuning, kencing gelap.
+= Di asrama makan sepiring berdua, temanku kuning duluan, sekarang aku.
