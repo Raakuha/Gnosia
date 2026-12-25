@@ -9,9 +9,10 @@ Data teks bahasa Indonesia untuk melatih dan menguji deteksi penyakit dari curha
 
 | Berkas | Isi | Jumlah |
 |---|---|---|
-| `curhat_train.csv` | Curhat latih, 64 per penyakit | 2.624 |
+| `curhat_train.csv` | Curhat latih, 68 per penyakit (4 di antaranya berbahasa santai) | 2.788 |
 | `curhat_test.csv` | Curhat uji, 8 per penyakit | 328 |
-| `bukan_gejala_train.csv` | Sapaan, obrolan, dan keluhan yang terlalu samar, untuk latih | 135 |
+| `curhat_test_santai.csv` | Curhat uji berbahasa santai, 3 per penyakit | 123 |
+| `bukan_gejala_train.csv` | Sapaan, obrolan, dan keluhan yang terlalu samar, untuk latih | 165 |
 | `bukan_gejala_test.csv` | Jenis yang sama, untuk uji | 55 |
 | `sumber/` | Bahan yang ditulis tangan. Ubah di sini, bukan di CSV | |
 
@@ -32,7 +33,7 @@ Berkas bukan gejala memakai kolom `jenis` (`sapaan`, `terlalu_samar`, dan lain-l
 Kedua skrip hanya butuh Python 3, tanpa pustaka tambahan.
 
 ```bash
-python data/buat_data_curhat.py   # membuat ulang keempat CSV, hasilnya selalu sama
+python data/buat_data_curhat.py   # membuat ulang kelima CSV, hasilnya selalu sama
 python data/cek_data_curhat.py    # harus berakhir dengan LOLOS
 ```
 
@@ -45,7 +46,9 @@ baris uji:
 - memakai 50% atau lebih kata yang sama dengan satu baris latih, atau
 - berbagi potongan 6 kata berurutan atau lebih dengan data latih.
 
-Jangan menyetel model berdasarkan `curhat_test.csv`. Untuk validasi, sisihkan sebagian data latih. Baris `rakitan`
+`curhat_test_santai.csv` ditulis sebelum bahan latih santai dan kamus ejaan di `curhat_model.py`, tetapi penulisnya sama.
+
+Jangan menyetel model berdasarkan `curhat_test.csv` atau `curhat_test_santai.csv`. Untuk validasi, sisihkan sebagian data latih. Baris `rakitan`
 dari penyakit yang sama berbagi frasa, jadi akurasi validasi dari baris itu akan terlihat terlalu tinggi.
 
 ## Keterbatasan

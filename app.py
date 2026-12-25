@@ -13,7 +13,7 @@ warnings.filterwarnings("ignore")
 import pandas as pd
 
 from auth import router as auth_router
-from curhat_model import DISCLAIMER, NEED_DETAIL_MESSAGE, CurhatModel
+from curhat_model import DISCLAIMER, LOW_CONFIDENCE_MESSAGE, NEED_DETAIL_MESSAGE, CurhatModel
 
 # ─────────────────────────────────────────────
 # App init
@@ -218,6 +218,7 @@ class PredictTextRequest(BaseModel):
 class PredictTextResponse(BaseModel):
     status: Literal["ok", "need_more_detail"]
     message: str
+    low_confidence: bool
     predictions: List[Prediction]
     disclaimer: str
     model_used: str
@@ -229,9 +230,17 @@ def predict_text(req: PredictTextRequest):
         raise HTTPException(status_code=503, detail="Model curhat belum terload")
 
     ranked = curhat_model.predict(req.text, req.top_n)
+    low_confidence = ranked is not None and ranked[0][1] < curhat_model.low_threshold
+    if ranked is None:
+        message = NEED_DETAIL_MESSAGE
+    elif low_confidence:
+        message = LOW_CONFIDENCE_MESSAGE
+    else:
+        message = "Ini kemungkinan yang paling cocok dengan ceritamu."
     return PredictTextResponse(
         status="need_more_detail" if ranked is None else "ok",
-        message=NEED_DETAIL_MESSAGE if ranked is None else "Ini kemungkinan yang paling cocok dengan ceritamu.",
+        message=message,
+        low_confidence=low_confidence,
         predictions=[Prediction(disease=d.strip(), confidence=c) for d, c in ranked or []],
         disclaimer=DISCLAIMER,
         model_used="Curhat TF-IDF + Logistic Regression",

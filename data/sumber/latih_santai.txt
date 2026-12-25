@@ -1,0 +1,248 @@
+# Bahan latih berbahasa santai, termasuk gabungan gejala yang jarang.
+# Format: "## <nama kelas>" lalu satu curhat utuh per baris.
+
+## (vertigo) Paroymsal  Positional Vertigo
+bangun dr kasur dunia langsung muter, mau muntah, didiemin semenit baru reda
+kleyengan parah tiap ganti posisi tidur, badan limbung kaya orang mabok
+nengok ke belakang dikit aja puyengnya muter, pandangan ikut goyang
+puyeng muter udh seminggu, muntah2, pandangan ga fokus tiap kepala digerakin
+
+## AIDS
+udh berbulan2 diare sm demam ilang timbul, badan makin ceking, gw takut hiv
+sering bgt sariawan jamur, kulit gatel2 ruam ga jelas, bb anjlok
+pacar gw ternyata positif hiv, skrg gw sering panas sm kelenjar ketiak bengkak
+abis nyuntik bareng temen dulu, skrg penyakit dateng gantian mulu, lemes tiap hari
+
+## Acne
+jerawat gw numpuk di pipi sm dagu, merah gede2 nyeri
+mau mens pasti muncul jerawat batu, item2 bekasnya ga ilang
+komedo banyak bgt di idung, kulit berminyak, kadang jerawatnya bernanah
+punggung ama dada ikut jerawatan, gatel dikit klo keringetan
+
+## Alcoholic hepatitis
+udh belasan tahun doyan mabok, skrg kulit kuning, kaki bengkak, ga nafsu makan
+om gw tukang minum, matanya kuning, badannya gatel, muntah tiap pagi
+kebiasaan ngebir tiap malem, perut kembung gede, lemes, suka linglung
+sering miras, skrg muntah darah sm perut kanan atas ngilu
+
+## Allergy
+tiap pagi bersin mulu, ingus bening, idung gatel, mata berair
+makan kacang dikit langsung biduran, kulit gatel panas
+kena bulu anjing mata bengkak gatel, tenggorokan ikutan gatel
+abis makan seafood gatel2 bentol, perut mules trs muntah, bibir tebel
+
+## Arthritis
+sendi tangan ngilu bengkak dua2nya, paginya kaku lama bgt
+lutut sm pergelangan bengkak anget, susah jalan, badan gampang cape
+jari kaku klo bangun tidur, meres baju aja nyerah
+rematik kumat, sendi merah bengkak, badan rada meriang
+
+## Bronchial Asthma
+napas gw bunyi ngik klo kedinginan, dada kaya diiket
+sesek kumat klo kena debu, batuk kering ga brenti pas malem
+engap abis naik tangga, dada bunyi, udh punya asma dr sd
+klo cape dikit langsung sesek napas, mesti pake inhaler
+
+## Cervical spondylosis
+leher pegel kaku berhari2, puyeng, tangan kiri kebas
+kerja depan laptop seharian, leher ngilu sampe bahu, jari kesemutan
+tengkuk sakit bgt klo dongak, tangan jd lemes megang barang
+leher susah nengok, sakitnya nyetrum ke lengan
+
+## Chicken pox
+bentol merah trs jd lenting berair, gatel bgt, badan panas
+adek gw cacar, skrg gw ikutan muncul bintik air di dada sm punggung
+awalnya demam lemes, besoknya keluar plentingan isi air di mana2
+lentingnya pecah jd koreng, gatelnya ampun, muncul baru terus
+
+## Chronic cholestasis
+gatel2 seluruh badan ga ada ruam, sering muntah, mata mulai kuning
+badan gatel ampe ga bs tidur, pup warnanya pucet, kencing gelap
+udh lama gatel di telapak tangan kaki, mual, ga nafsu makan, kulit kuning
+gatel2 trs mual muntah, lemes, perut kanan atas ga enak, kencing pekat
+
+## Common Cold
+pilek bersin2 dr semalem, idung mampet, kepala puyeng dikit
+tenggorokan serak, ingus meler, badan ga enak abis begadang
+batuk pilek ketularan orang rumah, meriang dikit
+idung buntu, mata berair, bersin mulu, badan pegel2
+
+## Dengue
+demam tinggi 3 hari ga turun, mata sakit klo dilirikin, sendi ngilu
+panas tinggi trs keluar bintik2 merah, gusi berdarah, muntah
+badan remuk semua, demam, mual, ruam merah, di gang gw lg musim dbd
+abis panas turun malah lemes bgt, kulit bintik merah, trombosit rendah
+
+## Diabetes 
+sering pipis malem, haus ga ilang2, pandangan kabur, cape terus
+luka kecil lama keringnya, kaki kebas, kulit gatel, gula tinggi
+kencing manis turunan bapak, skrg gampang laper trs bb turun
+puyeng, mata burem, haus bgt, gatel di selangkangan, sering kencing
+
+## Dimorphic hemmorhoids(piles)
+ambeien kumat, bab berdarah, duduk aja perih
+susah bab trs ngeden, keluar benjolan di dubur, gatel
+ada darah merah nempel di tisu abis pup, anus ngilu
+benjolan di pantat mesti didorong masuk lagi abis bab
+
+## Drug Reaction
+abis minum amoxicillin badan gatel, bentol2 merah
+dikasih obat baru dari puskesmas, besoknya ruam sm bibir bengkak
+minum pereda nyeri trs kulit gatel panas, mual, puyeng
+gara2 obat kejang kulit gw ngelupas, bibir melepuh, demam
+
+## Fungal infection
+panuan di leher, putih2, gatel klo gerah
+kurap di paha, bunder merah, gatel ga ilang dikasih bedak
+kutu air di sela jari, kulit putih ngelupas, gatel perih
+lipetan ketek gatel merah, makin lebar tiap minggu
+
+## GERD
+asam lambung naik mulu, dada panas, mulut pait klo tiduran
+abis ngopi ulu hati perih panas sampe leher, sendawa terus
+tiap malem kebangun gara2 dada kebakar, batuk kering
+telat makan trs makan banyak, langsung mual, dada anget, kerongkongan asem
+
+## Gastroenteritis
+mules bgt, bab cair terus dr semalem, muntah juga
+muntaber abis makan di kondangan, lemes, perut kram
+diare sm mual, demam dikit, haus, mulut kering
+abis minum es pinggir jalan perut melilit trs mencret sm muntah
+
+## Heart attack
+dada sakit berat kaya ketimpa, tembus punggung, keringetan dingin
+dada nyeri pas lg angkat galon, njalar ke lengan, sesek
+ayah gw dadanya sakit sampe leher, mual, badannya dingin
+ulu hati sm dada neken bgt, engap, puyeng mau pingsan
+
+## Hepatitis B
+hbsag gw positif, belakangan lemes, mata kuning, mual
+ketauan hepatitis b pas mau kawin, pasangan gw jg belum vaksin
+abis bikin tindik jarumnya ga steril, skrg kencing gelap, kulit kuning, sendi ngilu
+ibu gw hepatitis b, gw cape mulu, perut kanan ga enak, mata agak kuning
+
+## Hepatitis C
+anti hcv reaktif, badan cape bertahun2, kadang gatel, kuning dikit
+dulu sering cuci darah, skrg ketauan hepatitis c, lemes, ga nafsu makan
+pernah tranfusi jaman dulu, skrg liver rusak, gampang memar
+bekas pecandu suntik, badan pegel, lemes, hasil lab hati tinggi
+
+## Hepatitis D
+gw udh hepatitis b, skrg kena virus d jg, kuning parah, muntah
+hbsag positif lama trs mendadak liver anjlok, kencing item, dokter curiga delta
+punya hepatitis b, abis nyuntik bareng jd kuning, perut bengkak, lemes bgt
+hepatitis b tiba2 makin berat, muntah2, gatel, mata kuning pekat
+
+## Hepatitis E
+lg hamil, minum air mentah, skrg mata kuning sm muntah2
+di desa air sungainya kotor, banyak yg kuning, gw jg mual lemes demam
+abis minum air ga dimasak badan kuning, kencing kaya teh, gatel
+makan jeroan babi setengah mateng trs kuning, demam, sendi ngilu
+
+## Hypertension 
+tensi 160, tengkuk pegel, puyeng, mata agak burem
+darah tinggi kumat, kepala belakang berat, telinga dengung
+suka makan asin, sering sakit kepala pagi2, deg2an, tensi tinggi
+kepala puyeng, pandangan burem, idung mimisan, tensinya 190
+
+## Hyperthyroidism
+jantung deg2an, tangan tremor, bb turun pdhl makan banyak
+gerah mulu, keringetan, susah tidur, benjolan di leher
+tiroid gw kelebihan, gampang marah, bab sering, cape
+mata nonjol, pandangan dobel, leher bengkak, jantung cepet
+
+## Hypoglycemia
+belom makan dr pagi, badan gemeter, keringet dingin, pandangan burem
+gula drop, lemes, laper bgt, puyeng, enakan abis makan permen
+minum obat diabetes trs ga makan, jd bingung, gemeteran, mau pingsan
+olahraga ga sarapan, mata gelap, jantung deg2an, laper gemeter
+
+## Hypothyroidism
+gendutan pdhl ga banyak makan, gampang kedinginan, lemes
+rambut rontok banyak, kulit kering gatel, ngantuk terus, sembelit
+muka bengkak pagi2, badan berat, pikiran lemot, mens berantakan
+tiroid kurang aktif, suara serak, cape, bb naik
+
+## Impetigo
+luka di bawah idung keluar cairan kuning trs ngerak, gatel
+anak gw korengan di muka, kerak kuning, temen mainnya ikut kena
+bekas gigitan nyamuk digaruk jd luka basah, keraknya warna madu
+bibir pinggirnya koreng merah basah, nyebar ke dagu
+
+## Jaundice
+kulit gw jd kuning, mata jg, kencing gelap, badan gatel
+sakit kuning, badan lemes, pup pucet, blm periksa
+putih mata jd kuning dr kemaren, ga demam, kencing coklat
+bayi baru lahir badannya kuning, tidur mulu
+
+## Malaria
+menggigil hebat trs demam, keringetan banyak, berulang tiap 2 hari, abis dr kalimantan
+malaria kambuh, panas dingin, puyeng, muntah, badan ngilu
+dinas di papua digigit nyamuk, skrg demam menggigil datang pergi
+kedinginan ampe selimutan tebel, trs panas, trs basah keringet, pucet
+
+## Migraine
+pala nyut2an sebelah, mual, ga tahan cahaya
+migrain kumat, mata burem berkunang trs sakit kepala, muntah
+sakit kepala berdenyut berhari2, sering muntah, pandangan burem, silau
+puyeng nyut2an seminggu, muntah, liat layar hp sakit
+
+## Osteoarthristis
+lutut sakit klo naik turun tangga, bunyi krek, umur udh tua
+dengkul ngilu abis jalan jauh, badan gw gemuk, istirahat mendingan
+pinggul kaku bangun duduk, ga bengkak merah, cuma ngilu
+pengapuran lutut, susah jongkok, dengkul kaku
+
+## Paralysis (brain hemorrhage)
+tiba2 tangan kaki kiri lemes, ngomong cadel, muka miring
+stroke, badan sebelah ga bs digerakin, sakit kepala hebat, muntah
+bapak mendadak pingsan, pas sadar ngomongnya ga jelas, tangan kanan kebas
+kepala sakit luar biasa tiba2, muntah, mata burem, kaki sebelah lemes
+
+## Peptic ulcer diseae
+lambung perih klo kosong, abis makan ilang, kadang bab item
+maag parah, muntah ada darah, sering minum obat pegel linu
+perut atas perih malem2, kembung, eneg
+tukak lambung kambuh, ulu hati ngilu, bab lengket item
+
+## Pneumonia
+batuk berdahak kuning ijo, demam menggigil, napas engap, dada nyeri
+paru2 basah, sesek, panas tinggi, badan lemes bgt
+nenek batuk, napas cepet, linglung, panas tinggi
+abis flu malah makin sesek, batuk dahak kental, dada nusuk
+
+## Psoriasis
+kulit bersisik tebel di sikut, gatel, merah, ngelupas putih
+psoriasis kambuh, bercak merah bersisik, sendi ikut ngilu
+kulit kering tebel pecah2 di dengkul, sisiknya kaya perak
+kuku rusak cekung2, kepala bersisik tebel, gatel
+
+## Tuberculosis
+batuk ga sembuh2 udh lebih 2 minggu, keringetan malem, kurus
+batuk ada darahnya, demam sore, ga nafsu makan
+tetangga kena tbc, gw batuk lama, lemes, bb turun
+minum obat tbc baru sebulan, batuk dahak, sesek dikit
+
+## Typhoid
+demam seminggu naik klo malem, perut sakit, lidah putih
+tipes kambuh, lemes, mual, sembelit, puyeng
+abis jajan di kaki lima demam ga turun2, perut kembung, ga nafsu makan
+panas tinggi klo malem, siangnya mendingan, mencret, kepala berat
+
+## Urinary tract infection
+anyang2an, kencing perih, pinggang sakit
+pipis dikit2 tp kebelet mulu, panas, bau nyengat
+isk kambuh, kencing keruh, perut bawah neken, demam
+abis nahan kencing lama skrg pipis sakit, ada darah dikit
+
+## Varicose veins
+varises di betis nonjol, pegel, kram malem
+tungkai gw ada garis2 ungu kaya cacing, gatel, makin cape makin nyeri
+ngajar berdiri seharian, urat nonjol di belakang dengkul, telapak bengkak
+hamil anak kedua, urat biru di paha muncul, kaki cape
+
+## hepatitis A
+jajan es sembarangan, skrg mata kuning, mual, demam, kencing gelap
+hepatitis a lg nyebar di sekolah, anak gw kuning, lemes, muntah
+makan kerang setengah mateng trs demam, ga nafsu makan, kulit kuning
+temen kos kuning duluan, gantian piring, skrg gw mual muntah, gatel, mata kuning

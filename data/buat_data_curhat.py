@@ -197,11 +197,11 @@ def buat_latih(bahan):
     return baris
 
 
-def buat_uji(bagian):
+def buat_uji(bagian, awalan="uji"):
     baris = []
     for penyakit, kumpulan in bagian.items():
         for teks in kumpulan:
-            baris.append(baris_curhat("uji", len(baris) + 1, teks, penyakit, "tulisan_langsung"))
+            baris.append(baris_curhat(awalan, len(baris) + 1, teks, penyakit, "tulisan_langsung"))
     return baris
 
 
@@ -226,12 +226,16 @@ def tulis(path, kolom, baris):
 
 def main():
     latih = buat_latih(baca_bahan_latih(SUMBER / "latih.txt"))
+    latih += buat_uji(baca_bagian(SUMBER / "latih_santai.txt"), "latih-santai")
     uji = buat_uji(baca_bagian(SUMBER / "uji.txt"))
+    uji_santai = buat_uji(baca_bagian(SUMBER / "uji_santai.txt"), "uji-santai")
     bg_latih = buat_bukan_gejala(baca_bagian(SUMBER / "bukan_gejala_latih.txt"), "bg-latih")
+    bg_latih += buat_bukan_gejala(baca_bagian(SUMBER / "bukan_gejala_latih_santai.txt"), "bg-latih-santai")
     bg_uji = buat_bukan_gejala(baca_bagian(SUMBER / "bukan_gejala_uji.txt"), "bg-uji")
 
     tulis(DATA / "curhat_train.csv", KOLOM_CURHAT, latih)
     tulis(DATA / "curhat_test.csv", KOLOM_CURHAT, uji)
+    tulis(DATA / "curhat_test_santai.csv", KOLOM_CURHAT, uji_santai)
     tulis(DATA / "bukan_gejala_train.csv", KOLOM_BUKAN_GEJALA, bg_latih)
     tulis(DATA / "bukan_gejala_test.csv", KOLOM_BUKAN_GEJALA, bg_uji)
 

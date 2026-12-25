@@ -3,6 +3,7 @@ import json
 import unittest
 
 import app
+from curhat_model import normalize
 
 
 def ask(text, **kwargs):
@@ -35,9 +36,23 @@ class PredictTextTest(unittest.TestCase):
             with self.subTest(disease=disease):
                 self.assertTrue(app.recommend(disease.strip()).description)
 
-    def test_target_top5_tercatat(self):
+    def test_ejaan_santai_dibaca_sama_dengan_ejaan_baku(self):
+        for santai, baku in [("gatel2 sm lemes", "gatal gatal sama lemas"), ("puyeng, mata burem", "pusing, mata buram")]:
+            with self.subTest(santai=santai):
+                self.assertEqual(normalize(santai), normalize(baku))
+
+    def test_hasil_yang_kurang_yakin_diberi_catatan(self):
+        yakin = ask("dada kiri nyeri banget menjalar ke lengan, keringat dingin")
+        self.assertFalse(yakin.low_confidence)
+        ragu = ask("sakit perut")
+        self.assertTrue(ragu.low_confidence)
+        self.assertIn("kurang yakin", ragu.message)
+
+    def test_target_top3_tercatat(self):
         with open("models/curhat_metrics.json", encoding="utf-8") as f:
-            self.assertGreater(json.load(f)["test_top5_end_to_end"], 0.89)
+            metrics = json.load(f)
+        self.assertGreater(metrics["test"]["top3"], 0.89)
+        self.assertGreater(metrics["test_santai"]["top3"], 0.89)
 
 
 if __name__ == "__main__":
