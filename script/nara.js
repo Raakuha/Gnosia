@@ -21,7 +21,7 @@ function createNara(element, mood) {
 
   [idle, blink, ...talk].filter(Boolean).forEach(name => {
     const image = new Image();
-    image.src = `${NARA_PATH}${name}.webp`;
+    image.src = `${NARA_PATH}${name}.webp?v=2`;
     image.alt = '';
     images[name] = image;
   });
