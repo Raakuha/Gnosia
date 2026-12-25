@@ -15,12 +15,12 @@ DISCLAIMER = (
     "Periksakan diri ke dokter untuk kepastian, dan segera ke IGD kalau keluhannya berat."
 )
 NEED_DETAIL_MESSAGE = (
-    "Aku belum menangkap gejala yang cukup jelas. Coba ceritakan lebih detail: "
-    "apa yang terasa, di bagian tubuh mana, sejak kapan, dan apa yang membuatnya lebih parah."
+    "Aku belum nangkap gejalanya dengan jelas. Coba ceritain lebih detail, ya: "
+    "apa yang kerasa, di bagian tubuh mana, sejak kapan, dan apa yang bikin makin parah."
 )
 LOW_CONFIDENCE_MESSAGE = (
-    "Model kurang yakin dengan hasil ini, jadi jangan terpaku pada urutannya. "
-    "Coba tambahkan gejala lain, bagian tubuh yang terasa, dan sejak kapan."
+    "Model kurang yakin sama hasil ini, jadi jangan terpaku sama urutannya. "
+    "Coba tambahin gejala lain, bagian tubuh yang kerasa, dan sejak kapan."
 )
 
 # Ejaan chat yang sering muncul, disamakan ke satu bentuk.

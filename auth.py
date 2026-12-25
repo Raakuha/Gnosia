@@ -158,7 +158,7 @@ def register(req: RegisterRequest, response: Response):
                 (req.name, req.email, password_hash, int(time.time())),
             ).lastrowid
         except sqlite3.IntegrityError:
-            raise HTTPException(status_code=409, detail="Email ini sudah terdaftar. Silakan masuk.")
+            raise HTTPException(status_code=409, detail="Email ini udah terdaftar. Langsung masuk aja, ya.")
         start_session(db, response, user_id)
     return UserResponse(name=req.name, email=req.email)
 
@@ -198,7 +198,7 @@ def send_reset_code(email: str, name: str, code: str):
             email, f"{code} adalah kode reset password Gnosia kamu",
             f"Halo {name},\n\nKode reset password Gnosia kamu: {code}\n"
             f"Kode ini berlaku {RESET_SECONDS // 60} menit. Jangan berikan ke siapa pun.\n\n"
-            "Kalau kamu tidak memintanya, abaikan saja email ini.\n",
+            "Kalau kamu nggak minta kode ini, abaikan aja email ini.\n",
         )
     except Exception:
         logger.exception("Gagal mengirim email reset password")
@@ -207,7 +207,7 @@ def send_reset_code(email: str, name: str, code: str):
 def forgot(req: ForgotRequest, tasks: BackgroundTasks):
     """Kirim kode reset. Jawabannya sama, baik email terdaftar maupun tidak."""
     if mailer.load_config() is None:
-        raise HTTPException(status_code=503, detail="Reset password lewat email belum diaktifkan.")
+        raise HTTPException(status_code=503, detail="Reset password lewat email belum diaktifin.")
     now = int(time.time())
     code = f"{secrets.randbelow(10**8):08d}"
     code_hash = hash_password(code)
