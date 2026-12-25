@@ -257,7 +257,9 @@
     }
 
     function ukur() {
-        const vw = view.clientWidth, vh = view.clientHeight;
+        // Bagian atas peta dipakai papan logo dan akun (--atas di gnosia.css); kapal ditaruh di bawahnya.
+        const atas = parseFloat(getComputedStyle(view).getPropertyValue("--atas")) || 0;
+        const vw = view.clientWidth, vh = view.clientHeight - atas;
         const potret = vw / vh < 0.95;
         rest.rz = potret ? -82 : -32;
         rest.rx = potret ? 46 : 54;
