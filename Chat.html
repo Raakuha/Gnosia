@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="Assets/halaman.css?v=2">
     <script>
         if (!localStorage.getItem("isLoggedIn")) {
+            localStorage.setItem("redirectAfterLogin", "Chat.html");
             window.location.href = "loqin.html";
         }
     </script>
