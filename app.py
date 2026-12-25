@@ -12,6 +12,8 @@ import warnings
 warnings.filterwarnings("ignore")
 import pandas as pd
 
+from auth import router as auth_router
+
 # ─────────────────────────────────────────────
 # App init
 # ─────────────────────────────────────────────
@@ -27,6 +29,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(auth_router)
 
 # ─────────────────────────────────────────────
 # Load Models

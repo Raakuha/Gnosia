@@ -203,6 +203,7 @@ GNOSIA_PROJECT/
 ├── script/
 │   └── script.js               # Frontend logic & API integration
 ├── app.py                      # FastAPI backend
+├── auth.py                     # Akun: daftar, login, logout (SQLite)
 ├── requirements.txt            # Python dependencies
 ├── requirements-bert.txt       # Dependencies tambahan untuk BERT (opsional)
 ├── index.html                  # Halaman utama
@@ -224,6 +225,12 @@ GNOSIA_PROJECT/
 | POST | `/predict` | Prediksi penyakit dari gejala |
 | GET | `/symptoms` | Daftar semua gejala yang dikenali |
 | GET | `/diseases` | Daftar semua penyakit yang dapat diprediksi |
+| POST | `/auth/register` | Buat akun (`name`, `email`, `password`) dan langsung login |
+| POST | `/auth/login` | Login dengan `email` dan `password` |
+| GET | `/auth/me` | Akun yang sedang login |
+| POST | `/auth/logout` | Akhiri sesi login |
+
+Akun disimpan di `~/.gnosia/gnosia.db`, di luar folder project supaya tidak ikut tersaji oleh `http.server`. Lokasinya bisa diganti lewat environment variable `GNOSIA_DB`. Menghapus file itu menghapus semua akun.
 
 ### Contoh Request `/predict`
 
