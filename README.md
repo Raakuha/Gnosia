@@ -171,8 +171,8 @@ Ikuti langkah-langkah berikut untuk menjalankan project ini di perangkat lokal A
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/Raakuha/Gnosia_project.git
-cd Gnosia_project
+git clone https://github.com/Raakuha/Gnosia.git
+cd Gnosia
 ```
 
 > **Windows:** klik dua kali `jalankan.bat`. File itu mengerjakan langkah 2 sampai 5 sekaligus.
