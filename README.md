@@ -154,9 +154,13 @@ cd Gnosia_project
 ```
 
 ### 2. Install Dependencies Backend
-Pastikan Python 3.10+ sudah terinstall, lalu jalankan:
+Pastikan Python 3.10 sampai 3.13 sudah terinstall, lalu jalankan:
 ```bash
 pip install -r requirements.txt
+```
+Model BERT bersifat opsional dan filenya tidak ada di repo ini. Kalau punya folder `models/bert_model`, pasang juga:
+```bash
+pip install -r requirements-bert.txt
 ```
 
 ### 3. Jalankan Backend (FastAPI)
@@ -200,8 +204,8 @@ GNOSIA_PROJECT/
 │   └── script.js               # Frontend logic & API integration
 ├── app.py                      # FastAPI backend
 ├── requirements.txt            # Python dependencies
+├── requirements-bert.txt       # Dependencies tambahan untuk BERT (opsional)
 ├── index.html                  # Halaman utama
-├── dashboard.html              # Dashboard pengguna
 ├── loqin.html                  # Halaman login
 ├── register.html               # Halaman registrasi
 ├── forgot-password.html        # Halaman lupa password

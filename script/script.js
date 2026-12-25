@@ -360,35 +360,34 @@ async function handleSearch() {
         // ── Fetch recommendation → fill right panel ──
         try {
             const recRes = await fetch(`${API_URL}/recommend/${encodeURIComponent(top1.disease)}`);
-            if (recRes.ok) {
-                const rec = await recRes.json();
-                _lastResult = { top1, others: data.top_predictions.slice(1), rec, symptoms };
+            if (!recRes.ok) throw new Error(`Server error: ${recRes.status}`);
+            const rec = await recRes.json();
+            _lastResult = { top1, others: data.top_predictions.slice(1), rec, symptoms };
 
-                const sc = rec.severity_label === 'Mild'     ? '#10b981'
-                         : rec.severity_label === 'Moderate' ? '#f59e0b' : '#ef4444';
+            const sc = rec.severity_label === 'Mild'     ? '#10b981'
+                     : rec.severity_label === 'Moderate' ? '#f59e0b' : '#ef4444';
 
-                const precHTML = rec.precautions.map(p =>
-                    `<div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:8px;">
-                        <span style="color:#3b82f6; font-size:0.8rem; margin-top:2px; flex-shrink:0;">●</span>
-                        <span style="font-size:0.85rem; color:#374151;">${p}</span>
-                    </div>`).join('');
+            const precHTML = rec.precautions.map(p =>
+                `<div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:8px;">
+                    <span style="color:#3b82f6; font-size:0.8rem; margin-top:2px; flex-shrink:0;">●</span>
+                    <span style="font-size:0.85rem; color:#374151;">${p}</span>
+                </div>`).join('');
 
-                document.getElementById('recPanel').innerHTML = `
-                    <h4 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:12px;">
-                        About ${rec.disease}
-                    </h4>
-                    <p style="font-size:0.84rem; color:#6b7280; line-height:1.75; margin-bottom:14px;">
-                        ${rec.description}
-                    </p>
-                    <span style="display:inline-block; background:${sc}18; color:${sc};
-                        padding:5px 14px; border-radius:20px; font-size:0.8rem; font-weight:700; margin-bottom:16px;">
-                        ${rec.severity_label} Severity
-                    </span>
-                    <div style="border-left:3px solid #3b82f6; padding-left:14px;">
-                        <p style="font-size:0.85rem; font-weight:700; color:#0f172a; margin-bottom:10px;">Precautions:</p>
-                        ${precHTML}
-                    </div>`;
-            }
+            document.getElementById('recPanel').innerHTML = `
+                <h4 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:12px;">
+                    About ${rec.disease}
+                </h4>
+                <p style="font-size:0.84rem; color:#6b7280; line-height:1.75; margin-bottom:14px;">
+                    ${rec.description}
+                </p>
+                <span style="display:inline-block; background:${sc}18; color:${sc};
+                    padding:5px 14px; border-radius:20px; font-size:0.8rem; font-weight:700; margin-bottom:16px;">
+                    ${rec.severity_label} Severity
+                </span>
+                <div style="border-left:3px solid #3b82f6; padding-left:14px;">
+                    <p style="font-size:0.85rem; font-weight:700; color:#0f172a; margin-bottom:10px;">Precautions:</p>
+                    ${precHTML}
+                </div>`;
         } catch (recErr) {
             _lastResult = { top1, others: data.top_predictions.slice(1), rec: null, symptoms };
             document.getElementById('recPanel').innerHTML =
@@ -606,7 +605,10 @@ function handleAuth(event) {
     localStorage.setItem("isLoggedIn", "true");
     localStorage.setItem("userEmail", email);
 
-    window.location.href = "dashboard.html";
+    // Kembali ke halaman asal kalau ada, atau ke beranda
+    const redirect = localStorage.getItem("redirectAfterLogin");
+    localStorage.removeItem("redirectAfterLogin");
+    window.location.href = redirect || "index.html";
 }
 
 // Fungsi logout — panggil saat tombol Log Out diklik
