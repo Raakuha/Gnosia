@@ -9,7 +9,7 @@
     <link rel="preload" href="Assets/fonts/oswald-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="Assets/gnosia/nara-chibi.webp?v=1" as="image">
     <link rel="stylesheet" href="Assets/gnosia.css?v=11">
-    <link rel="stylesheet" href="Assets/peta.css?v=6">
+    <link rel="stylesheet" href="Assets/peta.css?v=7">
     <script src="script/pindah.js?v=5"></script>
 </head>
 <body>
@@ -43,11 +43,10 @@
                 <li><a href="mealplan.html" data-ruang="dapur"><strong>Dapur</strong><span>Isi piring yang seimbang</span><em class="kunci" hidden>Perlu akun</em></a></li>
                 <li><a href="gfit-meditation.html" data-ruang="tenang"><strong>Ruang tenang</strong><span>Meditasi buat pemula, 10 menit</span><em class="kunci" hidden>Perlu akun</em></a></li>
             </ol>
-            <!-- Catatan kaki ada di dalam panel supaya halaman peta tidak ikut menggulir (cukup panelnya saja) -->
-            <footer class="peta-kaki">
-                <p>Gnosia memberi informasi kesehatan umum dan tidak menggantikan dokter. Keadaan gawat? Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
-                <p>&copy; 2026 Tim Gnosia</p>
-            </footer>
+            <!-- Catatan kaki ada di dalam panel supaya halaman peta tidak ikut menggulir (cukup panelnya saja).
+                 Baris 119/IGD menempel di bawah panel, jadi selalu terlihat tanpa perlu menggulir. -->
+            <p class="peta-kaki">Gnosia memberi informasi kesehatan umum dan tidak menggantikan dokter. <small>&copy; 2026 Tim Gnosia</small></p>
+            <p class="peta-gawat">Keadaan gawat? Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
         </section>
         <div class="peta-view" id="petaView" aria-hidden="true">
             <canvas class="peta-langit" id="petaLangit"></canvas>

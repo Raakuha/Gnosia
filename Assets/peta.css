@@ -35,8 +35,16 @@
 
 .peta-daftar { display: grid; gap: 8px; list-style: none; }
 .peta-kaki { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(183, 220, 222, 0.25); color: var(--fog); font-family: var(--font-read); font-size: 0.8125rem; line-height: 1.55; letter-spacing: 0; }
-.peta-kaki p + p { margin-top: 4px; color: var(--fog-dim); }
-.peta-kaki a { color: var(--signal); }
+.peta-kaki small { display: block; margin-top: 4px; color: var(--fog-dim); font-size: inherit; }
+/* Menempel di bawah panel (dan di bawah layar HP) selama daftar digulir */
+.peta-gawat {
+    position: sticky; bottom: -26px; z-index: 1; margin: -6px -30px -26px -24px; padding: 11px 30px 13px 24px;
+    background: var(--scan), #17212b; border-top: 2px solid var(--orange); color: var(--white);
+    font-family: var(--font-read); font-size: 0.9375rem; line-height: 1.45; letter-spacing: 0;
+}
+.peta-gawat a { color: var(--signal); font-weight: 700; }
+/* Fokus keyboard tidak berhenti di balik baris yang menempel */
+.peta-hud { scroll-padding-bottom: 80px; }
 .peta-daftar a {
     position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 7px 16px 8px 22px;
     background: var(--scan), var(--panel); color: var(--white); text-decoration: none; border-left: 6px solid var(--mark, var(--teal-mid));
@@ -108,6 +116,7 @@
 @media (max-width: 1080px) {
     .peta { grid-template-columns: minmax(0, 1fr) minmax(300px, 340px); }
     .peta-hud { padding-right: 22px; }
+    .peta-gawat { margin-right: -22px; padding-right: 22px; }
 }
 @media (max-width: 760px) {
     .peta { display: flex; flex-direction: column; height: auto; overflow: visible; }
@@ -115,6 +124,8 @@
     .peta-planet { top: 34%; width: 190%; }
     .peta-view { order: -1; height: calc(min(66svh, 520px) + var(--atas)); min-height: calc(400px + var(--atas)); perspective: 1300px; }
     .peta-hud { overflow: visible; padding: 26px 18px 34px; border-top: 2px solid var(--teal-mid); border-left: 0; background: var(--scan), var(--space); }
+    html:has(.peta-gawat) { scroll-padding-bottom: 76px; }
+    .peta-gawat { bottom: 0; margin: -6px -18px -34px; padding: 11px 18px calc(13px + env(safe-area-inset-bottom)); background: var(--scan), var(--space); }
     .pemandu { grid-template-columns: minmax(0, 1fr) 64px; }
     .pemandu-wajah { width: 64px; }
     .pemandu-kata { min-height: 68px; font-size: 1rem; }
