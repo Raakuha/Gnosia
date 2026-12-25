@@ -4,59 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Toko sehat | Gnosia</title>
-    <meta name="description" content="Lihat obat, vitamin, dan suplemen beserta aturan pakai dan efek sampingnya.">
-    <link rel="stylesheet" href="Assets/style.css?v=20261225b">
-    <style>
-        .store-search .text-input { box-shadow: var(--edge); }
-        .cover { gap: var(--space-5); }
-        .store-keys { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-2); margin-bottom: var(--space-7); }
-        .category + .category { margin-top: var(--space-8); }
-        .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-4); border: var(--stroke); border-radius: var(--radius-sheet); background: var(--paper); }
-        .product { display: flex; flex-direction: column; padding: var(--space-5); }
-        .product + .product { border-left: var(--stroke); }
-        .product img { width: 100%; height: 210px; margin-bottom: var(--space-4); object-fit: contain; mix-blend-mode: multiply; }
-        .product > div { display: flex; flex: 1; flex-direction: column; }
-        .product p { margin: var(--space-2) 0 var(--space-4); color: var(--muted); }
-        .product-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: auto; }
-        .product-foot strong { font-size: var(--text-lead); font-variant-numeric: tabular-nums; }
-        .product-head { padding: var(--space-5); border-bottom: var(--stroke); background: var(--cover); }
-        .product-info { padding: 0 var(--space-5); }
-        .product-info > div { padding: var(--space-4) 0; border-bottom: 1px solid var(--field); }
-        .product-info dt { font-weight: 700; }
-        .product-note { margin: var(--space-5); }
-        @media (max-width: 860px) {
-            .category + .category { margin-top: var(--space-7); }
-            .products { grid-template-columns: minmax(0, 1fr); }
-            .product { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); }
-            .product + .product { border-top: var(--stroke); border-left: 0; }
-            .product img { height: 120px; margin: 0; }
-        }
-    </style>
+    <meta name="description" content="Lihat obat, vitamin, dan suplemen, lengkap sama aturan pakai dan efek sampingnya.">
+    <link rel="stylesheet" href="Assets/gnosia.css?v=8">
+    <link rel="stylesheet" href="Assets/halaman.css?v=2">
+    <script src="script/pindah.js?v=1"></script>
 </head>
 <body class="book-toko">
     <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
         <nav class="nav-links" aria-label="Menu utama">
-            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
-            <a href="gfit.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
-            <a href="health-store.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
-            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5h2.500v7H22v7h-2.500v-3h-15v3H2zM6 7.500h5V11H6zM12.500 8H19a3 3 0 0 1 3 3h-9.500z"/></svg>Beranda</a>
+            <a href="peta.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.500 7.250 3.300v15.500L2 21zm6.750-2.200 6.500 2v15.400l-6.500-2zm8 2L22 3v15.500l-5.250 2.200z"/></svg>Peta</a>
+            <a href="gfit.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9.500h2.500V7H8v3.500h8V7h4.500v2.500H23v5h-2.500V17H16v-3.500H8V17H3.500v-2.500H1z"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 2h8v3.500h-1.500V9L19 13v9H5v-9l4.500-4V5.500H8zm3 11v2H9v2.500h2v2h2.500v-2h2V15h-2v-2z" fill-rule="evenodd"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h20v13H11l-6 5.500V16H2zm4 4v2h12V7zm0 4v2h8v-2z" fill-rule="evenodd"/></svg>Chat</a>
         </nav>
         <div class="nav-account nav-guest" hidden>
-            <a href="loqin.html" class="btn btn-small">Masuk</a>
-            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
+            <a href="loqin.html" class="act act-small">Masuk</a>
+            <a href="register.html" class="act act-main act-small nav-join">Daftar</a>
         </div>
         <div class="nav-account nav-user" hidden>
-            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
+            <a href="profile.html" class="act act-small" title="Profil"><span class="nav-greeting">Profil</span></a>
         </div>
     </header>
-    <script src="script/nav.js?v=20261225b"></script>
+    <script src="script/nav.js?v=20261225c"></script>
 
     <main>
         <header class="cover cover-plain">
+            <p class="ghost" aria-hidden="true">Supply</p>
             <div class="label"><div class="label-in">
                 <h1>Toko sehat</h1>
-                <p>Baca dulu dosis, aturan pakai, dan efek sampingnya sebelum membeli.</p>
+                <p>Baca dulu dosis, aturan pakai, sama efek sampingnya sebelum beli, ya.</p>
             </div></div>
             <form role="search" class="store-search" onsubmit="event.preventDefault();">
                 <input type="search" id="storeSearch" class="text-input" aria-label="Cari produk" placeholder="Cari produk, misalnya vitamin D3">
@@ -74,7 +52,7 @@
                 <button type="button" class="key" data-category="olahraga" aria-pressed="false">Olahraga</button>
                 <button type="button" class="key" data-category="rutin" aria-pressed="false">Pendamping rutin</button>
             </div>
-            <p id="storeEmpty" role="status" hidden>Produk itu tidak ada. Coba kata yang lebih pendek atau pilih Semua.</p>
+            <p id="storeEmpty" role="status" hidden>Produknya nggak ketemu. Coba kata yang lebih pendek atau pilih Semua.</p>
 
             <section class="category" id="berat" aria-labelledby="judul-berat">
                 <h2 id="judul-berat">Atur berat badan</h2>
@@ -84,7 +62,7 @@
                     <div>
                         <h3>DV Weight Loss for Women</h3>
                         <p>Suplemen vitamin dan ekstrak tumbuhan untuk mendampingi pola makan dan olahraga wanita dewasa.</p>
-                        <div class="product-foot"><strong>Rp 425.000</strong><button type="button" class="btn btn-small" aria-label="Info DV Weight Loss for Women" onclick="guardedProductModal('weight-dv')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 425.000</strong><button type="button" class="act act-small" aria-label="Info DV Weight Loss for Women" onclick="guardedProductModal('weight-dv')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -92,7 +70,7 @@
                     <div>
                         <h3>Nutri Shake</h3>
                         <p>Minuman pengganti makan dengan protein dan serat untuk membantu mengatur porsi.</p>
-                        <div class="product-foot"><strong>Rp 289.000</strong><button type="button" class="btn btn-small" aria-label="Info Nutri Shake" onclick="guardedProductModal('weight-nutrishake')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 289.000</strong><button type="button" class="act act-small" aria-label="Info Nutri Shake" onclick="guardedProductModal('weight-nutrishake')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -100,7 +78,7 @@
                     <div>
                         <h3>Lean Shake Burn</h3>
                         <p>Minuman tinggi protein dengan kafein alami untuk mendampingi program latihan.</p>
-                        <div class="product-foot"><strong>Rp 365.000</strong><button type="button" class="btn btn-small" aria-label="Info Lean Shake Burn" onclick="guardedProductModal('weight-lean')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 365.000</strong><button type="button" class="act act-small" aria-label="Info Lean Shake Burn" onclick="guardedProductModal('weight-lean')">Info produk</button></div>
                     </div>
                 </article>
                 </div>
@@ -114,7 +92,7 @@
                     <div>
                         <h3>Theraflu-D Nighttime Severe Cold</h3>
                         <p>Pereda flu malam hari untuk demam, hidung tersumbat, dan pegal. Membuat mengantuk.</p>
-                        <div class="product-foot"><strong>Rp 185.000</strong><button type="button" class="btn btn-small" aria-label="Info Theraflu-D Nighttime Severe Cold" onclick="guardedProductModal('med-theraflu')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 185.000</strong><button type="button" class="act act-small" aria-label="Info Theraflu-D Nighttime Severe Cold" onclick="guardedProductModal('med-theraflu')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -122,7 +100,7 @@
                     <div>
                         <h3>Gaviscon</h3>
                         <p>Suspensi antasida untuk nyeri ulu hati dan asam lambung setelah makan.</p>
-                        <div class="product-foot"><strong>Rp 142.000</strong><button type="button" class="btn btn-small" aria-label="Info Gaviscon" onclick="guardedProductModal('med-gaviscon')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 142.000</strong><button type="button" class="act act-small" aria-label="Info Gaviscon" onclick="guardedProductModal('med-gaviscon')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -130,7 +108,7 @@
                     <div>
                         <h3>Mucinex DM Extended Release</h3>
                         <p>Pengencer dahak dan pereda batuk akibat infeksi saluran napas atas.</p>
-                        <div class="product-foot"><strong>Rp 198.000</strong><button type="button" class="btn btn-small" aria-label="Info Mucinex DM Extended Release" onclick="guardedProductModal('med-mucinex')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 198.000</strong><button type="button" class="act act-small" aria-label="Info Mucinex DM Extended Release" onclick="guardedProductModal('med-mucinex')">Info produk</button></div>
                     </div>
                 </article>
                 </div>
@@ -144,7 +122,7 @@
                     <div>
                         <h3>Bio Nutrition Mood Joy</h3>
                         <p>Campuran herbal dan nutrisi untuk mendukung suasana hati.</p>
-                        <div class="product-foot"><strong>Rp 312.000</strong><button type="button" class="btn btn-small" aria-label="Info Bio Nutrition Mood Joy" onclick="guardedProductModal('mental-moodjoy')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 312.000</strong><button type="button" class="act act-small" aria-label="Info Bio Nutrition Mood Joy" onclick="guardedProductModal('mental-moodjoy')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -152,7 +130,7 @@
                     <div>
                         <h3>BioPro Wellness Moringa Pure 2400</h3>
                         <p>Ekstrak daun kelor pekat, sumber antioksidan dan mikronutrien.</p>
-                        <div class="product-foot"><strong>Rp 275.000</strong><button type="button" class="btn btn-small" aria-label="Info BioPro Wellness Moringa Pure 2400" onclick="guardedProductModal('mental-moringa')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 275.000</strong><button type="button" class="act act-small" aria-label="Info BioPro Wellness Moringa Pure 2400" onclick="guardedProductModal('mental-moringa')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -160,7 +138,7 @@
                     <div>
                         <h3>Sleep Formula 5-HTP</h3>
                         <p>Suplemen 5-HTP untuk membantu rileks sebelum tidur.</p>
-                        <div class="product-foot"><strong>Rp 248.000</strong><button type="button" class="btn btn-small" aria-label="Info Sleep Formula 5-HTP" onclick="guardedProductModal('mental-sleep')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 248.000</strong><button type="button" class="act act-small" aria-label="Info Sleep Formula 5-HTP" onclick="guardedProductModal('mental-sleep')">Info produk</button></div>
                     </div>
                 </article>
                 </div>
@@ -174,7 +152,7 @@
                     <div>
                         <h3>Naturelo One Daily Multivitamin</h3>
                         <p>Multivitamin harian berbahan makanan utuh.</p>
-                        <div class="product-foot"><strong>Rp 520.000</strong><button type="button" class="btn btn-small" aria-label="Info Naturelo One Daily Multivitamin" onclick="guardedProductModal('vit-naturelo')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 520.000</strong><button type="button" class="act act-small" aria-label="Info Naturelo One Daily Multivitamin" onclick="guardedProductModal('vit-naturelo')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -182,7 +160,7 @@
                     <div>
                         <h3>XXL Nutrition Omega 3</h3>
                         <p>Minyak ikan dengan EPA dan DHA untuk jantung dan otak.</p>
-                        <div class="product-foot"><strong>Rp 345.000</strong><button type="button" class="btn btn-small" aria-label="Info XXL Nutrition Omega 3" onclick="guardedProductModal('vit-omega3')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 345.000</strong><button type="button" class="act act-small" aria-label="Info XXL Nutrition Omega 3" onclick="guardedProductModal('vit-omega3')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -190,7 +168,7 @@
                     <div>
                         <h3>Solgar Vitamin D3 2200 IU</h3>
                         <p>Vitamin D3 untuk tulang, terutama kalau kamu jarang kena matahari.</p>
-                        <div class="product-foot"><strong>Rp 198.000</strong><button type="button" class="btn btn-small" aria-label="Info Solgar Vitamin D3 2200 IU" onclick="guardedProductModal('vit-d3')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 198.000</strong><button type="button" class="act act-small" aria-label="Info Solgar Vitamin D3 2200 IU" onclick="guardedProductModal('vit-d3')">Info produk</button></div>
                     </div>
                 </article>
                 </div>
@@ -204,7 +182,7 @@
                     <div>
                         <h3>CanPrev Pro-Biotik</h3>
                         <p>Probiotik dengan beberapa jenis bakteri baik untuk pencernaan.</p>
-                        <div class="product-foot"><strong>Rp 465.000</strong><button type="button" class="btn btn-small" aria-label="Info CanPrev Pro-Biotik" onclick="guardedProductModal('immune-canprev')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 465.000</strong><button type="button" class="act act-small" aria-label="Info CanPrev Pro-Biotik" onclick="guardedProductModal('immune-canprev')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -212,7 +190,7 @@
                     <div>
                         <h3>Progressive Immuno Daily Support</h3>
                         <p>Vitamin, mineral, dan ekstrak tumbuhan untuk daya tahan tubuh harian.</p>
-                        <div class="product-foot"><strong>Rp 398.000</strong><button type="button" class="btn btn-small" aria-label="Info Progressive Immuno Daily Support" onclick="guardedProductModal('immune-progressive')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 398.000</strong><button type="button" class="act act-small" aria-label="Info Progressive Immuno Daily Support" onclick="guardedProductModal('immune-progressive')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -220,7 +198,7 @@
                     <div>
                         <h3>Promera Health Immune Support</h3>
                         <p>Campuran kolostrum dan nutrisi untuk masa pemulihan.</p>
-                        <div class="product-foot"><strong>Rp 542.000</strong><button type="button" class="btn btn-small" aria-label="Info Promera Health Immune Support" onclick="guardedProductModal('immune-promera')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 542.000</strong><button type="button" class="act act-small" aria-label="Info Promera Health Immune Support" onclick="guardedProductModal('immune-promera')">Info produk</button></div>
                     </div>
                 </article>
                 </div>
@@ -234,7 +212,7 @@
                     <div>
                         <h3>100% Pure Whey Protein</h3>
                         <p>Protein whey untuk pemulihan otot dan kebutuhan protein harian.</p>
-                        <div class="product-foot"><strong>Rp 625.000</strong><button type="button" class="btn btn-small" aria-label="Info 100% Pure Whey Protein" onclick="guardedProductModal('sport-whey')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 625.000</strong><button type="button" class="act act-small" aria-label="Info 100% Pure Whey Protein" onclick="guardedProductModal('sport-whey')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -242,7 +220,7 @@
                     <div>
                         <h3>Nitric Boost Ultra</h3>
                         <p>Suplemen sebelum latihan untuk mendukung aliran darah.</p>
-                        <div class="product-foot"><strong>Rp 478.000</strong><button type="button" class="btn btn-small" aria-label="Info Nitric Boost Ultra" onclick="guardedProductModal('sport-nitric')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 478.000</strong><button type="button" class="act act-small" aria-label="Info Nitric Boost Ultra" onclick="guardedProductModal('sport-nitric')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -250,7 +228,7 @@
                     <div>
                         <h3>Creatine Monohydrate Pure Powder</h3>
                         <p>Kreatin bubuk halus untuk latihan kekuatan.</p>
-                        <div class="product-foot"><strong>Rp 285.000</strong><button type="button" class="btn btn-small" aria-label="Info Creatine Monohydrate Pure Powder" onclick="guardedProductModal('sport-creatine')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 285.000</strong><button type="button" class="act act-small" aria-label="Info Creatine Monohydrate Pure Powder" onclick="guardedProductModal('sport-creatine')">Info produk</button></div>
                     </div>
                 </article>
                 </div>
@@ -264,7 +242,7 @@
                     <div>
                         <h3>Nature Made Diabetes Health Pack</h3>
                         <p>Paket suplemen harian untuk penyandang diabetes. Bukan pengganti obat dokter.</p>
-                        <div class="product-foot"><strong>Rp 385.000</strong><button type="button" class="btn btn-small" aria-label="Info Nature Made Diabetes Health Pack" onclick="guardedProductModal('routine-diabetes')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 385.000</strong><button type="button" class="act act-small" aria-label="Info Nature Made Diabetes Health Pack" onclick="guardedProductModal('routine-diabetes')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -272,7 +250,7 @@
                     <div>
                         <h3>BPH Blood Pressure Health</h3>
                         <p>Herbal dan mineral untuk mendampingi perawatan tekanan darah dari dokter.</p>
-                        <div class="product-foot"><strong>Rp 298.000</strong><button type="button" class="btn btn-small" aria-label="Info BPH Blood Pressure Health" onclick="guardedProductModal('routine-bp')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 298.000</strong><button type="button" class="act act-small" aria-label="Info BPH Blood Pressure Health" onclick="guardedProductModal('routine-bp')">Info produk</button></div>
                     </div>
                 </article>
                 <article class="product">
@@ -280,7 +258,7 @@
                     <div>
                         <h3>Choles-T Cholesterol Support</h3>
                         <p>Sterol tumbuhan dan serat untuk mendampingi pola makan rendah kolesterol.</p>
-                        <div class="product-foot"><strong>Rp 265.000</strong><button type="button" class="btn btn-small" aria-label="Info Choles-T Cholesterol Support" onclick="guardedProductModal('routine-cholesterol')">Info produk</button></div>
+                        <div class="product-foot"><strong>Rp 265.000</strong><button type="button" class="act act-small" aria-label="Info Choles-T Cholesterol Support" onclick="guardedProductModal('routine-cholesterol')">Info produk</button></div>
                     </div>
                 </article>
                 </div>
@@ -326,7 +304,7 @@
         <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
-    <script src="script/script.js?v=20261225b"></script>
+    <script src="script/script.js?v=20261225e"></script>
     <script>
         // Saring produk menurut kategori dan kata yang diketik
         const storeSearch = document.getElementById("storeSearch");
@@ -355,5 +333,6 @@
             filterProducts();
         }));
     </script>
+    <script src="script/pemandu.js?v=1"></script>
 </body>
 </html>

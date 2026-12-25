@@ -5,26 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Olahraga 30 menit di rumah | Gnosia Gfit</title>
     <meta name="description" content="Olahraga 30 menit di rumah dengan lima gerakan tanpa alat.">
-    <link rel="stylesheet" href="Assets/style.css?v=20261225b">
-    <style>
-        .steps { counter-reset: step; margin-top: var(--space-6); }
-        .steps > li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 300px; align-items: start; gap: var(--space-5); counter-increment: step; padding-block: var(--space-5); }
-        .steps > li::before { content: counter(step); font-family: var(--font-display); font-size: 5rem; line-height: 0.8; }
-        .steps img { width: 100%; height: 190px; border: var(--stroke); border-radius: var(--radius); object-fit: cover; }
-        .steps h3 { font-size: 1.375rem; }
-        .steps p { margin-top: var(--space-2); }
-        .facts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
-        .facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-        .facts dd { padding: var(--space-1) var(--space-3); border: var(--stroke); border-radius: 4px; background: var(--paper); font-weight: 700; font-size: var(--text-small); }
-        .facts div:first-child dd { background: var(--cover); }
-        @media (max-width: 760px) {
-            .steps > li { grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-3); }
-            .steps > li::before { font-size: 3.5rem; }
-            .steps img { grid-column: 1 / -1; grid-row: 1; height: 200px; }
-        }
-    </style>
+    <link rel="stylesheet" href="Assets/gnosia.css?v=8">
+    <link rel="stylesheet" href="Assets/halaman.css?v=2">
+    <script src="script/pindah.js?v=1"></script>
     <script>
         if (!localStorage.getItem("isLoggedIn")) {
+            localStorage.setItem("redirectAfterLogin", "gfit-workout.html");
             window.location.href = "loqin.html";
         }
     </script>
@@ -33,49 +19,51 @@
     <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
         <nav class="nav-links" aria-label="Menu utama">
-            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
-            <a href="gfit.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
-            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
-            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5h2.500v7H22v7h-2.500v-3h-15v3H2zM6 7.500h5V11H6zM12.500 8H19a3 3 0 0 1 3 3h-9.500z"/></svg>Beranda</a>
+            <a href="peta.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.500 7.250 3.300v15.500L2 21zm6.750-2.200 6.500 2v15.400l-6.500-2zm8 2L22 3v15.500l-5.250 2.200z"/></svg>Peta</a>
+            <a href="gfit.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9.500h2.500V7H8v3.500h8V7h4.500v2.500H23v5h-2.500V17H16v-3.500H8V17H3.500v-2.500H1z"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 2h8v3.500h-1.500V9L19 13v9H5v-9l4.500-4V5.500H8zm3 11v2H9v2.500h2v2h2.500v-2h2V15h-2v-2z" fill-rule="evenodd"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h20v13H11l-6 5.500V16H2zm4 4v2h12V7zm0 4v2h8v-2z" fill-rule="evenodd"/></svg>Chat</a>
         </nav>
         <div class="nav-account nav-guest" hidden>
-            <a href="loqin.html" class="btn btn-small">Masuk</a>
-            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
+            <a href="loqin.html" class="act act-small">Masuk</a>
+            <a href="register.html" class="act act-main act-small nav-join">Daftar</a>
         </div>
         <div class="nav-account nav-user" hidden>
-            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
+            <a href="profile.html" class="act act-small" title="Profil"><span class="nav-greeting">Profil</span></a>
         </div>
     </header>
-    <script src="script/nav.js?v=20261225b"></script>
+    <script src="script/nav.js?v=20261225c"></script>
 
     <main>
         <header class="cover">
+            <p class="ghost" aria-hidden="true">Workout</p>
             <div class="label"><div class="label-in">
                 <h1>Olahraga 30 menit di rumah</h1>
-                <p>Lima gerakan untuk membakar kalori dan menguatkan otot inti, tanpa alat mahal.</p>
+                <p>Lima gerakan buat bakar kalori dan nguatin otot inti, nggak perlu alat mahal.</p>
             </div></div>
             <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop" alt="Orang berlatih di rumah">
         </header>
 
         <section class="section section-side">
             <div>
-                <h2>Siapkan dulu</h2>
+                <h2>Siapin dulu</h2>
             </div>
             <ul class="ruled">
-                <li><h3>Ruang 2 x 2 meter</h3><p>Cukup untuk bergerak bebas tanpa menabrak barang.</p></li>
-                <li><h3>Botol minum</h3><p>Minum yang cukup menjaga tenagamu selama latihan.</p></li>
-                <li><h3>Matras</h3><p>Tidak wajib, tapi membuat sendi lebih nyaman saat gerakan di lantai.</p></li>
+                <li><h3>Ruang 2 x 2 meter</h3><p>Cukup buat gerak bebas tanpa nabrak barang.</p></li>
+                <li><h3>Botol minum</h3><p>Minum yang cukup biar tenagamu awet selama latihan.</p></li>
+                <li><h3>Matras</h3><p>Nggak wajib, tapi bikin sendi lebih nyaman pas gerakan di lantai.</p></li>
             </ul>
         </section>
 
         <section class="section section-paper">
             <h2>Urutan gerakan</h2>
-            <p class="section-intro">Kerjakan pelan dan terkontrol. Totalnya sekitar 30 menit, termasuk istirahat antarset.</p>
+            <p class="section-intro">Lakuin pelan-pelan dan terkontrol. Totalnya sekitar 30 menit, udah termasuk istirahat antarset.</p>
             <ol class="ruled steps">
                 <li>
                     <div>
                         <h3>Jumping jack</h3>
-                        <p>Mulai dengan kardio ringan supaya jantung dan aliran darah siap. Pastikan kedua tangan bertemu di atas kepala.</p>
+                        <p>Mulai dari kardio ringan biar jantung dan aliran darah siap. Pastiin kedua tangan ketemu di atas kepala.</p>
                         <dl class="facts"><div><dt>Durasi</dt><dd>3 menit</dd></div><div><dt>Fokus</dt><dd>Pemanasan</dd></div><div><dt>Intensitas</dt><dd>Ringan</dd></div></dl>
                     </div>
                     <img src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?q=80&w=800&auto=format&fit=crop" alt="Gerakan jumping jack" loading="lazy">
@@ -83,7 +71,7 @@
                 <li>
                     <div>
                         <h3>Squat</h3>
-                        <p>Melatih paha dan bokong. Jaga punggung tetap lurus dan lutut tidak melewati ujung kaki saat turun.</p>
+                        <p>Ngelatih paha dan bokong. Jaga punggung tetap lurus, dan lutut jangan sampai lewat ujung kaki pas turun.</p>
                         <dl class="facts"><div><dt>Repetisi</dt><dd>3 set x 15</dd></div><div><dt>Fokus</dt><dd>Kaki</dd></div><div><dt>Intensitas</dt><dd>Sedang</dd></div></dl>
                     </div>
                     <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=800&auto=format&fit=crop" alt="Gerakan squat" loading="lazy">
@@ -91,7 +79,7 @@
                 <li>
                     <div>
                         <h3>Push-up</h3>
-                        <p>Melatih dada, bahu, dan lengan belakang. Kalau terlalu berat, tumpukan lutut di lantai.</p>
+                        <p>Ngelatih dada, bahu, dan lengan belakang. Kalau masih berat, tumpuin lutut di lantai aja.</p>
                         <dl class="facts"><div><dt>Repetisi</dt><dd>3 set x 12</dd></div><div><dt>Fokus</dt><dd>Badan atas</dd></div><div><dt>Intensitas</dt><dd>Berat</dd></div></dl>
                     </div>
                     <img src="https://images.unsplash.com/photo-1598971861713-54ad16a7e72e?q=80&w=800&auto=format&fit=crop" alt="Gerakan push-up" loading="lazy">
@@ -99,7 +87,7 @@
                 <li>
                     <div>
                         <h3>Plank</h3>
-                        <p>Tahan posisi ini untuk menguatkan otot inti. Pinggul jangan turun, jangan juga terlalu naik.</p>
+                        <p>Tahan posisi ini buat nguatin otot inti. Pinggul jangan turun, jangan juga ketinggian.</p>
                         <dl class="facts"><div><dt>Durasi</dt><dd>1 menit</dd></div><div><dt>Fokus</dt><dd>Otot inti</dd></div><div><dt>Intensitas</dt><dd>Sedang</dd></div></dl>
                     </div>
                     <img src="https://images.unsplash.com/photo-1566241142559-40e1dab266c6?q=80&w=800&auto=format&fit=crop" alt="Posisi plank" loading="lazy">
@@ -107,7 +95,7 @@
                 <li>
                     <div>
                         <h3>Peregangan</h3>
-                        <p>Tutup dengan peregangan diam supaya otot cepat pulih setelah latihan.</p>
+                        <p>Tutup pakai peregangan diam biar otot cepat pulih habis latihan.</p>
                         <dl class="facts"><div><dt>Durasi</dt><dd>5 menit</dd></div><div><dt>Fokus</dt><dd>Pendinginan</dd></div><div><dt>Intensitas</dt><dd>Ringan</dd></div></dl>
                     </div>
                     <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?q=80&w=800&auto=format&fit=crop" alt="Peregangan seluruh badan" loading="lazy">
@@ -120,9 +108,9 @@
                 <h2>Biar hasilnya terasa</h2>
             </div>
             <ul class="ruled">
-                <li><h3>Atur napas</h3><p>Buang napas di bagian gerakan yang paling berat.</p></li>
-                <li><h3>Benar dulu, baru banyak</h3><p>Lima squat yang benar lebih baik daripada 15 yang asal.</p></li>
-                <li><h3>Rasakan ototnya</h3><p>Perhatikan otot yang sedang bekerja supaya gerakannya tidak lari ke bagian lain.</p></li>
+                <li><h3>Atur napas</h3><p>Buang napas pas bagian gerakan yang paling berat.</p></li>
+                <li><h3>Benar dulu, baru banyak</h3><p>Lima squat yang bener lebih oke daripada 15 yang asal-asalan.</p></li>
+                <li><h3>Rasakan ototnya</h3><p>Perhatiin otot yang lagi kerja biar gerakannya nggak lari ke bagian lain.</p></li>
             </ul>
         </section>
 
@@ -134,6 +122,7 @@
         <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
-    <script src="script/script.js?v=20261225b"></script>
+    <script src="script/script.js?v=20261225e"></script>
+    <script src="script/pemandu.js?v=1"></script>
 </body>
 </html>

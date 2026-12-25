@@ -239,7 +239,7 @@ def predict_text(req: PredictTextRequest):
     elif low_confidence:
         message = LOW_CONFIDENCE_MESSAGE
     else:
-        message = "Ini kemungkinan yang paling cocok dengan ceritamu."
+        message = "Ini kemungkinan yang paling cocok sama ceritamu."
     return PredictTextResponse(
         status="need_more_detail" if ranked is None else "ok",
         message=message,

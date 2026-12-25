@@ -3,82 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Gnosia: cerita keluhanmu, lihat lima kemungkinan penyakit</title>
-    <meta name="description" content="Tulis keluhanmu dengan bahasa sehari-hari. Gnosia menampilkan lima kemungkinan penyakit beserta pertolongan pertamanya.">
-    <link rel="stylesheet" href="Assets/style.css?v=20261225b">
+    <title>Gnosia: curhat keluhanmu, lihat lima kemungkinan penyakitnya</title>
+    <meta name="description" content="Ceritain keluhanmu pakai bahasa sehari-hari. Gnosia kasih lima kemungkinan penyakit plus pertolongan pertamanya.">
+    <link rel="stylesheet" href="Assets/gnosia.css?v=8">
+    <script src="script/pindah.js?v=1"></script>
 </head>
 <body>
     <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
         <nav class="nav-links" aria-label="Menu utama">
-            <a href="index.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
-            <a href="gfit.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
-            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
-            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+            <a href="index.html" class="nav-link" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5h2.500v7H22v7h-2.500v-3h-15v3H2zM6 7.500h5V11H6zM12.500 8H19a3 3 0 0 1 3 3h-9.500z"/></svg>Beranda</a>
+            <a href="peta.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.500 7.250 3.300v15.500L2 21zm6.750-2.200 6.500 2v15.400l-6.500-2zm8 2L22 3v15.500l-5.250 2.200z"/></svg>Peta</a>
+            <a href="gfit.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9.500h2.500V7H8v3.500h8V7h4.500v2.500H23v5h-2.500V17H16v-3.500H8V17H3.500v-2.500H1z"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 2h8v3.500h-1.500V9L19 13v9H5v-9l4.500-4V5.500H8zm3 11v2H9v2.500h2v2h2.500v-2h2V15h-2v-2z" fill-rule="evenodd"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h20v13H11l-6 5.500V16H2zm4 4v2h12V7zm0 4v2h8v-2z" fill-rule="evenodd"/></svg>Chat</a>
         </nav>
         <div class="nav-account nav-guest" hidden>
-            <a href="loqin.html" class="btn btn-small">Masuk</a>
-            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
+            <a href="loqin.html" class="act act-small">Masuk</a>
+            <a href="register.html" class="act act-main act-small nav-join">Daftar</a>
         </div>
         <div class="nav-account nav-user" hidden>
-            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
+            <a href="profile.html" class="act act-small" title="Profil"><span class="nav-greeting">Profil</span></a>
         </div>
     </header>
-    <script src="script/nav.js?v=20261225b"></script>
+    <script src="script/nav.js?v=20261225c"></script>
 
     <main>
-        <div class="desk">
-            <div class="book">
-                <section class="sheet sheet-story" aria-labelledby="storyTitle">
-                    <div class="story-stick">
-                        <h1 id="storyTitle">Badanmu lagi kenapa?</h1>
-                        <p class="story-lead">Cerita saja seperti ke teman. Nggak perlu istilah medis.</p>
-                        <form class="story-box" id="storyForm" novalidate>
-                            <textarea id="mainSearch" maxlength="2000" aria-labelledby="storyTitle" aria-describedby="storyHint storyError"
+        <section class="scene" aria-labelledby="storyTitle">
+            <p class="scene-tag cut" id="sceneDate" hidden></p>
+            <div class="nara" id="nara" role="img" aria-label="Nara, petugas medis kapal"><img class="is-on" src="Assets/gnosia/nara-diam.webp?v=2" width="1064" height="1478" alt=""></div>
+            <div class="talk cut">
+                <p class="name cut"><small>NAMA</small>Nara</p>
+                <form class="talk-body" id="storyForm" novalidate>
+                    <div>
+                        <h1 class="line" id="storyTitle">Badanmu lagi kenapa?</h1>
+                        <p id="storyHint">Cerita aja kayak ke teman: apa yang kerasa, di bagian mana, sejak kapan.</p>
+                        <div class="answer">
+                            <label for="mainSearch">Ceritamu</label>
+                            <textarea id="mainSearch" maxlength="2000" aria-describedby="storyHint storyError"
                                 placeholder="Dari semalam aku demam tinggi. Kepala sama sendi sakit semua, terus mual habis makan."></textarea>
-                            <p class="story-hint" id="storyHint">Makin jelas makin bagus: apa yang terasa, di bagian mana, sejak kapan.</p>
-                            <p class="story-error" id="storyError" role="alert"></p>
-                            <div class="story-actions">
-                                <button type="button" class="btn" onclick="openSymptomPicker()">Pilih dari daftar</button>
-                                <button type="submit" id="analyzeBtn" class="btn btn-primary">Cek gejalaku</button>
-                            </div>
-                        </form>
+                        </div>
+                        <p class="story-error" id="storyError" role="alert"></p>
                     </div>
-                </section>
-
-                <div class="spine" aria-hidden="true"></div>
-
-                <section class="sheet" id="searchResult" aria-live="polite">
-                    <h2>Yang kamu dapat di halaman ini</h2>
-                    <ol class="how">
-                        <li><h3>Lima kemungkinan penyakit</h3><p>Diurutkan dari yang paling cocok dengan ceritamu, lengkap dengan persennya.</p></li>
-                        <li><h3>Pertolongan pertama</h3><p>Langkah yang bisa kamu lakukan sekarang untuk tiap kemungkinan.</p></li>
-                        <li><h3>Tanda bahaya</h3><p>Kapan kamu harus berhenti menunggu dan pergi ke IGD.</p></li>
-                    </ol>
-                    <p class="urgent">Sesak berat, nyeri dada hebat, atau pingsan? Jangan isi ini dulu. Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
-                </section>
+                    <div class="talk-acts">
+                        <button type="submit" id="analyzeBtn" class="act act-main">Cek gejalaku</button>
+                        <button type="button" class="act" onclick="openSymptomPicker()">Pilih dari daftar</button>
+                    </div>
+                </form>
+                <button type="button" class="talk-next" id="talkNext" hidden><kbd>Enter</kbd> Lanjut</button>
             </div>
-        </div>
+        </section>
 
-        <div class="section more">
-            <section>
-                <h2>Gerak dan makan yang benar</h2>
-                <ul class="ruled more-links section-intro">
-                    <li><a href="gfit-workout.html" onclick="guardedGfitNav(event, 'gfit-workout.html')">Olahraga di rumah <span>30 menit</span></a></li>
-                    <li><a href="mealplan.html" onclick="guardedGfitNav(event, 'mealplan.html')">Isi piring seimbang <span>3 kali makan</span></a></li>
-                    <li><a href="gfit-meditation.html" onclick="guardedGfitNav(event, 'gfit-meditation.html')">Meditasi pemula <span>10 menit</span></a></li>
-                </ul>
-            </section>
-            <section>
-                <h2>Rak toko sehat</h2>
-                <div class="shelf">
-                    <img src="Assets/images/med_gaviscon.png" alt="Gaviscon" loading="lazy">
-                    <img src="Assets/images/vit_omega3.png" alt="XXL Nutrition Omega 3" loading="lazy">
-                    <img src="Assets/images/vit_naturelo.png" alt="Multivitamin Naturelo" loading="lazy">
-                </div>
-                <a href="health-store.html" class="btn">Lihat semua produk</a>
-            </section>
-        </div>
+        <section class="status" id="searchResult" aria-live="polite">
+            <p class="ghost" aria-hidden="true">Status</p>
+            <h2>Habis kamu cerita</h2>
+            <ol class="how">
+                <li><h3>Lima kemungkinan penyakit</h3><p>Diurutin dari yang paling cocok sama ceritamu, lengkap sama persennya.</p></li>
+                <li><h3>Pertolongan pertama</h3><p>Langkah yang bisa langsung kamu lakuin buat tiap kemungkinan.</p></li>
+                <li><h3>Tanda bahaya</h3><p>Kapan kamu harus berhenti nunggu dan langsung ke IGD.</p></li>
+            </ol>
+            <p class="urgent cut">Sesak berat, nyeri dada hebat, atau pingsan? Jangan isi ini dulu. Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
+        </section>
+
+        <section class="map" aria-labelledby="mapTitle">
+            <p class="ghost" aria-hidden="true">Peta</p>
+            <h2 id="mapTitle">Mau ke ruang mana?</h2>
+            <p class="map-lead">Toko, chat dokter, olahraga, sampai meditasi ada di peta kapal. Pilih ruangnya, nanti Nara yang antar.</p>
+            <a class="map-buka" href="peta.html">
+                <img src="Assets/gnosia/denah.svg" width="1200" height="480" alt="">
+                <span class="act act-main">Buka peta kapal</span>
+            </a>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -87,7 +82,13 @@
         <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
-    <script src="script/script.js?v=20261225b"></script>
-    <script>initStoryBox();</script>
+    <script src="script/nara.js?v=20261225g"></script>
+    <script src="script/ruang.js?v=20261225e"></script>
+    <script src="script/script.js?v=20261225e"></script>
+    <script>
+        initStoryBox();
+        startNaraScene();
+        startRoom(document.querySelector('.scene')).catch(err => console.warn(err.message));
+    </script>
 </body>
 </html>

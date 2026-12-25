@@ -5,23 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Masuk | Gnosia</title>
     <meta name="description" content="Masuk ke akun Gnosia.">
-    <link rel="stylesheet" href="Assets/style.css?v=20261225b">
+    <link rel="stylesheet" href="Assets/gnosia.css?v=8">
+    <link rel="stylesheet" href="Assets/halaman.css?v=2">
+    <script src="script/pindah.js?v=1"></script>
 </head>
 <body class="auth-page">
     <main class="auth">
         <div class="auth-cover">
+            <p class="ghost" aria-hidden="true">Boarding</p>
             <a href="index.html" class="logo">Gnosia</a>
             <div class="label"><div class="label-in">
                 <h1>Buku curhat kesehatanmu</h1>
-                <p>Cerita keluhanmu, lihat lima kemungkinan, simpan hasilnya untuk dibawa ke dokter.</p>
+                <p>Ceritain keluhanmu, lihat lima kemungkinannya, terus simpan hasilnya buat dibawa ke dokter.</p>
             </div></div>
         </div>
 
         <div class="auth-side">
             <div class="auth-form">
                 <h2>Masuk</h2>
-                <p>Baru di sini? <a href="register.html">Buat akun</a></p>
-                <p class="notice" id="redirectAlert" hidden>Masuk dulu untuk melanjutkan. Ceritamu tidak akan hilang.</p>
+                <p>Baru di sini? <a href="register.html">Bikin akun dulu</a></p>
+                <p class="notice" id="redirectAlert" hidden>Masuk dulu, ya, biar bisa lanjut.<span id="draftKept" hidden> Tenang, ceritamu nggak bakal hilang.</span></p>
 
                 <form data-auth="login" onsubmit="handleAuth(event)">
                     <div class="input-box">
@@ -35,17 +38,18 @@
                             <button type="button" id="eyeBtn" onclick="togglePassword()">Lihat</button>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-wide">Masuk</button>
+                    <button type="submit" class="act act-main act-wide">Masuk</button>
                 </form>
                 <p class="auth-note"><a href="forgot-password.html">Lupa password?</a></p>
             </div>
         </div>
     </main>
 
-    <script src="script/script.js?v=20261225b"></script>
+    <script src="script/script.js?v=20261225e"></script>
     <script>
         // Tampilkan pemberitahuan kalau pengguna datang dari halaman yang butuh akun
         document.getElementById("redirectAlert").hidden = !localStorage.getItem("redirectAfterLogin");
+        document.getElementById("draftKept").hidden = !sessionStorage.getItem("symptomDraft");
 
         function togglePassword() {
             const input = document.getElementById("loginPassword");
@@ -54,5 +58,6 @@
             document.getElementById("eyeBtn").textContent = show ? "Tutup" : "Lihat";
         }
     </script>
+    <script src="script/pemandu.js?v=1"></script>
 </body>
 </html>

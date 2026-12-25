@@ -5,22 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Buat akun | Gnosia</title>
     <meta name="description" content="Buat akun Gnosia.">
-    <link rel="stylesheet" href="Assets/style.css?v=20261225b">
+    <link rel="stylesheet" href="Assets/gnosia.css?v=8">
+    <link rel="stylesheet" href="Assets/halaman.css?v=2">
+    <script src="script/pindah.js?v=1"></script>
 </head>
 <body class="auth-page">
     <main class="auth">
         <div class="auth-cover">
+            <p class="ghost" aria-hidden="true">Boarding</p>
             <a href="index.html" class="logo">Gnosia</a>
             <div class="label"><div class="label-in">
                 <h1>Buku curhat kesehatanmu</h1>
-                <p>Akunmu gratis. Isi tiga kolom, langsung bisa dipakai.</p>
+                <p>Gratis, kok. Isi tiga kolom, langsung bisa dipakai.</p>
             </div></div>
         </div>
 
         <div class="auth-side">
             <div class="auth-form">
                 <h2>Buat akun</h2>
-                <p>Sudah punya akun? <a href="loqin.html">Masuk</a></p>
+                <p>Udah punya akun? <a href="loqin.html">Masuk</a></p>
 
                 <form data-auth="register" onsubmit="handleAuth(event)">
                     <div class="input-box">
@@ -35,12 +38,13 @@
                         <label for="regPassword">Password</label>
                         <input type="password" id="regPassword" name="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Minimal 8 karakter" required>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-wide">Buat akun</button>
+                    <button type="submit" class="act act-main act-wide">Buat akun</button>
                 </form>
             </div>
         </div>
     </main>
 
-    <script src="script/script.js?v=20261225b"></script>
+    <script src="script/script.js?v=20261225e"></script>
+    <script src="script/pemandu.js?v=1"></script>
 </body>
 </html>

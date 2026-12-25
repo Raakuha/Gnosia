@@ -69,8 +69,8 @@ function injectSymptomModal() {
       </div>
       <div class="picker-grid" id="symptomGrid"></div>
       <div class="picker-foot dialog-actions">
-        <button type="button" class="btn" onclick="clearSymptoms()">Kosongkan</button>
-        <button type="button" class="btn btn-primary" onclick="applySymptoms()">Masukkan ke cerita</button>
+        <button type="button" class="act" onclick="clearSymptoms()">Kosongkan</button>
+        <button type="button" class="act act-main" onclick="applySymptoms()">Masukkan ke cerita</button>
       </div>
     </dialog>
   `);
@@ -87,7 +87,7 @@ function renderSymptomGrid(list) {
   document.getElementById('symptomGrid').innerHTML = list.map(s =>
     `<button type="button" class="key" data-symptom="${s}" aria-pressed="${selectedSymptoms.has(s)}"
       onclick="toggleSymptom(this.dataset.symptom)">${capitalize(s)}</button>`
-  ).join('') || '<p>Gejala itu tidak ada di daftar. Coba kata lain, atau tulis langsung di ceritamu.</p>';
+  ).join('') || '<p>Gejalanya nggak ada di daftar. Coba kata lain, atau tulis langsung di ceritamu aja.</p>';
 }
 
 function toggleSymptom(s) {
@@ -100,7 +100,7 @@ function updateSelectedCount() {
   const names = [...selectedSymptoms];
   document.getElementById('selectedCount').textContent = names.length
     ? `${names.length} dipilih: ${names.join(', ')}`
-    : 'Belum ada yang dipilih.';
+    : 'Belum ada yang kamu pilih.';
 }
 
 function filterSymptoms() {
@@ -140,6 +140,9 @@ function applySymptoms() {
 // KOTAK CERITA
 // ─────────────────────────────────────────────
 function initStoryBox() {
+  const date = document.getElementById('sceneDate');
+  date.textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+  date.hidden = false;
   const box = document.getElementById('mainSearch');
   const fitHeight = () => {
     box.style.height = 'auto';
@@ -173,19 +176,6 @@ const DISCLAIMER = 'Ini perkiraan AI, bukan diagnosis dokter. Periksakan diri ke
 // Hasil terakhir, dipakai saat menyimpan PDF
 let _lastResult = null;
 
-// Gambar buku dari Uiverse.io, vinodjangid07/tall-termite-75 (MIT)
-const READING_BOOK = `
-  <div class="reading-book" aria-hidden="true">
-    <svg width="126" height="75" viewBox="0 0 126 75" fill="#fdfdff" stroke="currentColor" stroke-width="5">
-      <rect x="2.5" y="2.5" width="121" height="70" rx="7.5"/><path d="M63.5 0v75"/>
-      <path stroke-width="4" stroke-linecap="round" d="M25 20h25M101 20H76M16 30h34M110 30H76"/>
-    </svg>
-    <svg width="65" height="75" class="reading-page" viewBox="0 0 65 75" fill="#fff1bf" stroke="currentColor" stroke-width="5">
-      <path d="M2.5 2.5H55a7.5 7.5 0 0 1 7.5 7.5v55a7.5 7.5 0 0 1-7.5 7.5H2.5z"/>
-      <path stroke-width="4" stroke-linecap="round" d="M40 20H15M49 30H15"/>
-    </svg>
-  </div>`;
-
 async function fetchPredictions(text) {
   const response = await fetch(`${API_URL}/predict-text`, {
     method: 'POST',
@@ -199,7 +189,7 @@ async function fetchPredictions(text) {
 async function handleSearch() {
   const text = document.getElementById('mainSearch').value.trim();
   if (!text) {
-    showStoryError('Tulis dulu apa yang kamu rasakan.');
+    showStoryError('Tulis dulu apa yang kamu rasain, ya.');
     document.getElementById('mainSearch').focus();
     return;
   }
@@ -213,7 +203,8 @@ async function handleSearch() {
   const button = document.getElementById('analyzeBtn');
   button.disabled = true;
   button.textContent = 'Sebentar...';
-  area.innerHTML = `<div class="reading">${READING_BOOK}<h2 tabindex="-1">Membaca ceritamu</h2></div>`;
+  area.innerHTML = `<h2 tabindex="-1">Lagi baca ceritamu</h2>${naraReply('<div class="reading-bar"></div>')}`;
+  startNaraReply(area, 'pikir', 'Sebentar ya, kubaca dulu ceritamu.');
   showResultArea(area);
 
   try {
@@ -223,8 +214,9 @@ async function handleSearch() {
   } catch (err) {
     console.error(err);
     area.innerHTML = `
-      <h2 tabindex="-1">Ceritamu belum terbaca</h2>
-      <p class="result-lead">Server tidak menjawab. Ceritamu masih ada di kotak, jadi kamu bisa mencoba lagi sebentar lagi.</p>`;
+      <h2 tabindex="-1">Ceritamu belum kebaca</h2>
+      ${naraReply()}`;
+    startNaraReply(area, 'serius', 'Server-nya lagi nggak jawab. Ceritamu masih aman di kotak, coba lagi sebentar lagi, ya.');
   } finally {
     button.disabled = false;
     button.textContent = 'Cek gejalaku';
@@ -242,9 +234,10 @@ function showResultArea(area) {
 
 function renderNeedMoreDetail(area, message) {
   area.innerHTML = `
-    <h2 tabindex="-1">Ceritakan sedikit lagi</h2>
-    <p class="result-lead">${escapeHtml(message)}</p>
-    <div class="result-actions"><button type="button" class="btn btn-primary" onclick="editStory()">Tambah cerita</button></div>`;
+    <h2 tabindex="-1">Ceritain sedikit lagi, dong</h2>
+    ${naraReply()}
+    <div class="result-actions"><button type="button" class="act act-main" onclick="editStory()">Tambah cerita</button></div>`;
+  startNaraReply(area, 'sapa', message);
 }
 
 function editStory() {
@@ -273,23 +266,30 @@ function renderResult(area, text, data) {
           <span class="result-name">${escapeHtml(displayName(p))}</span>
           <span class="result-value">${formatPercent(p.confidence)}</span>
           <svg width="24" height="24" class="result-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-          <span class="result-bar" aria-hidden="true"><span style="width: ${Math.min(Number(p.confidence), 100)}%"></span></span>
+          <span class="result-bar" aria-hidden="true" style="--v: ${Math.min(Number(p.confidence), 100)}%"></span>
         </button>
       </h3>
-      <div class="result-detail" id="condition-${i}" hidden></div>
+      <div class="result-detail cut" id="condition-${i}" hidden></div>
     </li>`).join('');
 
   area.innerHTML = `
+    <p class="ghost" aria-hidden="true">Status</p>
     <h2 tabindex="-1">Lima kemungkinan dari ceritamu</h2>
-    <p class="result-lead">${escapeHtml(data.disclaimer || DISCLAIMER)}</p>
-    ${data.low_confidence ? `<p class="notice">${escapeHtml(data.message)}</p>` : ''}
+    ${naraReply(`
+        <p class="reply-note">${escapeHtml(data.disclaimer || DISCLAIMER)}</p>
+        ${data.low_confidence ? `<p class="notice">${escapeHtml(data.message)}</p>` : ''}`)}
+    <div class="result-grid">
     <ol class="result-list">${items}</ol>
+    <div class="result-side">
     <div class="result-actions">
-      <button type="button" class="btn btn-primary" onclick="saveResultAsPDF()">Simpan PDF</button>
-      <button type="button" class="btn" onclick="editStory()">Ubah cerita</button>
+      <button type="button" class="act act-main" onclick="saveResultAsPDF()">Simpan PDF</button>
+      <button type="button" class="act" onclick="editStory()">Ubah cerita</button>
     </div>
     <p class="story-error" id="pdfError" role="alert"></p>
-    <p class="result-how">Persen menunjukkan seberapa cocok ceritamu dengan tiap penyakit menurut model. Sisanya terbagi ke penyakit lain.</p>`;
+    <p class="result-how">Persennya nunjukin seberapa cocok ceritamu sama tiap penyakit menurut model. Sisanya kebagi ke penyakit lain.</p>
+    </div></div>`;
+  // Peringatan dan tanda IGD tampil langsung, hanya kalimat pembuka Nara yang diketik
+  startNaraReply(area, 'serius', `Dari ceritamu, yang paling mendekati ${displayName(predictions[0])}. Baca dulu penjelasannya, ya.`);
   toggleCondition(0);
 }
 
@@ -334,11 +334,14 @@ function renderSources(rec) {
 async function toggleCondition(i) {
   const panel = document.getElementById(`condition-${i}`);
   const button = document.querySelector(`[aria-controls="condition-${i}"]`);
+  // Di layar lebar penjelasan tampil di samping daftar, jadi selalu ada satu yang terbuka
+  if (!panel.hidden && window.matchMedia('(min-width: 961px)').matches) return;
+  document.querySelectorAll('.result-detail').forEach(other => { if (other !== panel) other.hidden = true; });
   panel.hidden = !panel.hidden;
-  button.setAttribute('aria-expanded', !panel.hidden);
+  document.querySelectorAll('.result-toggle').forEach(other => other.setAttribute('aria-expanded', other === button && !panel.hidden));
   if (panel.hidden || panel.dataset.loaded) return;
 
-  panel.innerHTML = '<p>Memuat penjelasan...</p>';
+  panel.innerHTML = '<p>Lagi ambil penjelasannya...</p>';
   try {
     const rec = await loadRecommendation(_lastResult, _lastResult.predictions[i].disease);
     const level = ['mild', 'moderate', 'severe'].includes(rec.severity_level) ? rec.severity_level : 'moderate';
@@ -350,7 +353,7 @@ async function toggleCondition(i) {
     panel.dataset.loaded = 'true';
   } catch (err) {
     console.warn('Penjelasan penyakit gagal dimuat:', err.message);
-    panel.innerHTML = '<p>Penjelasan penyakit ini belum bisa dimuat. Tutup lalu buka lagi untuk mencoba ulang.</p>';
+    panel.innerHTML = '<p>Penjelasannya belum bisa dimuat. Tutup terus buka lagi buat coba ulang.</p>';
   }
 }
 
@@ -379,7 +382,7 @@ async function saveResultAsPDF() {
     generatePDF(result);
   } catch (err) {
     console.error(err);
-    error.textContent = 'PDF belum bisa dibuat. Periksa koneksi internetmu, lalu coba lagi.';
+    error.textContent = 'PDF-nya belum bisa dibuat. Cek koneksi internetmu, terus coba lagi.';
   }
 }
 
@@ -497,12 +500,12 @@ async function postAuth(event, action) {
         const data = await response.json();
         if (!response.ok) {
             showAuthError(form, typeof data.detail === "string"
-                ? data.detail : "Periksa lagi isianmu, lalu coba sekali lagi.");
+                ? data.detail : "Cek lagi isianmu, terus coba sekali lagi.");
             return null;
         }
         return data;
     } catch (err) {
-        showAuthError(form, "Server tidak menjawab. Pastikan backend sudah menyala.");
+        showAuthError(form, "Server-nya nggak jawab. Pastiin backend udah nyala, ya.");
         return null;
     } finally {
         button.disabled = false;
@@ -527,7 +530,7 @@ async function handleLogout() {
         const response = await fetch(`${API_URL}/auth/logout`, { method: "POST", credentials: "include" });
         if (!response.ok) throw new Error(`Server error: ${response.status}`);
     } catch (err) {
-        alert("Belum bisa keluar karena server tidak menjawab. Coba lagi sebentar lagi.");
+        alert("Belum bisa keluar karena server-nya nggak jawab. Coba lagi sebentar lagi, ya.");
         return;
     }
     // Cerita keluhan bersifat pribadi, jadi ikut dihapus saat keluar
@@ -759,8 +762,8 @@ function showLoginDialog(message) {
         <h2 id="loginDialogTitle">Masuk dulu, ya</h2>
         <p>${escapeHtml(message)} Belum punya akun? <a href="register.html">Daftar gratis</a>.</p>
         <div class="dialog-actions">
-            <button type="button" class="btn">Nanti saja</button>
-            <a href="loqin.html" class="btn btn-primary">Masuk</a>
+            <button type="button" class="act">Nanti aja</button>
+            <a href="loqin.html" class="act act-main">Masuk</a>
         </div>`;
     dialog.querySelector("button").addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => dialog.remove());
@@ -775,14 +778,14 @@ function guardedProductModal(productId) {
         return;
     }
     localStorage.setItem("redirectAfterLogin", "health-store.html");
-    showLoginDialog("Info lengkap produk hanya untuk yang sudah punya akun.");
+    showLoginDialog("Info lengkap produknya khusus buat yang udah punya akun.");
 }
 
 function guardedGfitNav(event, page) {
     if (localStorage.getItem("isLoggedIn")) return;
     event.preventDefault();
     localStorage.setItem("redirectAfterLogin", page);
-    showLoginDialog("Panduan lengkapnya hanya untuk yang sudah punya akun.");
+    showLoginDialog("Panduan lengkapnya khusus buat yang udah punya akun.");
 }
 
 function openProductModal(id) {

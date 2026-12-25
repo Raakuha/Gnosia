@@ -5,24 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Profil | Gnosia</title>
     <meta name="description" content="Data dirimu di Gnosia.">
-    <link rel="stylesheet" href="Assets/style.css?v=20261225b">
-    <style>
-        .label-in h1 { overflow-wrap: anywhere; }
-        .card-lines { margin-top: var(--space-4); }
-        .card-lines div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--field); }
-        .card-lines dt { color: var(--muted); }
-        .card-lines dd { font-weight: 700; overflow-wrap: anywhere; }
-        .profile-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-        .profile-actions p { flex-basis: 100%; }
-        .tip { font-family: var(--font-hand); font-size: 1.75rem; line-height: 1.35; }
-        .edit-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-4); margin-top: var(--space-4); }
-        .edit-form .input-box { margin-bottom: var(--space-4); }
-        .edit-form .dialog-actions { margin-top: var(--space-2); }
-        .edit-wide { grid-column: 1 / -1; }
-        @media (max-width: 760px) { .card-lines div { grid-template-columns: 118px minmax(0, 1fr); } }
-    </style>
+    <link rel="stylesheet" href="Assets/gnosia.css?v=8">
+    <link rel="stylesheet" href="Assets/halaman.css?v=2">
+    <script src="script/pindah.js?v=1"></script>
     <script>
         if (!localStorage.getItem("isLoggedIn")) {
+            localStorage.setItem("redirectAfterLogin", "profile.html");
             window.location.href = "loqin.html";
         }
     </script>
@@ -31,23 +19,25 @@
     <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
         <nav class="nav-links" aria-label="Menu utama">
-            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
-            <a href="gfit.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
-            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
-            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+            <a href="index.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5h2.500v7H22v7h-2.500v-3h-15v3H2zM6 7.500h5V11H6zM12.500 8H19a3 3 0 0 1 3 3h-9.500z"/></svg>Beranda</a>
+            <a href="peta.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.500 7.250 3.300v15.500L2 21zm6.750-2.200 6.500 2v15.400l-6.500-2zm8 2L22 3v15.500l-5.250 2.200z"/></svg>Peta</a>
+            <a href="gfit.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9.500h2.500V7H8v3.500h8V7h4.500v2.500H23v5h-2.500V17H16v-3.500H8V17H3.500v-2.500H1z"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 2h8v3.500h-1.500V9L19 13v9H5v-9l4.500-4V5.500H8zm3 11v2H9v2.500h2v2h2.500v-2h2V15h-2v-2z" fill-rule="evenodd"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h20v13H11l-6 5.500V16H2zm4 4v2h12V7zm0 4v2h8v-2z" fill-rule="evenodd"/></svg>Chat</a>
         </nav>
         <div class="nav-account nav-guest" hidden>
-            <a href="loqin.html" class="btn btn-small">Masuk</a>
-            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
+            <a href="loqin.html" class="act act-small">Masuk</a>
+            <a href="register.html" class="act act-main act-small nav-join">Daftar</a>
         </div>
         <div class="nav-account nav-user" hidden>
-            <a href="profile.html" class="btn btn-small" title="Profil" aria-current="page"><span class="nav-greeting">Profil</span></a>
+            <a href="profile.html" class="act act-small" title="Profil"><span class="nav-greeting">Profil</span></a>
         </div>
     </header>
-    <script src="script/nav.js?v=20261225b"></script>
+    <script src="script/nav.js?v=20261225c"></script>
 
     <main>
         <div class="cover profile-cover">
+            <p class="ghost" aria-hidden="true">Crew</p>
             <div class="label"><div class="label-in">
                 <h1 id="profileName">Profil</h1>
                 <dl class="card-lines">
@@ -61,14 +51,14 @@
                 </dl>
             </div></div>
             <div class="profile-actions">
-                <button type="button" class="btn btn-primary" onclick="openEdit()">Ubah data</button>
-                <button type="button" class="btn" onclick="handleLogout()">Keluar</button>
-                <p>Data selain nama dan email hanya disimpan di browser ini.</p>
+                <button type="button" class="act act-main" onclick="openEdit()">Ubah data</button>
+                <button type="button" class="act" onclick="handleLogout()">Keluar</button>
+                <p>Data selain nama dan email cuma disimpan di browser ini.</p>
             </div>
         </div>
 
         <section class="section section-side">
-            <h2>Tips hari ini</h2>
+            <h2>Tips dari Nara hari ini</h2>
             <p class="tip" id="dailyTip"></p>
         </section>
     </main>
@@ -102,8 +92,8 @@
                 <input type="number" id="userWeight" name="userWeight" min="2" max="400" step="0.1" inputmode="decimal">
             </div>
             <div class="dialog-actions edit-wide">
-                <button type="button" class="btn" onclick="document.getElementById('editModal').close()">Batal</button>
-                <button type="submit" class="btn btn-primary">Simpan</button>
+                <button type="button" class="act" onclick="document.getElementById('editModal').close()">Batal</button>
+                <button type="submit" class="act act-main">Simpan</button>
             </div>
         </form>
     </dialog>
@@ -114,13 +104,13 @@
         <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
-    <script src="script/script.js?v=20261225b"></script>
+    <script src="script/script.js?v=20261225e"></script>
     <script>
         const TIPS = [
-            "Minum sekitar 8 gelas air sehari supaya tubuh tidak kekurangan cairan.",
-            "Sempatkan bergerak 30 menit hari ini. Jalan kaki juga dihitung.",
-            "Tidur 7 sampai 9 jam supaya badan sempat pulih.",
-            "Isi setengah piringmu dengan sayur dan buah.",
+            "Minum sekitar 8 gelas air sehari biar badan nggak kekurangan cairan.",
+            "Sempetin gerak 30 menit hari ini. Jalan kaki juga dihitung, lho.",
+            "Tidur 7 sampai 9 jam biar badan sempat pulih.",
+            "Isi setengah piringmu pakai sayur dan buah, ya.",
             "Lagi penat? Tarik napas pelan lima kali, baru lanjut lagi."
         ];
         document.getElementById("dailyTip").textContent = TIPS[new Date().getDay() % TIPS.length];
@@ -162,5 +152,6 @@
         closeOnBackdrop(editModal);
         loadProfile();
     </script>
+    <script src="script/pemandu.js?v=1"></script>
 </body>
 </html>
