@@ -1,0 +1,207 @@
+# Data uji berbahasa santai, ditulis sebelum model diperbaiki dan terpisah dari bahan latih.
+# Format: "## <nama kelas>" lalu satu curhat per baris.
+
+## (vertigo) Paroymsal  Positional Vertigo
+puyeng bgt tiap nengok kiri, rasanya kamar ikutan muter, eneg jg
+klo bangun tidur suka keliyengan muter bentar trus ilang, jalan jd nabrak2
+gw nunduk ngambil sendal doang langsung oleng, kyk abis naik roller coaster
+
+## AIDS
+bb gw turun mulu, mencret ga kelar2, trus mulut putih2 kyk jamuran
+dl sering gonta ganti pasangan ga pake pengaman, skrg gampang bgt sakit sama kelenjer leher bengkak
+tiap malem kringetan ampe basah, badan tinggal tulang, sariawan ga sembuh2
+
+## Acne
+muka gw bruntusan parah, ada yg gede isi nanah, sakit klo kepencet
+idung sm jidat minyakan bgt trus item2 komedonya numpuk
+abis ganti skincare malah meradang semua ni pipi, bekasnya item2
+
+## Alcoholic hepatitis
+tiap malem nongkrong minum miras, skrg mata gw kuning trs perut buncit keras
+bapak gw peminum dr muda, skrg perutnya gede isi cairan sm suka ngelantur
+kebanyakan minum arak kali ya, ulu ati kanan sakit, eneg, badan kuning
+
+## Allergy
+abis makan udang lgsg bentol2 sebadan, gatel bgt, bibir jd jontor
+klo kena debu bersin2 mulu, idung meler, mata gatel berair
+tiap megang kucing kulit gw merah2 gatel, ntar ilang sendiri
+
+## Arthritis
+jari2 tangan bengkak kaku tiap pagi, susah bgt ngepel ama nyuci
+sendi gw pd linu merah anget gt, dua2nya kanan kiri kena
+pergelangan sm jari pegel bengkak, sejam baru bs lemes digerakin
+
+## Bronchial Asthma
+dada sesek trus bunyi ngik ngik klo malem, apalagi dingin
+abis lari dikit engap bgt, napas bunyi, hrs disemprot inhaler
+kena asep rokok lgsg sesek napas ama batuk2, dari kecil emang gini
+
+## Cervical spondylosis
+leher kaku pegel bgt ampe pundak, tangan jd suka kesemutan
+kebanyakan nunduk maen hp, tengkuk sakit njalar ke lengan, jari kebas
+klo nengok leher bunyi krek trs nyetrum ke tangan
+
+## Chicken pox
+anak gw badannya bentol2 isi air, gatel, awalnya anget dl
+muncul lenting2 di perut trs nyebar ke muka, gatel bgt, meriang
+ketularan temen sekolah, bintik2 berair sebadan ada yg udh kering jd koreng
+
+## Chronic cholestasis
+gatel sebadan udh bulanan tp ga ada bentolnya, pipis kyk teh, pup pucet
+kulit makin kuning pelan2, gatelnya parah klo malem, bb turun
+badan gatel mulu sm lemes, eeknya warna dempul, mata kuning
+
+## Common Cold
+idung mampet meler, bersin2, tenggorokan gatel, badan agak anget
+abis keujanan jd meler trs batuk2 dikit, kepala berat
+pilek ga kelar2 dr kmrn, suara bindeng, males ngapa2in
+
+## Dengue
+panas tinggi mendadak, badan remuk, belakang mata sakit, trs ada bintik merah di tangan
+panas 4 hari naik turun, gusi berdarah, trombosit turun kt lab
+tetangga pd kena nyamuk, skrg gw panas tinggi, linu semua, mimisan
+
+## Diabetes 
+haus mulu, bolak balik pipis tiap malem, bb malah turun
+laper terus pdhl abis makan, luka di kaki ga kering2, mata burem
+kencing disemutin, badan lemes, tangan kaki kesemutan
+
+## Dimorphic hemmorhoids(piles)
+pas eek keluar darah seger netes, trs ada benjolan di pantat
+duduk sakit bgt, ada daging nongol di anus, abis ngeden
+bokong gatel perih, pup keras trs berdarah
+
+## Drug Reaction
+abis minum antibiotik kulit gw merah2 gatel sebadan
+baru minum obat dr klinik, eh muka bengkak trs bentol2
+sejak minum obat asam urat kulit melepuh ngelupas, gatel
+
+## Fungal infection
+selangkangan gatel bgt, merah bunder2 pinggirnya nimbul
+ada bercak putih di punggung, klo kringetan gatel
+sela2 jari kaki lecet gatel bau, sering pake sepatu basah
+
+## GERD
+abis makan pedes dada panas, mulut asem, sendawa mulu
+klo rebahan abis makan ada yg naik ke tenggorokan, pait
+ulu ati panas ampe dada, tenggorokan kyk ada yg ngganjel
+
+## Gastroenteritis
+abis jajan seblak mules, mencret air terus, muntah2
+dr pagi udh 8x bolak balik wc, perut melilit, lemes bgt
+muntah sm mencret barengan, badan meriang, kyknya salah makan
+
+## Heart attack
+dada kiri kyk ditindih, njalar ke tangan, kringet dingin
+bokap tiba2 megangin dada, sesek, mukanya pucet, kringetan
+dada sakit bgt ampe rahang, eneg, udh 20 menit ga ilang
+
+## Hepatitis B
+mata kuning, lemes, dl pernah ditato di tempat abal2, istri jg positif virus hati
+nyokap gw dl sakit liver nular pas lahiran, skrg gw cek lab hati jelek, cape mulu
+pasangan gw kena virus liver, skrg pipis gw kyk teh, sendi pegel, belom vaksin
+
+## Hepatitis C
+dl pernah transfusi darah thn 80an, skrg cape mulu, kt dokter hati rusak
+mantan pemake suntikan bareng2, skrg fungsi hati jelek, lemes, mata agak kuning
+taunya pas mau donor darah ditolak, ada virus hati, pdhl cuma sering cape doang
+
+## Hepatitis D
+udh lama kena hep b, eh skrg tiba2 drop parah, kuning bgt, kt dokter ketumpangan virus lain
+pembawa virus b, trs kambuh lbh parah, muntah, perut kanan sakit, kuning
+hep b gw stabil, trs abis pake jarum bekas jd kuning pekat lemes bgt
+
+## Hepatitis E
+abis banjir minum aer sumur, skrg mata kuning, eneg, pipis item
+lg hamil gede, mata kuning, muntah mulu, aer di kampung emang kotor
+abis makan daging babi ga mateng, seminggu kemudian kuning, lemes, ga nafsu makan
+
+## Hypertension 
+tengkuk berat, puyeng, pas ditensi 170/100
+kepala belakang cenut2 klo pagi, tensi gw emang suka naik, demen asin
+dicek di posyandu tensi 180, padahal cuma puyeng dikit ama deg2an
+
+## Hyperthyroidism
+deg2an mulu, tangan gemeter, makan banyak tp kurus
+kringetan terus pdhl ga panas, gampang emosi, leher depan gede
+mata jd melotot, bb turun, ga bs tidur, jantung ngebut
+
+## Hypoglycemia
+klo telat makan gemeteran, kringet dingin, puyeng, abis minum teh manis enakan
+abis suntik insulin blm makan, lemes, kunang2, mau pingsan
+puasa dikit lgsg gemeter laper bgt, kepala enteng, ngomong ngaco
+
+## Hypothyroidism
+bb naik terus pdhl makan dikit, kedinginan mulu, ngantukan
+kulit kering, rambut rontok, badan lemes lelet, susah eek
+muka sembab, suara jd berat, cape terus, mens ga teratur
+
+## Impetigo
+deket idung anak ada koreng kuning kyk madu, nular ke adenya
+sekitar mulut luka merah basah trs jd kerak kuning
+bocah gw lecet dikit eh jd koreng basah nyebar, keraknya kuning
+
+## Jaundice
+mata sm kulit gw kuning, pipis item kyk teh, blm tau knp
+kt temen muka gw kuning bgt, pas ngaca putih matanya jg kuning
+bayi gw kuning ampe kaki, males nyusu
+
+## Malaria
+menggigil bgt trs panas tinggi, abis tu kringetan, dua hari sekali gt, abis pulang dr papua
+abis kerja di tambang pedalaman, meriang menggigil ilang timbul, kepala sakit
+panas dingin gantian, gigi ampe gemeretuk, baru balik dr NTT
+
+## Migraine
+kepala sebelah cenut2, liat lampu silau, eneg pengen muntah
+klo kecapean sakit kepala separo, denger suara berisik makin parah
+sblm sakit kepala mata kyk ada kilat2 burem, trs sebelah kanan nyut2an
+
+## Osteoarthristis
+dengkul bunyi kretek klo naek tangga, sakit, udh umur 60
+lutut nenek ngilu klo jalan lama, istirahat enakan, badannya emang gemuk
+dengkul kaku abis duduk lama, tulangnya kyk gesekan
+
+## Paralysis (brain hemorrhage)
+nyokap tiba2 mulutnya mencong, tangan kanan ga bs diangkat, ngomong pelo
+sakit kepala hebat mendadak trs separo badan lemes ga bs gerak
+kakek jatoh di kamar mandi, abis itu ga nyambung diajak ngomong, sebelah badan mati rasa
+
+## Peptic ulcer diseae
+ulu ati perih bgt klo laper, abis makan enakan bentar, pup item
+sering minum obat nyeri, skrg lambung perih ampe muntah item kyk kopi
+tengah malem kebangun perut perih kyk digigit, makan roti ilang
+
+## Pneumonia
+batuk dahak ijo, panas tinggi, napas sesek, dada sakit klo narik napas
+anak gw napasnya cepet bgt, panas, dadanya ketarik, batuk
+batuk berdahak karat, menggigil, sesek, rontgen paru ada putih2
+
+## Psoriasis
+siku sm lutut kulitnya tebel bersisik putih, ngelupas kyk ketombe
+kulit kepala kerak tebel, klo digaruk rontok perak2, kambuh klo stres
+ada plak merah tebel di punggung, kuku jg bolong2
+
+## Tuberculosis
+batuk udh sebulan ga ilang2, kadang ada darah, bb turun
+tiap malem kringet dingin, batuk berdahak lama, badan kurus
+serumah sm orang batuk paru, skrg gw batuk 3 minggu, meriang tiap sore
+
+## Typhoid
+panas tiap sore ampe malem udh seminggu, lidah putih kotor, ga bs eek
+suka jajan sembarangan, skrg panas makin hari makin naik, perut ga enak, lemes
+demam naik tangga gt, mules, lidah pait putih, pala berat
+
+## Urinary tract infection
+pipis perih anyang2an, dikit2 pengen ke wc
+kencing panas trs keruh bau, perut bawah sakit
+tiap pipis kyk disilet, keluarnya dikit2, kadang ada darah
+
+## Varicose veins
+betis urat2nya nongol biru, pegel klo berdiri lama
+kaki berat bengkak klo sore, pembuluhnya melintir keliatan
+kerja jaga toko berdiri mulu, urat kaki pd nonjol, kram klo malem
+
+## hepatitis A
+abis makan kerang mentah, 3 minggu kemudian mata kuning, eneg, pipis kyk teh
+temen sekelas pd kuning, skrg anak gw jg, demam, ga mau makan, mual
+kantin kantor pd kena, gw jg eneg meriang trs mata jd kuning
