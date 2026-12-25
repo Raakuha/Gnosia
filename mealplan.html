@@ -1,117 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balanced Meal Planning | Gnosia Gfit</title>
-    <meta name="description" content="How to build a balanced plate, with a sample one-day meal plan.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Isi piring seimbang | Gnosia Gfit</title>
+    <meta name="description" content="Cara membagi isi piring supaya gizinya seimbang, dengan contoh menu satu hari.">
     <link rel="stylesheet" href="Assets/style.css">
     <style>
-        .meals { margin-top: var(--space-6); }
-        .meal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: var(--space-7); padding: var(--space-5) 0; border-top: 1px solid var(--line); }
-        .meal img { width: 100%; height: 260px; border-radius: var(--radius-card); object-fit: cover; }
-        .meal p { margin-top: var(--space-2); color: var(--muted); }
-        .meal .meal-facts { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-        @media (max-width: 768px) {
-            .meal { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-            .meal img { height: 220px; }
-        }
+        .plate { display: grid; grid-template: 1fr 1fr / 1fr 1fr; width: min(280px, 100%); aspect-ratio: 1; margin-top: var(--space-5); border: 10px solid var(--paper); border-radius: 50%; outline: var(--stroke); font-weight: 700; overflow: hidden; }
+        .plate span { display: grid; place-items: center; }
+        .plate-veg { grid-row: 1 / 3; background: var(--leaf-cover); border-right: var(--stroke); }
+        .plate-pro { background: var(--coral-cover); border-bottom: var(--stroke); }
+        .plate-carb { background: var(--sun); }
+        .meals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
+        .meal img { width: 100%; height: 230px; margin-bottom: var(--space-4); border: var(--stroke); border-radius: var(--radius); object-fit: cover; }
+        .meal h3 span { display: block; color: var(--muted); font-size: var(--text-body); font-weight: 600; }
+        .meal p { margin-top: var(--space-2); }
+        .meal-facts { font-weight: 700; font-variant-numeric: tabular-nums; }
+        @media (max-width: 860px) { .meals { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); } }
     </style>
+    <script>
+        if (!localStorage.getItem("isLoggedIn")) {
+            window.location.href = "loqin.html";
+        }
+    </script>
 </head>
-<script>
-    if (!localStorage.getItem("isLoggedIn")) {
-        window.location.href = "loqin.html";
-    }
-</script>
-<body>
-    <nav class="site-nav" aria-label="Main">
+<body class="book-gfit">
+    <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="nav-menu" id="navMenu">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="gfit.html" class="nav-link" aria-current="page">Gfit</a>
-            <a href="health-store.html" class="nav-link">Health Store</a>
-            <a href="Chat.html" class="nav-link">Chat</a>
-            <div class="nav-guest" hidden>
-                <a href="loqin.html" class="btn btn-outline btn-small">Sign In</a>
-                <a href="register.html" class="btn btn-primary btn-small">Join Now</a>
-            </div>
-            <div class="nav-user" hidden>
-                <span class="nav-greeting">Hello!</span>
-                <button type="button" class="nav-logout btn btn-outline btn-small">Log Out</button>
-                <a href="profile.html" class="nav-profile-btn" title="Profile" aria-label="Profile"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a>
-            </div>
+        <nav class="nav-links" aria-label="Menu utama">
+            <a href="index.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
+            <a href="gfit.html" class="nav-link" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+        </nav>
+        <div class="nav-account nav-guest" hidden>
+            <a href="loqin.html" class="btn btn-small">Masuk</a>
+            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
         </div>
-    </nav>
+        <div class="nav-account nav-user" hidden>
+            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
+        </div>
+    </header>
     <script src="script/nav.js"></script>
 
     <main>
-        <header class="guide-hero">
-            <div class="guide-hero-copy">
-                <h1>Balanced Meal Planning</h1>
-                <p>A balanced nutrition plan that gives steady energy and supports your fitness goals.</p>
-            </div>
-            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop" alt="Bowl with vegetables and grains">
+        <header class="cover">
+            <div class="label"><div class="label-in">
+                <h1>Isi piring seimbang</h1>
+                <p>Makan cukup dan beragam supaya tenagamu stabil sampai malam.</p>
+            </div></div>
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop" alt="Mangkuk berisi sayur dan biji-bijian">
         </header>
 
-        <section class="band split">
-            <div class="split-head">
-                <h2>How to build your portion</h2>
-                <p>Use the plate method to get the nutrients your body needs every day.</p>
+        <section class="section section-side">
+            <div>
+                <h2>Bagi piringmu begini</h2>
+                <div class="plate" role="img" aria-label="Setengah piring sayur, seperempat protein, seperempat karbohidrat">
+                    <span class="plate-veg">Sayur</span><span class="plate-pro">Protein</span><span class="plate-carb">Karbo</span>
+                </div>
             </div>
-            <ul class="rows">
-                <li><h3>Vegetables, ½ plate</h3><p>Choose a variety of colorful vegetables for vitamins, minerals, and dietary fiber.</p></li>
-                <li><h3>Protein, ¼ plate</h3><p>Chicken, fish, eggs, tofu, or tempeh support muscle growth and repair.</p></li>
-                <li><h3>Carbohydrates</h3><p>Brown rice, oats, sweet potatoes, or whole grains give long-lasting energy and keep blood sugar stable.</p></li>
-                <li><h3>Healthy fats</h3><p>Avocados, nuts, seeds, and olive oil support hormone production and overall health.</p></li>
+            <ul class="ruled">
+                <li><h3>Sayur, setengah piring</h3><p>Pilih warna yang beragam untuk vitamin, mineral, dan serat.</p></li>
+                <li><h3>Protein, seperempat piring</h3><p>Ayam, ikan, telur, tahu, atau tempe untuk membangun dan memperbaiki otot.</p></li>
+                <li><h3>Karbohidrat, seperempat piring</h3><p>Nasi merah, oat, ubi, atau gandum utuh memberi tenaga lebih lama.</p></li>
+                <li><h3>Lemak sehat, secukupnya</h3><p>Alpukat, kacang, biji-bijian, dan minyak zaitun.</p></li>
             </ul>
         </section>
 
-        <section class="band band-surface">
-            <h2>Sample 1-day meal plan</h2>
-            <p>A balanced day of three main meals. Add snacks to reach about 2,000 calories.</p>
+        <section class="section section-paper">
+            <h2>Contoh menu satu hari</h2>
+            <p class="section-intro">Totalnya sekitar 1.450 kkal. Tambah camilan kalau kebutuhanmu sekitar 2.000 kkal.</p>
             <div class="meals">
                 <article class="meal">
-                    <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?q=80&w=800&auto=format&fit=crop" alt="Oatmeal with Berries &amp; Almonds" loading="lazy">
-                    <div>
-                        <h3>Breakfast: Oatmeal with Berries &amp; Almonds</h3>
-                        <p>Oatmeal topped with fresh blueberries, sliced almonds, and a sprinkle of cinnamon for a fiber-rich start.</p>
-                        <p class="meal-facts">420 kcal, 15 g protein</p>
-                    </div>
+                    <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?q=80&w=800&auto=format&fit=crop" alt="Oatmeal dengan beri dan almond" loading="lazy">
+                    <h3><span>Sarapan</span> Oatmeal, beri, dan almond</h3>
+                    <p>Oatmeal dengan blueberry segar, irisan almond, dan sedikit kayu manis. Kaya serat untuk memulai hari.</p>
+                    <p class="meal-facts">420 kkal, 15 g protein</p>
                 </article>
                 <article class="meal">
-                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="Grilled Chicken &amp; Sweet Potato Salad" loading="lazy">
-                    <div>
-                        <h3>Lunch: Grilled Chicken &amp; Sweet Potato Salad</h3>
-                        <p>Grilled chicken breast with herbs, steamed sweet potato, and mixed green salad with lemon dressing.</p>
-                        <p class="meal-facts">550 kcal, 35 g protein</p>
-                    </div>
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="Salad ayam panggang dan ubi" loading="lazy">
+                    <h3><span>Makan siang</span> Salad ayam panggang dan ubi</h3>
+                    <p>Dada ayam panggang berbumbu, ubi kukus, dan salad sayur hijau dengan saus lemon.</p>
+                    <p class="meal-facts">550 kkal, 35 g protein</p>
                 </article>
                 <article class="meal">
-                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=800&auto=format&fit=crop" alt="Grilled Salmon with Asparagus" loading="lazy">
-                    <div>
-                        <h3>Dinner: Grilled Salmon with Asparagus</h3>
-                        <p>Grilled salmon with steamed asparagus, roasted vegetables, and a portion of brown rice.</p>
-                        <p class="meal-facts">480 kcal, 28 g protein</p>
-                    </div>
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=800&auto=format&fit=crop" alt="Salmon panggang dengan asparagus" loading="lazy">
+                    <h3><span>Makan malam</span> Salmon panggang dan asparagus</h3>
+                    <p>Salmon panggang dengan asparagus kukus, sayuran panggang, dan satu porsi nasi merah.</p>
+                    <p class="meal-facts">480 kkal, 28 g protein</p>
                 </article>
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
-        <div class="site-footer-row">
-            <a href="index.html" class="logo">Gnosia</a>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="gfit.html">Gfit</a></li>
-                <li><a href="health-store.html">Health Store</a></li>
-                <li><a href="Chat.html">Chat demo</a></li>
-            </ul>
-        </div>
-        <p>Gnosia gives general health information. It does not replace a doctor. &copy; 2026 Gnosia Team</p>
+        <a href="index.html" class="logo">Gnosia</a>
+        <p>Gnosia memberi informasi kesehatan umum dan tidak menggantikan dokter. Keadaan gawat? Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
+        <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
     <script src="script/script.js"></script>

@@ -1,71 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In | Gnosia</title>
-    <meta name="description" content="Sign in to Gnosia.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Masuk | Gnosia</title>
+    <meta name="description" content="Masuk ke akun Gnosia.">
     <link rel="stylesheet" href="Assets/style.css">
 </head>
 <body>
-    <main class="split-screen">
-        <div class="brand-side deep-panel">
+    <main class="auth">
+        <div class="auth-cover">
             <a href="index.html" class="logo">Gnosia</a>
-            <h1>Welcome back</h1>
-            <p>Sign in to analyze your symptoms and open the full Gfit guides.</p>
-            <ul>
-                <li>Describe how you feel in your own words</li>
-                <li>See five possible conditions</li>
-                <li>Save the result as a PDF for your doctor</li>
-            </ul>
+            <div class="label"><div class="label-in">
+                <h1>Buku curhat kesehatanmu</h1>
+                <p>Cerita keluhanmu, lihat lima kemungkinan, simpan hasilnya untuk dibawa ke dokter.</p>
+            </div></div>
         </div>
 
         <div class="auth-side">
             <div class="auth-form">
-                <h2>Sign in</h2>
-                <p>New here? <a href="register.html">Create an account</a></p>
-                <p class="notice" id="redirectAlert" hidden>Please sign in to continue.</p>
+                <h2>Masuk</h2>
+                <p>Baru di sini? <a href="register.html">Buat akun</a></p>
+                <p class="notice" id="redirectAlert" hidden>Masuk dulu untuk melanjutkan. Ceritamu tidak akan hilang.</p>
 
                 <form data-auth="login" onsubmit="handleAuth(event)">
                     <div class="input-box">
-                        <label for="loginEmail">Email address</label>
-                        <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="kamu@contoh.com" required>
                     </div>
                     <div class="input-box">
-                        <label for="loginPassword">Password</label>
+                        <label for="loginPassword">Kata sandi</label>
                         <div class="password-field">
-                            <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Your password" required>
-                            <button type="button" onclick="togglePassword()" id="eyeBtn" aria-label="Show or hide password">Show</button>
+                            <input type="password" id="loginPassword" name="password" autocomplete="current-password" required>
+                            <button type="button" id="eyeBtn" onclick="togglePassword()">Lihat</button>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-wide">Sign in</button>
+                    <button type="submit" class="btn btn-primary btn-wide">Masuk</button>
                 </form>
-
-                <p class="auth-note"><a href="forgot-password.html">Forgot your password?</a></p>
-                <p class="auth-note">Google and Apple sign-in are coming soon.</p>
+                <p class="auth-note"><a href="forgot-password.html">Lupa kata sandi?</a></p>
             </div>
         </div>
     </main>
 
     <script src="script/script.js"></script>
     <script>
-        // Tampilkan alert kalau user di-redirect dari Analyze
-        const redirectTarget = localStorage.getItem("redirectAfterLogin");
-        if (redirectTarget) {
-            document.getElementById("redirectAlert").hidden = false;
-        }
+        // Tampilkan pemberitahuan kalau pengguna datang dari halaman yang butuh akun
+        document.getElementById("redirectAlert").hidden = !localStorage.getItem("redirectAfterLogin");
 
-        // Show/hide password
         function togglePassword() {
             const input = document.getElementById("loginPassword");
-            const btn   = document.getElementById("eyeBtn");
-            if (input.type === "password") {
-                input.type = "text";
-                btn.textContent = "Hide";
-            } else {
-                input.type = "password";
-                btn.textContent = "Show";
-            }
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            document.getElementById("eyeBtn").textContent = show ? "Tutup" : "Lihat";
         }
     </script>
 </body>

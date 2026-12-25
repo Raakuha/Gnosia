@@ -1,149 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>30 Minute Home Workout | Gnosia Gfit</title>
-    <meta name="description" content="A 30-minute home workout in five movements, without equipment.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Olahraga 30 menit di rumah | Gnosia Gfit</title>
+    <meta name="description" content="Olahraga 30 menit di rumah dengan lima gerakan tanpa alat.">
     <link rel="stylesheet" href="Assets/style.css">
     <style>
-        .moves { margin-top: var(--space-6); }
-        .move { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: center; gap: var(--space-6); }
-        .move img { width: 100%; height: 190px; border-radius: var(--radius-card); object-fit: cover; }
-        .move-facts { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-top: var(--space-4); }
-        .move-facts dt { color: var(--muted); font-size: var(--text-small); }
-        .move-facts dd { font-weight: 600; }
-        @media (max-width: 768px) {
-            .moves > li { grid-template-columns: 32px minmax(0, 1fr); }
-            .move { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+        .steps { counter-reset: step; margin-top: var(--space-6); }
+        .steps > li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 300px; align-items: start; gap: var(--space-5); counter-increment: step; padding-block: var(--space-5); }
+        .steps > li::before { content: counter(step); font-family: var(--font-display); font-size: 5rem; line-height: 0.8; }
+        .steps img { width: 100%; height: 190px; border: var(--stroke); border-radius: var(--radius); object-fit: cover; }
+        .steps h3 { font-size: 1.375rem; }
+        .steps p { margin-top: var(--space-2); }
+        .facts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+        .facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .facts dd { padding: var(--space-1) var(--space-3); border: var(--stroke); border-radius: 4px; background: var(--paper); font-weight: 700; font-size: var(--text-small); }
+        .facts div:first-child dd { background: var(--cover); }
+        @media (max-width: 760px) {
+            .steps > li { grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-3); }
+            .steps > li::before { font-size: 3.5rem; }
+            .steps img { grid-column: 1 / -1; grid-row: 1; height: 200px; }
         }
     </style>
+    <script>
+        if (!localStorage.getItem("isLoggedIn")) {
+            window.location.href = "loqin.html";
+        }
+    </script>
 </head>
-<script>
-    if (!localStorage.getItem("isLoggedIn")) {
-        window.location.href = "loqin.html";
-    }
-</script>
-<body>
-    <nav class="site-nav" aria-label="Main">
+<body class="book-gfit">
+    <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="nav-menu" id="navMenu">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="gfit.html" class="nav-link" aria-current="page">Gfit</a>
-            <a href="health-store.html" class="nav-link">Health Store</a>
-            <a href="Chat.html" class="nav-link">Chat</a>
-            <div class="nav-guest" hidden>
-                <a href="loqin.html" class="btn btn-outline btn-small">Sign In</a>
-                <a href="register.html" class="btn btn-primary btn-small">Join Now</a>
-            </div>
-            <div class="nav-user" hidden>
-                <span class="nav-greeting">Hello!</span>
-                <button type="button" class="nav-logout btn btn-outline btn-small">Log Out</button>
-                <a href="profile.html" class="nav-profile-btn" title="Profile" aria-label="Profile"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a>
-            </div>
+        <nav class="nav-links" aria-label="Menu utama">
+            <a href="index.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
+            <a href="gfit.html" class="nav-link" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+        </nav>
+        <div class="nav-account nav-guest" hidden>
+            <a href="loqin.html" class="btn btn-small">Masuk</a>
+            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
         </div>
-    </nav>
+        <div class="nav-account nav-user" hidden>
+            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
+        </div>
+    </header>
     <script src="script/nav.js"></script>
 
     <main>
-        <header class="guide-hero">
-            <div class="guide-hero-copy">
-                <h1>30 Minute Home Workout</h1>
-                <p>Five movements that burn calories and strengthen your core, with no expensive equipment.</p>
-            </div>
-            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop" alt="Person training at home">
+        <header class="cover">
+            <div class="label"><div class="label-in">
+                <h1>Olahraga 30 menit di rumah</h1>
+                <p>Lima gerakan untuk membakar kalori dan menguatkan otot inti, tanpa alat mahal.</p>
+            </div></div>
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop" alt="Orang berlatih di rumah">
         </header>
 
-        <section class="band split">
-            <h2>What you need</h2>
-            <ul class="rows">
-                <li><h3>2x2 meter space</h3><p>Enough space to move freely without obstruction.</p></li>
-                <li><h3>Drinking bottle</h3><p>Staying hydrated keeps your performance up during training.</p></li>
-                <li><h3>Yoga mat</h3><p>Optional, for joint comfort when performing floor exercises.</p></li>
+        <section class="section section-side">
+            <div>
+                <h2>Siapkan dulu</h2>
+            </div>
+            <ul class="ruled">
+                <li><h3>Ruang 2 x 2 meter</h3><p>Cukup untuk bergerak bebas tanpa menabrak barang.</p></li>
+                <li><h3>Botol minum</h3><p>Minum yang cukup menjaga tenagamu selama latihan.</p></li>
+                <li><h3>Matras</h3><p>Tidak wajib, tapi membuat sendi lebih nyaman saat gerakan di lantai.</p></li>
             </ul>
         </section>
 
-        <section class="band band-surface">
-            <h2>Exercise sequence</h2>
-            <p>Follow these 5 basic movements with complete control. Total duration: 30 minutes.</p>
-            <ol class="rows rows-numbered moves">
+        <section class="section section-paper">
+            <h2>Urutan gerakan</h2>
+            <p class="section-intro">Kerjakan pelan dan terkontrol. Totalnya sekitar 30 menit, termasuk istirahat antarset.</p>
+            <ol class="ruled steps">
                 <li>
-                    <div class="move">
-                        <img src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?q=80&w=800&auto=format&fit=crop" alt="Jumping Jacks" loading="lazy">
-                        <div>
-                            <h3>Jumping Jacks</h3>
-                            <p>Start with light cardio to increase your heart rate and blood circulation throughout your body. Make sure your hands are touching above your head.</p>
-                            <dl class="move-facts"><div><dt>Focus</dt><dd>Warm-up</dd></div><div><dt>Duration</dt><dd>3 Minutes</dd></div><div><dt>Intensity</dt><dd>Low</dd></div></dl>
-                        </div>
+                    <div>
+                        <h3>Jumping jack</h3>
+                        <p>Mulai dengan kardio ringan supaya jantung dan aliran darah siap. Pastikan kedua tangan bertemu di atas kepala.</p>
+                        <dl class="facts"><div><dt>Durasi</dt><dd>3 menit</dd></div><div><dt>Fokus</dt><dd>Pemanasan</dd></div><div><dt>Intensitas</dt><dd>Ringan</dd></div></dl>
                     </div>
+                    <img src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?q=80&w=800&auto=format&fit=crop" alt="Gerakan jumping jack" loading="lazy">
                 </li>
                 <li>
-                    <div class="move">
-                        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=800&auto=format&fit=crop" alt="Squats" loading="lazy">
-                        <div>
-                            <h3>Bodyweight Squats</h3>
-                            <p>Strengthen your thigh and glute muscles. Keep your back straight and make sure your knees don't go past your toes as you lower.</p>
-                            <dl class="move-facts"><div><dt>Focus</dt><dd>Leg strength</dd></div><div><dt>Repetition</dt><dd>3 Sets x 15</dd></div><div><dt>Intensity</dt><dd>Medium</dd></div></dl>
-                        </div>
+                    <div>
+                        <h3>Squat</h3>
+                        <p>Melatih paha dan bokong. Jaga punggung tetap lurus dan lutut tidak melewati ujung kaki saat turun.</p>
+                        <dl class="facts"><div><dt>Repetisi</dt><dd>3 set x 15</dd></div><div><dt>Fokus</dt><dd>Kaki</dd></div><div><dt>Intensitas</dt><dd>Sedang</dd></div></dl>
                     </div>
+                    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=800&auto=format&fit=crop" alt="Gerakan squat" loading="lazy">
                 </li>
                 <li>
-                    <div class="move">
-                        <img src="https://images.unsplash.com/photo-1598971861713-54ad16a7e72e?q=80&w=800&auto=format&fit=crop" alt="Push Ups" loading="lazy">
-                        <div>
-                            <h3>Standard Push-Ups</h3>
-                            <p>Focus on your chest, shoulders, and triceps. If this is too difficult, you can place your knees on the floor as a modification.</p>
-                            <dl class="move-facts"><div><dt>Focus</dt><dd>Upper body</dd></div><div><dt>Repetition</dt><dd>3 Sets x 12</dd></div><div><dt>Intensity</dt><dd>High</dd></div></dl>
-                        </div>
+                    <div>
+                        <h3>Push-up</h3>
+                        <p>Melatih dada, bahu, dan lengan belakang. Kalau terlalu berat, tumpukan lutut di lantai.</p>
+                        <dl class="facts"><div><dt>Repetisi</dt><dd>3 set x 12</dd></div><div><dt>Fokus</dt><dd>Badan atas</dd></div><div><dt>Intensitas</dt><dd>Berat</dd></div></dl>
                     </div>
+                    <img src="https://images.unsplash.com/photo-1598971861713-54ad16a7e72e?q=80&w=800&auto=format&fit=crop" alt="Gerakan push-up" loading="lazy">
                 </li>
                 <li>
-                    <div class="move">
-                        <img src="https://images.unsplash.com/photo-1566241142559-40e1dab266c6?q=80&w=800&auto=format&fit=crop" alt="Plank" loading="lazy">
-                        <div>
-                            <h3>Forearm Plank</h3>
-                            <p>Hold this position to build core stability. Be careful not to drop or raise your hips too high.</p>
-                            <dl class="move-facts"><div><dt>Focus</dt><dd>Core muscles</dd></div><div><dt>Duration</dt><dd>1 Minute</dd></div><div><dt>Intensity</dt><dd>Medium</dd></div></dl>
-                        </div>
+                    <div>
+                        <h3>Plank</h3>
+                        <p>Tahan posisi ini untuk menguatkan otot inti. Pinggul jangan turun, jangan juga terlalu naik.</p>
+                        <dl class="facts"><div><dt>Durasi</dt><dd>1 menit</dd></div><div><dt>Fokus</dt><dd>Otot inti</dd></div><div><dt>Intensitas</dt><dd>Sedang</dd></div></dl>
                     </div>
+                    <img src="https://images.unsplash.com/photo-1566241142559-40e1dab266c6?q=80&w=800&auto=format&fit=crop" alt="Posisi plank" loading="lazy">
                 </li>
                 <li>
-                    <div class="move">
-                        <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?q=80&w=800&auto=format&fit=crop" alt="Stretch" loading="lazy">
-                        <div>
-                            <h3>Full Body Stretch</h3>
-                            <p>Finish with static stretching to aid muscle recovery and prevent injury after an intense workout.</p>
-                            <dl class="move-facts"><div><dt>Focus</dt><dd>Cool-down</dd></div><div><dt>Duration</dt><dd>5 Minutes</dd></div><div><dt>Intensity</dt><dd>Low</dd></div></dl>
-                        </div>
+                    <div>
+                        <h3>Peregangan</h3>
+                        <p>Tutup dengan peregangan diam supaya otot cepat pulih setelah latihan.</p>
+                        <dl class="facts"><div><dt>Durasi</dt><dd>5 menit</dd></div><div><dt>Fokus</dt><dd>Pendinginan</dd></div><div><dt>Intensitas</dt><dd>Ringan</dd></div></dl>
                     </div>
+                    <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?q=80&w=800&auto=format&fit=crop" alt="Peregangan seluruh badan" loading="lazy">
                 </li>
             </ol>
         </section>
 
-        <section class="band band-tint split">
-            <h2>Small details that matter</h2>
-            <ul class="rows">
-                <li><h3>Breathe correctly</h3><p>Exhale during the hardest part of the movement.</p></li>
-                <li><h3>Quality over quantity</h3><p>It's better to do 5 perfect squats than 15 messy ones.</p></li>
-                <li><h3>Mind-muscle focus</h3><p>Feel the muscles working for better muscle fiber activation.</p></li>
+        <section class="section section-side">
+            <div>
+                <h2>Biar hasilnya terasa</h2>
+            </div>
+            <ul class="ruled">
+                <li><h3>Atur napas</h3><p>Buang napas di bagian gerakan yang paling berat.</p></li>
+                <li><h3>Benar dulu, baru banyak</h3><p>Lima squat yang benar lebih baik daripada 15 yang asal.</p></li>
+                <li><h3>Rasakan ototnya</h3><p>Perhatikan otot yang sedang bekerja supaya gerakannya tidak lari ke bagian lain.</p></li>
             </ul>
         </section>
+
     </main>
 
     <footer class="site-footer">
-        <div class="site-footer-row">
-            <a href="index.html" class="logo">Gnosia</a>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="gfit.html">Gfit</a></li>
-                <li><a href="health-store.html">Health Store</a></li>
-                <li><a href="Chat.html">Chat demo</a></li>
-            </ul>
-        </div>
-        <p>Gnosia gives general health information. It does not replace a doctor. &copy; 2026 Gnosia Team</p>
+        <a href="index.html" class="logo">Gnosia</a>
+        <p>Gnosia memberi informasi kesehatan umum dan tidak menggantikan dokter. Keadaan gawat? Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
+        <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
     <script src="script/script.js"></script>

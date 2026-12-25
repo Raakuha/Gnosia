@@ -1,172 +1,186 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mindfulness &amp; Meditation | Gnosia Gfit</title>
-    <meta name="description" content="A guided 10-minute meditation with a timer for each phase.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Meditasi 10 menit | Gnosia Gfit</title>
+    <meta name="description" content="Meditasi 10 menit untuk pemula dengan timer di tiap tahap.">
     <link rel="stylesheet" href="Assets/style.css">
     <style>
-        .steps { margin-top: var(--space-6); }
-        .step { display: grid; grid-template-columns: minmax(0, 1fr) 240px; align-items: center; gap: var(--space-6); }
-        .step img { width: 100%; height: 160px; border-radius: var(--radius-card); object-fit: cover; }
-        .step .step-time { margin-top: 0; color: var(--brand); font-weight: 600; }
-        .timer { display: flex; flex-direction: column; align-items: center; text-align: center; }
-        .timer-phases { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-5); }
-        .phase-chip { padding: var(--space-1) var(--space-3); border-radius: var(--radius-control); color: var(--muted); font-size: var(--text-small); font-weight: 600; }
-        .phase-chip.active { background: var(--brand); color: var(--on-brand); }
-        .timer-ring { position: relative; margin: var(--space-6) 0 var(--space-5); }
-        .timer-ring svg { display: block; transform: rotate(-90deg); }
-        .ring-bg, .ring-progress { fill: none; stroke: var(--line); stroke-width: 10; }
-        .ring-progress { stroke: var(--brand); stroke-linecap: round; }
-        .timer-display { position: absolute; inset: 0; display: grid; place-content: center; color: var(--muted); }
-        .timer-digits { color: var(--ink); font-family: var(--font-display); font-size: var(--text-hero); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
-        .timer-phase { font-weight: 600; }
-        .timer-desc { min-height: 5em; max-width: 44ch; color: var(--muted); }
-        .timer-controls { display: flex; gap: var(--space-3); }
-        @media (max-width: 768px) {
-            .steps > li { grid-template-columns: 32px minmax(0, 1fr); }
-            .step { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+        .steps { counter-reset: step; margin-top: var(--space-6); }
+        .steps > li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 300px; align-items: start; gap: var(--space-5); counter-increment: step; padding-block: var(--space-5); }
+        .steps > li::before { content: counter(step); font-family: var(--font-display); font-size: 5rem; line-height: 0.8; }
+        .steps img { width: 100%; height: 190px; border: var(--stroke); border-radius: var(--radius); object-fit: cover; }
+        .steps h3 { font-size: 1.375rem; }
+        .steps p { margin-top: var(--space-2); }
+        .facts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+        .facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .facts dd { padding: var(--space-1) var(--space-3); border: var(--stroke); border-radius: 4px; background: var(--paper); font-weight: 700; font-size: var(--text-small); }
+        .facts div:first-child dd { background: var(--cover); }
+        @media (max-width: 760px) {
+            .steps > li { grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-3); }
+            .steps > li::before { font-size: 3.5rem; }
+            .steps img { grid-column: 1 / -1; grid-row: 1; height: 200px; }
+        }
+        .timer { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; gap: var(--space-8); }
+        .timer-face { position: relative; }
+        .timer-face svg { width: 100%; transform: rotate(-90deg); }
+        .ring-edge { fill: var(--leaf-soft); stroke: var(--ink); stroke-width: 2; }
+        .ring-inner { fill: var(--paper); }
+        .ring-progress { fill: none; stroke: var(--cover); stroke-width: 12; }
+        .timer-display { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-weight: 700; }
+        .timer-digits { font-family: var(--font-display); font-size: 5.5rem; font-variant-numeric: tabular-nums; line-height: 0.9; }
+        .timer-phases { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0 var(--space-4); }
+        .phase-chip { padding: var(--space-1) var(--space-3); border: var(--stroke); border-radius: 4px; font-size: var(--text-small); font-weight: 700; }
+        .phase-chip.active { background: var(--cover); }
+        .timer-phase { font-weight: 700; }
+        .timer-desc { min-height: 4.8em; }
+        .timer-controls { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+        @media (max-width: 860px) {
+            .timer { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+            .timer-face { width: min(300px, 100%); margin-inline: auto; }
         }
     </style>
+    <script>
+        if (!localStorage.getItem("isLoggedIn")) {
+            window.location.href = "loqin.html";
+        }
+    </script>
 </head>
-<script>
-    if (!localStorage.getItem("isLoggedIn")) {
-        window.location.href = "loqin.html";
-    }
-</script>
-<body>
-    <nav class="site-nav" aria-label="Main">
+<body class="book-gfit">
+    <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="nav-menu" id="navMenu">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="gfit.html" class="nav-link" aria-current="page">Gfit</a>
-            <a href="health-store.html" class="nav-link">Health Store</a>
-            <a href="Chat.html" class="nav-link">Chat</a>
-            <div class="nav-guest" hidden>
-                <a href="loqin.html" class="btn btn-outline btn-small">Sign In</a>
-                <a href="register.html" class="btn btn-primary btn-small">Join Now</a>
-            </div>
-            <div class="nav-user" hidden>
-                <span class="nav-greeting">Hello!</span>
-                <button type="button" class="nav-logout btn btn-outline btn-small">Log Out</button>
-                <a href="profile.html" class="nav-profile-btn" title="Profile" aria-label="Profile"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a>
-            </div>
+        <nav class="nav-links" aria-label="Menu utama">
+            <a href="index.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
+            <a href="gfit.html" class="nav-link" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+        </nav>
+        <div class="nav-account nav-guest" hidden>
+            <a href="loqin.html" class="btn btn-small">Masuk</a>
+            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
         </div>
-    </nav>
+        <div class="nav-account nav-user" hidden>
+            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
+        </div>
+    </header>
     <script src="script/nav.js"></script>
 
     <main>
-        <header class="guide-hero">
-            <div class="guide-hero-copy">
-                <h1>10 minutes to clear your mind</h1>
-                <p>Simple techniques to calm your mind, reduce stress, and improve focus.</p>
-            </div>
-            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1200&auto=format&fit=crop" alt="Meditation by the lake at sunset">
+        <header class="cover">
+            <div class="label"><div class="label-in">
+                <h1>Meditasi 10 menit</h1>
+                <p>Cara sederhana menenangkan pikiran dan mengembalikan fokus.</p>
+            </div></div>
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1200&auto=format&fit=crop" alt="Meditasi di tepi danau saat matahari terbenam">
         </header>
 
-        <section class="band split">
-            <h2>Prepare your space and mind</h2>
-            <ul class="rows">
-                <li><h3>Choose a quiet space</h3><p>Find a calm, comfortable place where you can sit without interruptions for 10 minutes.</p></li>
-                <li><h3>Sit comfortably</h3><p>Use a cushion, meditation mat, or chair. Keep your back supported and upright.</p></li>
-                <li><h3>Silence your phone</h3><p>Turn off notifications and activate "Do Not Disturb" mode.</p></li>
+        <section class="section section-paper timer">
+            <div class="timer-face">
+                <svg viewBox="0 0 220 220" aria-hidden="true">
+                    <circle class="ring-edge" cx="110" cy="110" r="107"/>
+                    <circle class="ring-progress" id="timerRing" cx="110" cy="110" r="100"/>
+                    <circle class="ring-edge ring-inner" cx="110" cy="110" r="93"/>
+                </svg>
+                <div class="timer-display">
+                    <div class="timer-digits" id="timerDisplay">02:00</div>
+                    <div id="timerLabel">Posisi duduk</div>
+                </div>
+            </div>
+            <div>
+                <h2>Mulai sekarang</h2>
+                <p class="section-intro">Tahapnya berganti sendiri. Kamu tinggal ikut.</p>
+                <div class="timer-phases">
+                    <span class="phase-chip active" id="chip-0">Posisi</span>
+                    <span class="phase-chip" id="chip-1">Napas</span>
+                    <span class="phase-chip" id="chip-2">Fokus</span>
+                    <span class="phase-chip" id="chip-3">Penutup</span>
+                </div>
+                <p class="timer-phase" id="timerPhase">Tahap 1 dari 4</p>
+                <p class="timer-desc" id="timerDesc"></p>
+                <div class="timer-controls">
+                    <button type="button" class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()">Mulai</button>
+                    <button type="button" class="btn" id="timerResetBtn" onclick="resetTimer()">Ulang dari awal</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-side">
+            <div>
+                <h2>Siapkan tempatnya</h2>
+            </div>
+            <ul class="ruled">
+                <li><h3>Cari tempat tenang</h3><p>Pilih tempat yang nyaman dan tidak akan diganggu selama 10 menit.</p></li>
+                <li><h3>Duduk nyaman</h3><p>Pakai bantal, matras, atau kursi. Yang penting punggung tegak.</p></li>
+                <li><h3>Senyapkan HP</h3><p>Matikan notifikasi atau nyalakan mode Jangan Ganggu.</p></li>
             </ul>
         </section>
 
-        <section class="band band-surface">
-            <h2>The guide, step by step</h2>
-            <p>Four phases, 10 minutes, for beginners.</p>
-            <ol class="rows rows-numbered steps">
+        <section class="section section-paper">
+            <h2>Empat tahapnya</h2>
+            <ol class="ruled steps">
                 <li>
-                    <div class="step">
-                        <div><h3>Posture setup</h3><p class="step-time">2 minutes</p><p>Sit with your back straight and shoulders relaxed. Imagine a gentle string lifting the top of your head upward. Rest your hands on your lap or knees.</p></div>
-                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop" alt="Sitting posture" loading="lazy">
+                    <div>
+                        <h3>Atur posisi duduk</h3>
+                        <p>Duduk dengan punggung lurus dan bahu santai. Bayangkan ada tali halus yang menarik puncak kepalamu ke atas. Letakkan tangan di paha atau lutut.</p>
+                        <dl class="facts"><div><dt>Durasi</dt><dd>2 menit</dd></div></dl>
                     </div>
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop" alt="Posisi duduk meditasi" loading="lazy">
                 </li>
                 <li>
-                    <div class="step">
-                        <div><h3>Mindful breathing</h3><p class="step-time">3 minutes</p><p>Inhale slowly through your nose and exhale gently through your mouth. Do not try to control your breath, just observe its natural rhythm.</p></div>
-                        <img src="https://images.unsplash.com/photo-1530908295418-a12e326966ba?q=80&w=600&auto=format&fit=crop" alt="Water ripples" loading="lazy">
+                    <div>
+                        <h3>Sadari napas</h3>
+                        <p>Tarik napas pelan lewat hidung, lalu embuskan lewat mulut. Tidak perlu diatur, cukup amati iramanya.</p>
+                        <dl class="facts"><div><dt>Durasi</dt><dd>3 menit</dd></div></dl>
                     </div>
+                    <img src="https://images.unsplash.com/photo-1530908295418-a12e326966ba?q=80&w=600&auto=format&fit=crop" alt="Riak air" loading="lazy">
                 </li>
                 <li>
-                    <div class="step">
-                        <div><h3>Focus and acceptance</h3><p class="step-time">4 minutes</p><p>If your mind begins to wander, gently acknowledge the thought and return your attention to your breath.</p></div>
-                        <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?q=80&w=600&auto=format&fit=crop" alt="Soft light" loading="lazy">
+                    <div>
+                        <h3>Fokus dan terima</h3>
+                        <p>Kalau pikiran melayang, sadari saja, lalu kembalikan perhatian ke napas.</p>
+                        <dl class="facts"><div><dt>Durasi</dt><dd>4 menit</dd></div></dl>
                     </div>
+                    <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?q=80&w=600&auto=format&fit=crop" alt="Cahaya lembut" loading="lazy">
                 </li>
                 <li>
-                    <div class="step">
-                        <div><h3>Closing reflection</h3><p class="step-time">1 minute</p><p>Bring your awareness back to your surroundings. Gently move your fingers and toes, then open your eyes slowly.</p></div>
-                        <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=600&auto=format&fit=crop" alt="Sunlight through leaves" loading="lazy">
+                    <div>
+                        <h3>Tutup pelan-pelan</h3>
+                        <p>Kembalikan perhatian ke sekitarmu. Gerakkan jari tangan dan kaki, lalu buka mata perlahan.</p>
+                        <dl class="facts"><div><dt>Durasi</dt><dd>1 menit</dd></div></dl>
                     </div>
+                    <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=600&auto=format&fit=crop" alt="Sinar matahari di sela daun" loading="lazy">
                 </li>
             </ol>
         </section>
 
-        <section class="band timer">
-            <h2>Start your session</h2>
-            <p>Each phase switches automatically.</p>
-            <div class="timer-phases">
-                <span class="phase-chip active" id="chip-0">Posture</span>
-                <span class="phase-chip" id="chip-1">Breathing</span>
-                <span class="phase-chip" id="chip-2">Focus</span>
-                <span class="phase-chip" id="chip-3">Closing</span>
+        <section class="section section-side">
+            <div>
+                <h2>Kalau rutin dilakukan</h2>
             </div>
-            <div class="timer-ring">
-                <svg width="240" height="240" viewBox="0 0 220 220" aria-hidden="true">
-                    <circle class="ring-bg" cx="110" cy="110" r="100"/>
-                    <circle class="ring-progress" id="timerRing" cx="110" cy="110" r="100"/>
-                </svg>
-                <div class="timer-display">
-                    <div class="timer-digits" id="timerDisplay">02:00</div>
-                    <div id="timerLabel">Posture Setup</div>
-                </div>
-            </div>
-            <p class="timer-phase" id="timerPhase">Phase 1 of 4</p>
-            <p class="timer-desc" id="timerDesc"></p>
-            <div class="timer-controls">
-                <button class="btn btn-outline" id="timerResetBtn" onclick="resetTimer()">Reset</button>
-                <button class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()">Start Session</button>
-            </div>
-        </section>
-
-        <section class="band band-tint split">
-            <h2>What regular practice can do</h2>
-            <ul class="rows">
-                <li><h3>Less chronic stress</h3><p>Helps your body return to a calm, balanced state.</p></li>
-                <li><h3>Sharper focus</h3><p>Supports attention and concentration in daily activities and work.</p></li>
-                <li><h3>Better sleep</h3><p>Makes it easier to fall asleep and rest deeply.</p></li>
-                <li><h3>Steadier emotions</h3><p>Builds self-awareness and empathy in social interactions.</p></li>
+            <ul class="ruled">
+                <li><h3>Stres lebih ringan</h3><p>Membantu tubuh kembali tenang setelah hari yang padat.</p></li>
+                <li><h3>Lebih mudah fokus</h3><p>Melatih perhatian untuk belajar dan bekerja.</p></li>
+                <li><h3>Tidur lebih nyenyak</h3><p>Membantu pikiran melambat sebelum tidur.</p></li>
             </ul>
         </section>
+
     </main>
 
     <footer class="site-footer">
-        <div class="site-footer-row">
-            <a href="index.html" class="logo">Gnosia</a>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="gfit.html">Gfit</a></li>
-                <li><a href="health-store.html">Health Store</a></li>
-                <li><a href="Chat.html">Chat demo</a></li>
-            </ul>
-        </div>
-        <p>Gnosia gives general health information. It does not replace a doctor. &copy; 2026 Gnosia Team</p>
+        <a href="index.html" class="logo">Gnosia</a>
+        <p>Gnosia memberi informasi kesehatan umum dan tidak menggantikan dokter. Keadaan gawat? Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
+        <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
     <script src="script/script.js"></script>
     <script>
-        /* ── Timer Logic ── */
+        /* ── Timer ── */
         const PHASES = [
-            { label: 'Posture Setup',     duration: 120, desc: 'Sit comfortably, back straight, shoulders relaxed. Imagine a gentle string lifting the top of your head.' },
-            { label: 'Mindful Breathing', duration: 180, desc: 'Focus on your breathing. Inhale slowly through your nose, exhale gently. Simply observe its natural rhythm.' },
-            { label: 'Focus & Acceptance', duration: 240, desc: 'When your mind wanders, gently acknowledge and return focus to your breath. This is the core of mindfulness.' },
-            { label: 'Closing Reflection', duration: 60,  desc: 'Gradually return awareness to your surroundings. Move fingers and toes, then slowly open your eyes.' }
+            { label: 'Posisi duduk', duration: 120, desc: 'Duduk nyaman, punggung lurus, bahu santai. Bayangkan ada tali halus yang menarik puncak kepalamu ke atas.' },
+            { label: 'Napas', duration: 180, desc: 'Tarik napas pelan lewat hidung, lalu embuskan. Cukup amati iramanya.' },
+            { label: 'Fokus', duration: 240, desc: 'Kalau pikiran melayang, sadari saja, lalu kembalikan perhatian ke napas.' },
+            { label: 'Penutup', duration: 60, desc: 'Kembalikan perhatian ke sekitarmu. Gerakkan jari tangan dan kaki, lalu buka mata perlahan.' }
         ];
 
         const CIRCUMFERENCE = 2 * Math.PI * 100; // ~628
@@ -200,7 +214,7 @@
             const p = PHASES[phaseIndex];
             dispEl.textContent = formatTime(timeLeft);
             labelEl.textContent = p.label;
-            phaseEl.textContent = 'Phase ' + (phaseIndex + 1) + ' of ' + PHASES.length;
+            phaseEl.textContent = 'Tahap ' + (phaseIndex + 1) + ' dari ' + PHASES.length;
             descEl.textContent  = p.desc;
             updateRing();
             // chips
@@ -213,10 +227,10 @@
             if (timerRunning) {
                 clearInterval(timerInterval);
                 timerRunning = false;
-                startBtn.textContent = 'Resume';
+                startBtn.textContent = 'Lanjutkan';
             } else {
                 timerRunning = true;
-                startBtn.textContent = 'Pause';
+                startBtn.textContent = 'Jeda';
                 timerInterval = setInterval(() => {
                     if (timeLeft > 0) {
                         timeLeft--;
@@ -226,11 +240,12 @@
                         if (phaseIndex >= PHASES.length) {
                             clearInterval(timerInterval);
                             timerRunning = false;
-                            startBtn.textContent = 'Completed';
-                                            dispEl.textContent = 'Done';
-                            labelEl.textContent = 'Session Complete';
-                            phaseEl.textContent = 'Great job!';
-                            descEl.textContent  = 'You have completed your 10-minute meditation. Take a moment to notice how you feel.';
+                            startBtn.textContent = 'Selesai';
+                            startBtn.disabled = true;
+                            dispEl.textContent = '00:00';
+                            labelEl.textContent = 'Selesai';
+                            phaseEl.textContent = 'Bagus!';
+                            descEl.textContent  = 'Meditasi 10 menitmu selesai. Diam sebentar dan rasakan bedanya.';
                             ringEl.style.strokeDashoffset = 0;
                             return;
                         }
@@ -246,7 +261,8 @@
             timerRunning = false;
             phaseIndex   = 0;
             timeLeft     = PHASES[0].duration;
-            startBtn.textContent = 'Start Session';
+            startBtn.textContent = 'Mulai';
+            startBtn.disabled = false;
             ringEl.style.strokeDashoffset = CIRCUMFERENCE;
             updateUI();
         }
