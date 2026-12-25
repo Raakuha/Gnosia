@@ -69,8 +69,8 @@ function injectSymptomModal() {
       </div>
       <div class="picker-grid" id="symptomGrid"></div>
       <div class="picker-foot dialog-actions">
-        <button type="button" class="btn" onclick="clearSymptoms()">Kosongkan</button>
-        <button type="button" class="btn btn-primary" onclick="applySymptoms()">Masukkan ke cerita</button>
+        <button type="button" class="act" onclick="clearSymptoms()">Kosongkan</button>
+        <button type="button" class="act act-main" onclick="applySymptoms()">Masukkan ke cerita</button>
       </div>
     </dialog>
   `);
@@ -140,6 +140,9 @@ function applySymptoms() {
 // KOTAK CERITA
 // ─────────────────────────────────────────────
 function initStoryBox() {
+  const date = document.getElementById('sceneDate');
+  date.textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+  date.hidden = false;
   const box = document.getElementById('mainSearch');
   const fitHeight = () => {
     box.style.height = 'auto';
@@ -173,19 +176,6 @@ const DISCLAIMER = 'Ini perkiraan AI, bukan diagnosis dokter. Periksakan diri ke
 // Hasil terakhir, dipakai saat menyimpan PDF
 let _lastResult = null;
 
-// Gambar buku dari Uiverse.io, vinodjangid07/tall-termite-75 (MIT)
-const READING_BOOK = `
-  <div class="reading-book" aria-hidden="true">
-    <svg width="126" height="75" viewBox="0 0 126 75" fill="#fdfdff" stroke="currentColor" stroke-width="5">
-      <rect x="2.5" y="2.5" width="121" height="70" rx="7.5"/><path d="M63.5 0v75"/>
-      <path stroke-width="4" stroke-linecap="round" d="M25 20h25M101 20H76M16 30h34M110 30H76"/>
-    </svg>
-    <svg width="65" height="75" class="reading-page" viewBox="0 0 65 75" fill="#fff1bf" stroke="currentColor" stroke-width="5">
-      <path d="M2.5 2.5H55a7.5 7.5 0 0 1 7.5 7.5v55a7.5 7.5 0 0 1-7.5 7.5H2.5z"/>
-      <path stroke-width="4" stroke-linecap="round" d="M40 20H15M49 30H15"/>
-    </svg>
-  </div>`;
-
 async function fetchPredictions(text) {
   const response = await fetch(`${API_URL}/predict-text`, {
     method: 'POST',
@@ -213,7 +203,7 @@ async function handleSearch() {
   const button = document.getElementById('analyzeBtn');
   button.disabled = true;
   button.textContent = 'Sebentar...';
-  area.innerHTML = `<div class="reading">${READING_BOOK}<h2 tabindex="-1">Membaca ceritamu</h2></div>`;
+  area.innerHTML = `<div class="reading"><h2 tabindex="-1">Membaca ceritamu</h2><div class="reading-bar"></div></div>`;
   showResultArea(area);
 
   try {
@@ -244,7 +234,7 @@ function renderNeedMoreDetail(area, message) {
   area.innerHTML = `
     <h2 tabindex="-1">Ceritakan sedikit lagi</h2>
     <p class="result-lead">${escapeHtml(message)}</p>
-    <div class="result-actions"><button type="button" class="btn btn-primary" onclick="editStory()">Tambah cerita</button></div>`;
+    <div class="result-actions"><button type="button" class="act act-main" onclick="editStory()">Tambah cerita</button></div>`;
 }
 
 function editStory() {
@@ -273,23 +263,32 @@ function renderResult(area, text, data) {
           <span class="result-name">${escapeHtml(displayName(p))}</span>
           <span class="result-value">${formatPercent(p.confidence)}</span>
           <svg width="24" height="24" class="result-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-          <span class="result-bar" aria-hidden="true"><span style="width: ${Math.min(Number(p.confidence), 100)}%"></span></span>
+          <span class="result-bar" aria-hidden="true" style="--v: ${Math.min(Number(p.confidence), 100)}%"></span>
         </button>
       </h3>
-      <div class="result-detail" id="condition-${i}" hidden></div>
+      <div class="result-detail cut" id="condition-${i}" hidden></div>
     </li>`).join('');
 
   area.innerHTML = `
+    <p class="ghost" aria-hidden="true">Status</p>
     <h2 tabindex="-1">Lima kemungkinan dari ceritamu</h2>
-    <p class="result-lead">${escapeHtml(data.disclaimer || DISCLAIMER)}</p>
-    ${data.low_confidence ? `<p class="notice">${escapeHtml(data.message)}</p>` : ''}
+    <div class="reply">
+      <div class="reply-face" role="img" aria-label="Nara"></div>
+      <div class="reply-text cut"><i></i>
+        <p>${escapeHtml(data.disclaimer || DISCLAIMER)}</p>
+        ${data.low_confidence ? `<p class="notice">${escapeHtml(data.message)}</p>` : ''}
+      </div>
+    </div>
+    <div class="result-grid">
     <ol class="result-list">${items}</ol>
+    <div class="result-side">
     <div class="result-actions">
-      <button type="button" class="btn btn-primary" onclick="saveResultAsPDF()">Simpan PDF</button>
-      <button type="button" class="btn" onclick="editStory()">Ubah cerita</button>
+      <button type="button" class="act act-main" onclick="saveResultAsPDF()">Simpan PDF</button>
+      <button type="button" class="act" onclick="editStory()">Ubah cerita</button>
     </div>
     <p class="story-error" id="pdfError" role="alert"></p>
-    <p class="result-how">Persen menunjukkan seberapa cocok ceritamu dengan tiap penyakit menurut model. Sisanya terbagi ke penyakit lain.</p>`;
+    <p class="result-how">Persen menunjukkan seberapa cocok ceritamu dengan tiap penyakit menurut model. Sisanya terbagi ke penyakit lain.</p>
+    </div></div>`;
   toggleCondition(0);
 }
 
@@ -334,8 +333,11 @@ function renderSources(rec) {
 async function toggleCondition(i) {
   const panel = document.getElementById(`condition-${i}`);
   const button = document.querySelector(`[aria-controls="condition-${i}"]`);
+  // Di layar lebar penjelasan tampil di samping daftar, jadi selalu ada satu yang terbuka
+  if (!panel.hidden && window.matchMedia('(min-width: 961px)').matches) return;
+  document.querySelectorAll('.result-detail').forEach(other => { if (other !== panel) other.hidden = true; });
   panel.hidden = !panel.hidden;
-  button.setAttribute('aria-expanded', !panel.hidden);
+  document.querySelectorAll('.result-toggle').forEach(other => other.setAttribute('aria-expanded', other === button && !panel.hidden));
   if (panel.hidden || panel.dataset.loaded) return;
 
   panel.innerHTML = '<p>Memuat penjelasan...</p>';
@@ -759,8 +761,8 @@ function showLoginDialog(message) {
         <h2 id="loginDialogTitle">Masuk dulu, ya</h2>
         <p>${escapeHtml(message)} Belum punya akun? <a href="register.html">Daftar gratis</a>.</p>
         <div class="dialog-actions">
-            <button type="button" class="btn">Nanti saja</button>
-            <a href="loqin.html" class="btn btn-primary">Masuk</a>
+            <button type="button" class="act">Nanti saja</button>
+            <a href="loqin.html" class="act act-main">Masuk</a>
         </div>`;
     dialog.querySelector("button").addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => dialog.remove());
