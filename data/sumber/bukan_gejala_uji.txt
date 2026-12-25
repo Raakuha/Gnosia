@@ -1,0 +1,74 @@
+# Data uji kelas "bukan gejala", ditulis terpisah dari data latih.
+
+## sapaan
+met pagi semuanya
+halo dokter, boleh konsultasi sebentar?
+haii kak lagi sibuk ga
+waalaikumsalam
+punten
+yuhuu ada yang jaga nggak
+good morning
+
+## basa_basi
+oke deh thanks infonya
+siap laksanakan
+wah keren juga ternyata
+gapapa santai aja
+dadah, lanjut besok lagi
+haha bisa aja kamu
+
+## soal_aplikasi
+tombol kirimnya kok nggak bisa dipencet
+lupa kata sandi nih, harus klik apa
+apakah percakapan ini disimpan?
+bahasa inggris bisa juga?
+kok hasilnya selalu sama sih
+ongkir toko kesehatannya berapa ke Bandung
+
+## obrolan
+semalam bola skornya berapa
+mau liburan ke Jogja naik kereta enaknya jam segini berapa tiketnya
+tanaman di teras layu semua karena lupa disiram
+rekomendasi novel misteri dong
+adikku baru diterima kuliah di ITB
+wifi rumah lemot dari kemarin
+bantu bikin caption buat foto pantai
+siapa presiden pertama Indonesia
+
+## curhat_emosi
+sahabatku pindah kota, sepi rasanya
+gue malu salah ngomong pas presentasi tadi
+mertua ikut campur terus urusan rumah tangga kami
+usaha warungku lagi seret pembeli
+pengen resign tapi takut nganggur
+seneng deh akhirnya lulus juga
+
+## terlalu_samar
+ga tau nih rasanya ga beres aja
+aku lagi ga fit dok
+kondisi saya menurun belakangan ini
+hari ini badan kok gini ya
+gejala saya aneh pokoknya
+kayaknya penyakitku kambuh
+
+## tanya_umum
+bedanya tipes sama DBD apa sih
+penderita asam urat boleh makan bayam?
+imunisasi campak umur berapa
+psoriasis termasuk penyakit keturunan bukan?
+kalori sepiring nasi padang kira-kira berapa
+jam buka puskesmas hari Sabtu
+
+## sehat
+alhamdulillah sehat, cuma penasaran sama fiturnya
+hasil check up bagus semua kok
+nggak lagi ngerasain apa pun
+ini saya cuma ngetes buat tugas kuliah
+dulu pernah sakit, kini udah pulih seratus persen
+
+## acak
+jkjkjk hfhf
+...
+tralala trilili
+098765
+wkwkwkwkwk hshshs

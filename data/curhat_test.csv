@@ -1,0 +1,329 @@
+id,text,disease,asal,metode,sebut_nama
+uji-0001,"Tiap aku noleh cepet atau bangun dari kasur, kamar serasa muter kayak naik komidi putar. Cuma semenit sih, tapi abis itu eneg banget.",(vertigo) Paroymsal  Positional Vertigo,sintetis,tulisan_langsung,0
+uji-0002,"dok saya takut tidur miring ke kanan, soalnya begitu miring langsung berputar semua penglihatan saya",(vertigo) Paroymsal  Positional Vertigo,sintetis,tulisan_langsung,0
+uji-0003,"Ibu saya 58 tahun, tadi subuh mau wudu nunduk terus sempoyongan hampir jatuh. Katanya lantai kayak goyang. Kalau diam tidak apa-apa.",(vertigo) Paroymsal  Positional Vertigo,sintetis,tulisan_langsung,0
+uji-0004,"Pas keramas dan mendongak, tiba-tiba dunia jungkir balik. Aku pegangan ke wastafel sampai reda. Udah kejadian lima kali minggu ini.",(vertigo) Paroymsal  Positional Vertigo,sintetis,tulisan_langsung,0
+uji-0005,"kliyengan muter2 klo ganti posisi, sampe muntah td pagi",(vertigo) Paroymsal  Positional Vertigo,sintetis,tulisan_langsung,0
+uji-0006,"Rasanya kayak lagi di kapal padahal duduk diam. Muncul waktu saya meraih barang di rak atas, lalu hilang sendiri kurang dari satu menit.",(vertigo) Paroymsal  Positional Vertigo,sintetis,tulisan_langsung,0
+uji-0007,"Aku kehilangan keseimbangan pas balik badan di kasur, mata kayak gerak-gerak sendiri dan ruangan ikut mutar. Telinga nggak sakit.",(vertigo) Paroymsal  Positional Vertigo,sintetis,tulisan_langsung,0
+uji-0008,"Mau nyetir jadi ngeri. Kemarin nengok spion doang langsung oleng dan mual, padahal gula sama tensi normal waktu dicek.",(vertigo) Paroymsal  Positional Vertigo,sintetis,tulisan_langsung,0
+uji-0009,"Berat badanku anjlok 12 kilo dalam beberapa bulan tanpa diet, diare nggak kelar-kelar, dan sariawan putih tebal di lidah terus balik lagi.",AIDS,sintetis,tulisan_langsung,0
+uji-0010,"jujur dulu saya sering gonta ganti pasangan tanpa pengaman. sekarang gampang banget sakit, demam hilang timbul dan ada benjolan di leher sama ketiak",AIDS,sintetis,tulisan_langsung,0
+uji-0011,"Setahun ini badan saya seperti tidak punya pertahanan. Flu sedikit jadi parah, jamur di mulut kambuh, malam selalu basah kuyup keringat.",AIDS,sintetis,tulisan_langsung,0
+uji-0012,"Temanku dulu pakai jarum suntik bareng-bareng. Sekarang dia kurus kering, mencret berminggu-minggu, sama muncul bercak ungu di kulitnya.",AIDS,sintetis,tulisan_langsung,0
+uji-0013,"kok aku infeksi mulu ya, abis paru2 lanjut herpes lanjut sariawan jamur. bb turun terus, lemes parah",AIDS,sintetis,tulisan_langsung,0
+uji-0014,"Mantan suami saya ternyata positif virus yang menyerang kekebalan. Saya belum tes, tapi dua bulan ini meriang terus dan kelenjar leher bengkak.",AIDS,sintetis,tulisan_langsung,0
+uji-0015,"Badan makin tinggal tulang, nafsu makan hilang, hampir tiap malam ganti baju karena keringetan. Luka kecil pun lama banget sembuhnya.",AIDS,sintetis,tulisan_langsung,0
+uji-0016,"Saya pernah berhubungan berisiko beberapa tahun lalu dan tidak pernah periksa. Belakangan sering demam lama, ruam di badan, dan diare kronis.",AIDS,sintetis,tulisan_langsung,0
+uji-0017,"Mukaku penuh bruntusan sama komedo hitam di hidung, ada yang isinya nanah dan sakit kalau kesenggol.",Acne,sintetis,tulisan_langsung,0
+uji-0018,"Dagu gue tiap mau mens pasti numbuh yang gede merah meradang, bekasnya item semua. Malu ketemu orang",Acne,sintetis,tulisan_langsung,0
+uji-0019,"anak saya 15 th wajahnya berminyak sekali, keluar bintil2 merah bermata putih di dahi dan pipi",Acne,sintetis,tulisan_langsung,0
+uji-0020,"Punggung sama dada aku banyak bintik bernanah, terus sering kupencet jadi bopeng.",Acne,sintetis,tulisan_langsung,0
+uji-0021,"Habis ganti skincare malah breakout parah, pori-pori mampet, benjolan kecil di jidat nggak hilang-hilang.",Acne,sintetis,tulisan_langsung,0
+uji-0022,"Ada benjolan keras di bawah kulit pipi, nyeri, nggak ada matanya. Yang lama udah kempes tapi ninggalin lubang.",Acne,sintetis,tulisan_langsung,0
+uji-0023,"jerawatan parah dari SMA sampe kerja gini, udah coba segala macem sabun muka",Acne,sintetis,tulisan_langsung,1
+uji-0024,"Saya sering begadang dan makan gorengan, sekarang T-zone kinclong minyak dan muncul whitehead di mana-mana.",Acne,sintetis,tulisan_langsung,0
+uji-0025,"Bapak minum arak hampir tiap malam sejak muda. Sekarang matanya menguning, perutnya membuncit, dan makan dua suap saja sudah muntah.",Alcoholic hepatitis,sintetis,tulisan_langsung,0
+uji-0026,"gue minum lumayan berat 10 taunan, seminggu ini perut kanan atas nyeri terus kulit jadi kuning",Alcoholic hepatitis,sintetis,tulisan_langsung,0
+uji-0027,"Suami saya pecandu miras. Beberapa hari ini demam, tidak mau makan, bicaranya mulai ngelantur dan kakinya bengkak.",Alcoholic hepatitis,sintetis,tulisan_langsung,0
+uji-0028,"Tiap weekend mabok bir berkerat-kerat, belakangan malah tiap hari. Kok sekarang mual terus, badan kuning, sama kencing kayak teh?",Alcoholic hepatitis,sintetis,tulisan_langsung,0
+uji-0029,"Abis pesta minuman keras berhari-hari, aku muntah ada darahnya dan perut terasa kembung kayak isi air.",Alcoholic hepatitis,sintetis,tulisan_langsung,0
+uji-0030,"Susah lepas dari vodka. Badan makin kurus tapi perut gede, dan putih mataku nggak putih lagi.",Alcoholic hepatitis,sintetis,tulisan_langsung,0
+uji-0031,"Kakak saya kalau tidak minum alkohol tangannya gemetar. Sekarang lemas, ulu hati kanan sakit, wajahnya kekuningan.",Alcoholic hepatitis,sintetis,tulisan_langsung,0
+uji-0032,"om saya peminum ciu dari dulu, kemarin dokter blg livernya bengkak, dia ga nafsu makan sm mual tiap pagi",Alcoholic hepatitis,sintetis,tulisan_langsung,0
+uji-0033,"Tiap bersihin gudang aku bersin nggak berhenti, hidung meler bening, mata gatal berair. Keluar rumah langsung mendingan.",Allergy,sintetis,tulisan_langsung,0
+uji-0034,Habis makan udang bibirku jontor dan muncul bentol-bentol di seluruh tangan.,Allergy,sintetis,tulisan_langsung,0
+uji-0035,"kucing temen naik ke pangkuan, 10 menit kemudian mata bengkak gatel sama bersin2",Allergy,sintetis,tulisan_langsung,0
+uji-0036,"Setiap pagi waktu udara dingin kulit saya biduran, gatal sekali, siang hilang sendiri.",Allergy,sintetis,tulisan_langsung,0
+uji-0037,"Anakku kalau minum susu sapi pipinya merah-merah dan garuk-garuk terus, tapi nggak demam.",Allergy,sintetis,tulisan_langsung,0
+uji-0038,"Kena serbuk bunga di taman, tenggorokan gatal, hidung mampet, bersin belasan kali. Tiap tahun begini di musim yang sama.",Allergy,sintetis,tulisan_langsung,0
+uji-0039,Pakai kalung imitasi leherku langsung merah gatal persis di bekas kalungnya.,Allergy,sintetis,tulisan_langsung,0
+uji-0040,"saya ga bisa kena debu kasur, pasti ingusan encer dan mata merah, minum cetirizine baru enak",Allergy,sintetis,tulisan_langsung,0
+uji-0041,"Bangun tidur jari-jariku kaku susah ngepal, baru lemes setelah sejam lebih. Buku jarinya bengkak kiri kanan.",Arthritis,sintetis,tulisan_langsung,0
+uji-0042,"Pergelangan tangan dan kaki saya bengkak hangat dan nyeri, dua-duanya sekaligus, badan juga gampang capek.",Arthritis,sintetis,tulisan_langsung,0
+uji-0043,"umur baru 34 tp sendi2 tangan meradang, buka tutup botol aja ga kuat",Arthritis,sintetis,tulisan_langsung,0
+uji-0044,"Ibu mengeluh persendiannya merah dan panas, geraknya jadi terbatas, kambuhnya hilang timbul sudah setahun.",Arthritis,sintetis,tulisan_langsung,0
+uji-0045,"Sendi-sendi kecil di tanganku mulai bengkok, tiap pagi rasanya kayak karatan.",Arthritis,sintetis,tulisan_langsung,0
+uji-0046,"Lagi kumat nih, siku sama pergelangan bengkak semua, mau pakai baju aja harus dibantu istri.",Arthritis,sintetis,tulisan_langsung,0
+uji-0047,"Kaki kaku banget kalau habis duduk lama, jalan kesakitan, dan otot rasanya lemah. Sendinya kelihatan membesar.",Arthritis,sintetis,tulisan_langsung,0
+uji-0048,"Hasil lab katanya faktor peradangan saya tinggi. Keluhannya ngilu di banyak sendi, simetris, plus agak meriang.",Arthritis,sintetis,tulisan_langsung,0
+uji-0049,"Tiap malam napasku bunyi ngik-ngik, dada kayak diikat, harus duduk biar bisa narik napas.",Bronchial Asthma,sintetis,tulisan_langsung,0
+uji-0050,"Anak saya habis lari di sekolah langsung megap-megap dan batuk, kakeknya juga punya bengek.",Bronchial Asthma,sintetis,tulisan_langsung,1
+uji-0051,"klo kena asep rokok atau dingin langsung sesek, mengi, untung ada inhaler",Bronchial Asthma,sintetis,tulisan_langsung,0
+uji-0052,Napas pendek dan berbunyi siulan waktu dihembuskan. Kambuh sejak pindah ke kamar yang lembap.,Bronchial Asthma,sintetis,tulisan_langsung,0
+uji-0053,"Lagi olahraga dikit dada berat terus batuk kering nggak putus-putus. Dari kecil sudah begini, hilang timbul.",Bronchial Asthma,sintetis,tulisan_langsung,0
+uji-0054,"Saya kesulitan mengeluarkan napas, terutama menjelang subuh. Disemprot obat pelega baru longgar.",Bronchial Asthma,sintetis,tulisan_langsung,0
+uji-0055,"semprotan biru gue abis, sekarang sesak kambuh, ngomong satu kalimat aja harus berhenti",Bronchial Asthma,sintetis,tulisan_langsung,0
+uji-0056,"Kalau stres atau cuaca berubah, saluran napas saya seperti menyempit dan keluar bunyi mencicit, dahaknya kental bening.",Bronchial Asthma,sintetis,tulisan_langsung,0
+uji-0057,"Leher belakang pegal kaku, nyerinya turun ke bahu sampai jari kesemutan. Kerjaanku depan laptop 10 jam sehari.",Cervical spondylosis,sintetis,tulisan_langsung,0
+uji-0058,"kalo nengok bunyi kretek kretek, tengkuk sakit, tangan kiri suka kebas",Cervical spondylosis,sintetis,tulisan_langsung,0
+uji-0059,"Ayah 60 tahun lehernya susah digerakkan, lengannya lemah dan sering menjatuhkan gelas.",Cervical spondylosis,sintetis,tulisan_langsung,0
+uji-0060,"Sakit kepala dari arah tengkuk, makin parah kalau nunduk lihat HP. Lengan kayak kesetrum.",Cervical spondylosis,sintetis,tulisan_langsung,0
+uji-0061,Dulu saya kuli panggul. Sekarang leher nyeri menahun dan rasa baalnya menjalar dari pundak ke telapak tangan.,Cervical spondylosis,sintetis,tulisan_langsung,0
+uji-0062,"Waktu mendongak lama, leher sakit lalu tangan kanan mati rasa. Dipijat cuma enak sebentar.",Cervical spondylosis,sintetis,tulisan_langsung,0
+uji-0063,"Hasil rontgen katanya ada pengapuran di tulang leher, memang tiap bangun kaku dan pundak berat.",Cervical spondylosis,sintetis,tulisan_langsung,1
+uji-0064,"Leherku kaku berbulan-bulan, kadang jalan agak goyah dan jari susah buat ngancingin baju.",Cervical spondylosis,sintetis,tulisan_langsung,0
+uji-0065,"Anakku demam terus muncul bintil isi air di perut, sekarang nyebar ke muka dan kepala, gatal banget.",Chicken pox,sintetis,tulisan_langsung,0
+uji-0066,"di kelas adek lg banyak yg kena, skrg badan dia keluar lenting2 berair, ada yg udah pecah jadi keropeng",Chicken pox,sintetis,tulisan_langsung,0
+uji-0067,"Umur 25 baru kena sekarang, plentingan bening di seluruh badan, badan meriang dan nggak boleh masuk kerja.",Chicken pox,sintetis,tulisan_langsung,0
+uji-0068,"Awalnya bercak merah kecil di dada, besoknya sudah jadi gelembung cairan dan menyebar ke punggung serta tangan.",Chicken pox,sintetis,tulisan_langsung,0
+uji-0069,"Ada yang masih merah, ada yang melenting, ada yang sudah kering. Semuanya gatal dan anak saya lemas tidak mau makan.",Chicken pox,sintetis,tulisan_langsung,0
+uji-0070,"badan panas dari kemaren trs ada lepuh kecil2 kyk tetesan air di kulit, sampe di kulit kepala jg",Chicken pox,sintetis,tulisan_langsung,0
+uji-0071,"Suami tertular keponakan dua minggu lalu, sekarang tubuhnya penuh bentol berisi cairan jernih.",Chicken pox,sintetis,tulisan_langsung,0
+uji-0072,"Bayi saya belum vaksin varisela, hari ini banyak lenting berair di badan dan rewel karena gatal.",Chicken pox,sintetis,tulisan_langsung,1
+uji-0073,"Gatal sekujur badan berbulan-bulan tanpa ruam, telapak tangan paling parah kalau malam. BAB saya pucat seperti dempul.",Chronic cholestasis,sintetis,tulisan_langsung,0
+uji-0074,"Kulit makin kuning kecokelatan, garuk terus sampai lecet, dan kotoran berminyak mengambang.",Chronic cholestasis,sintetis,tulisan_langsung,0
+uji-0075,"gatelnya dari dalem ga ada bentol, trs pipis gelap bgt, dokter blg aliran empedunya mampet",Chronic cholestasis,sintetis,tulisan_langsung,1
+uji-0076,"Ibu saya sudah lama kuning, gatal hebat, dan muncul gumpalan lemak kuning di kelopak mata.",Chronic cholestasis,sintetis,tulisan_langsung,0
+uji-0077,"Bertahun-tahun gampang lelah, kulit gatal, mulut dan mata kering. Tes darahku alkali fosfatase tinggi.",Chronic cholestasis,sintetis,tulisan_langsung,0
+uji-0078,"Feses warnanya abu-abu pucat, urine cokelat, dan aku nggak bisa tidur gara-gara gatal di telapak kaki.",Chronic cholestasis,sintetis,tulisan_langsung,0
+uji-0079,"Perut kanan atas nggak nyaman, mual kalau makan berlemak, mata kuning sudah lama nggak hilang, badan gatal melulu.",Chronic cholestasis,sintetis,tulisan_langsung,0
+uji-0080,"Saya punya masalah saluran empedu menahun. Belakangan berat badan turun, kulit menguning, dan garukan di mana-mana.",Chronic cholestasis,sintetis,tulisan_langsung,1
+uji-0081,"Hidung mampet sebelah, bersin-bersin, tenggorokan agak gatal. Badan cuma anget dikit.",Common Cold,sintetis,tulisan_langsung,0
+uji-0082,"pilek nih dari kemaren, ingus ijo, suara bindeng, kepala agak berat",Common Cold,sintetis,tulisan_langsung,1
+uji-0083,"Kehujanan pulang kerja, besoknya meler dan batuk kecil. Masih bisa kerja sih tapi lemes.",Common Cold,sintetis,tulisan_langsung,0
+uji-0084,"Satu rumah gantian ingusan, sekarang giliranku. Tisu udah habis dua kotak, penciuman hilang.",Common Cold,sintetis,tulisan_langsung,0
+uji-0085,"Anak saya batuk pilek tiga hari, suhunya 37,6, masih mau main dan makan.",Common Cold,sintetis,tulisan_langsung,1
+uji-0086,"Tenggorokan perih pas nelan, hidung berair terus, mata sayu, pengen rebahan aja.",Common Cold,sintetis,tulisan_langsung,0
+uji-0087,"srat srot mulu di kantor, bersin ga abis2, kuping agak budek",Common Cold,sintetis,tulisan_langsung,0
+uji-0088,"Mulanya kerongkongan kering, lalu ingus encer yang makin kental, dan sedikit batuk berdahak. Ruangan ber-AC bikin makin tidak enak.",Common Cold,sintetis,tulisan_langsung,0
+uji-0089,"Panas mendadak 39,5 dari Senin, belakang mata sakit, tulang rasanya remuk, sekarang keluar bintik merah di lengan.",Dengue,sintetis,tulisan_langsung,0
+uji-0090,"tetangga pada masuk RS gara2 nyamuk, skrg anakku demam tinggi hari ke 4 trs mimisan",Dengue,sintetis,tulisan_langsung,0
+uji-0091,"Demam sempat turun hari ini tapi badan malah makin lemas, tangan dingin, dan gusi berdarah waktu sikat gigi.",Dengue,sintetis,tulisan_langsung,0
+uji-0092,"Trombosit saya kemarin 80 ribu. Nyeri otot dan sendi luar biasa, mual, tidak bisa makan.",Dengue,sintetis,tulisan_langsung,0
+uji-0093,"Badan kayak habis digebukin, panas nggak turun-turun walau minum parasetamol, dan ada ruam bintik yang nggak hilang ditekan.",Dengue,sintetis,tulisan_langsung,0
+uji-0094,"Di komplek lagi musim fogging. Aku panas tinggi, pusing, bola mata nyeri kalau digerakin.",Dengue,sintetis,tulisan_langsung,0
+uji-0095,"Adik demam tiga hari, perutnya sakit, muntah terus, dan kulitnya muncul titik-titik kayak digigit semut.",Dengue,sintetis,tulisan_langsung,0
+uji-0096,"menggigil trs panas bgt, pegel linu semua badan, muka merah, BAB agak hitam sejak pagi",Dengue,sintetis,tulisan_langsung,0
+uji-0097,"Aku haus terus, sehari bisa empat liter, bolak-balik kencing tengah malam, tapi berat badan malah turun.",Diabetes ,sintetis,tulisan_langsung,0
+uji-0098,"luka di jempol kaki bapak udah sebulan ga kering2, dia jg doyan bgt minum es teh manis",Diabetes ,sintetis,tulisan_langsung,0
+uji-0099,"Pandangan mulai buram, kaki kesemutan, dan perut cepat lapar lagi padahal baru makan.",Diabetes ,sintetis,tulisan_langsung,0
+uji-0100,"Toilet mulu tiap jam, kencingnya sampai dikerubutin semut. Lemes juga.",Diabetes ,sintetis,tulisan_langsung,0
+uji-0101,"Orang tua saya dua-duanya sakit gula. Sekarang saya sering haus, gampang ngantuk, dan gatal di selangkangan.",Diabetes ,sintetis,tulisan_langsung,1
+uji-0102,"Badan makin gemuk, leher belakang menghitam, dan akhir-akhir ini capek terus sama pipis melulu.",Diabetes ,sintetis,tulisan_langsung,0
+uji-0103,Cek darah di puskesmas gula puasaku 210. Memang belakangan mulut kering dan sering bangun malam buat buang air kecil.,Diabetes ,sintetis,tulisan_langsung,0
+uji-0104,"Telapak kaki baal seperti pakai kaus kaki tebal, penglihatan berkabut, bisul sering kambuh.",Diabetes ,sintetis,tulisan_langsung,0
+uji-0105,"Habis BAB ada darah merah segar netes di kloset, nggak sakit tapi kaget.",Dimorphic hemmorhoids(piles),sintetis,tulisan_langsung,0
+uji-0106,"ada benjolan di lubang pantat, duduk aja perih, apalagi abis ngeden",Dimorphic hemmorhoids(piles),sintetis,tulisan_langsung,0
+uji-0107,"Sejak hamil tujuh bulan saya sembelit dan keluar daging kecil dari dubur, bisa didorong masuk lagi.",Dimorphic hemmorhoids(piles),sintetis,tulisan_langsung,0
+uji-0108,"Supir truk nih, duduk seharian. Anus gatal, panas, dan kalau buang air besar keluar darah.",Dimorphic hemmorhoids(piles),sintetis,tulisan_langsung,0
+uji-0109,"Benjolan di pinggir anus tiba-tiba keras kebiruan, nyeri sekali sampai saya tidak bisa duduk.",Dimorphic hemmorhoids(piles),sintetis,tulisan_langsung,0
+uji-0110,"Malu ngomongnya, tapi pantat gue ada yang nongol tiap boker keras, trus tisunya merah.",Dimorphic hemmorhoids(piles),sintetis,tulisan_langsung,0
+uji-0111,"Ambeien kambuh lagi kayaknya, abis makan pedes seminggu sama jarang makan sayur.",Dimorphic hemmorhoids(piles),sintetis,tulisan_langsung,1
+uji-0112,"Setiap mengejan terasa ada yang mengganjal di anus, kadang ada lendir dan bercak darah di celana dalam.",Dimorphic hemmorhoids(piles),sintetis,tulisan_langsung,0
+uji-0113,"Baru dua kali minum amoksisilin, badan langsung merah-merah gatal semua.",Drug Reaction,sintetis,tulisan_langsung,0
+uji-0114,abis disuntik antibiotik di klinik bibir bengkak trs kulit bentol2,Drug Reaction,sintetis,tulisan_langsung,0
+uji-0115,"Saya minum obat asam urat baru sepuluh hari, sekarang kulit melepuh, bibir luka, dan mata perih.",Drug Reaction,sintetis,tulisan_langsung,0
+uji-0116,"Sejak ganti obat kejang, muncul ruam di dada dan demam. Sebelumnya tidak pernah begini.",Drug Reaction,sintetis,tulisan_langsung,0
+uji-0117,"Minum pereda nyeri dari warung, setengah jam kemudian kelopak mata sembap dan badan gatal.",Drug Reaction,sintetis,tulisan_langsung,0
+uji-0118,Ada bercak gelap yang selalu muncul di tempat sama tiap kali aku minum obat sulfa.,Drug Reaction,sintetis,tulisan_langsung,0
+uji-0119,"Habis vaksin dan dikasih obat penurun panas, tangan anakku ruam luas. Obatnya kustop, ruamnya berkurang.",Drug Reaction,sintetis,tulisan_langsung,0
+uji-0120,"dokter kasih resep baru 3 hari lalu, skrg perut ga enak, pusing, kulit gatel merah. gara2 obatnya bukan ya?",Drug Reaction,sintetis,tulisan_langsung,0
+uji-0121,"Selangkangan gatal banget kalau keringetan, ada bercak merah melingkar yang pinggirnya lebih tebal.",Fungal infection,sintetis,tulisan_langsung,0
+uji-0122,"sela jari kaki ku putih basah ngelupas, bau, gatel, sering pake sepatu boots",Fungal infection,sintetis,tulisan_langsung,0
+uji-0123,"Di punggung muncul panu putih bersisik halus, makin kelihatan habis berjemur.",Fungal infection,sintetis,tulisan_langsung,1
+uji-0124,"Kulit di lengan ada lingkaran kayak cincin, tengahnya bersih tepinya bersisik, makin melebar.",Fungal infection,sintetis,tulisan_langsung,0
+uji-0125,"Kuku jempol kaki saya menebal, kuning, dan rapuh sejak setahun lalu.",Fungal infection,sintetis,tulisan_langsung,0
+uji-0126,"Lipatan bawah payudara lecet merah dan gatal, apalagi cuaca panas begini.",Fungal infection,sintetis,tulisan_langsung,0
+uji-0127,"Kepala anakku pitak bulat bersisik, rambutnya patah-patah di situ. Kami pelihara kucing.",Fungal infection,sintetis,tulisan_langsung,0
+uji-0128,"kurap kayaknya nih, gatel di pantat sama paha dalem, handuk emang suka gantian sama temen kos",Fungal infection,sintetis,tulisan_langsung,1
+uji-0129,Dada panas kayak kebakar naik ke tenggorokan tiap habis makan banyak terus rebahan.,GERD,sintetis,tulisan_langsung,0
+uji-0130,"mulut asem pait tiap bangun tidur, sendawa mulu, kerongkongan kyk ada yg ganjel",GERD,sintetis,tulisan_langsung,0
+uji-0131,"Makan malam telat lalu langsung tidur, tengah malam kebangun karena cairan asam naik sampai batuk.",GERD,sintetis,tulisan_langsung,0
+uji-0132,"Habis ngopi ulu hati perih menjalar ke dada, sempat kukira jantung, tapi EKG normal.",GERD,sintetis,tulisan_langsung,0
+uji-0133,"Suara serak tiap pagi dan sering berdeham, dada seperti terbakar kalau membungkuk.",GERD,sintetis,tulisan_langsung,0
+uji-0134,"Asam lambungku naik lagi, begah, eneg, dan nyeri di belakang tulang dada sehabis makan sambal.",GERD,sintetis,tulisan_langsung,1
+uji-0135,Rasanya makanan balik lagi ke mulut kalau aku nunduk. Tidur harus pakai bantal tinggi.,GERD,sintetis,tulisan_langsung,0
+uji-0136,"Sejak hamil besar, tiap abis makan dada saya panas dan muncul rasa pahit di lidah.",GERD,sintetis,tulisan_langsung,0
+uji-0137,"Dari semalam bolak-balik WC sepuluh kali, cair semua, plus muntah dan perut melilit.",Gastroenteritis,sintetis,tulisan_langsung,0
+uji-0138,abis jajan seblak pinggir jalan mencret2 trs mules bgt,Gastroenteritis,sintetis,tulisan_langsung,0
+uji-0139,"Anak saya muntah lalu diare encer, matanya mulai cekung dan jarang pipis.",Gastroenteritis,sintetis,tulisan_langsung,0
+uji-0140,"Sekeluarga keracunan makanan hajatan kayaknya, semua mual, buang air cair, dan agak demam.",Gastroenteritis,sintetis,tulisan_langsung,0
+uji-0141,"Perut keram, BAB kayak air, badan lemas dan haus. Oralit dimuntahin lagi.",Gastroenteritis,sintetis,tulisan_langsung,0
+uji-0142,"Baru balik liburan, minum es sembarangan, sekarang muntaber dan nggak bisa jauh dari toilet.",Gastroenteritis,sintetis,tulisan_langsung,1
+uji-0143,"Bayi 9 bulan mencret berbau asam sudah enam kali hari ini, tidak mau menyusu, badannya hangat.",Gastroenteritis,sintetis,tulisan_langsung,0
+uji-0144,"Kemarin makan sushi, tadi pagi muntah tiga kali terus lanjut mencret, perut bunyi terus.",Gastroenteritis,sintetis,tulisan_langsung,0
+uji-0145,"Dada kiri kayak ditindih gajah, nembus ke punggung dan lengan, keringat dingin keluar segede jagung.",Heart attack,sintetis,tulisan_langsung,0
+uji-0146,"Ayah tiba-tiba memegangi dada, mukanya pucat, sesak, katanya nyeri sampai rahang. Sudah dua puluh menit!",Heart attack,sintetis,tulisan_langsung,0
+uji-0147,"nyeri dada mendadak pas naik tangga, tangan kiri pegel berat, mau pingsan rasanya",Heart attack,sintetis,tulisan_langsung,0
+uji-0148,"Saya perokok berat umur 52. Barusan dada seperti diremas kuat, mual, dan badan basah keringat dingin.",Heart attack,sintetis,tulisan_langsung,0
+uji-0149,"Ibu saya diabetes, tadi mendadak lemas, napas pendek, ulu hati berat dan dagunya ngilu.",Heart attack,sintetis,tulisan_langsung,0
+uji-0150,"Dada terasa diperas dari setengah jam lalu, nggak hilang walau istirahat, jantung berdebar kencang.",Heart attack,sintetis,tulisan_langsung,0
+uji-0151,"kirain masuk angin, udah dikerokin tapi dada makin sakit nyekik sampe ke leher, keringetan parah",Heart attack,sintetis,tulisan_langsung,0
+uji-0152,"Punya riwayat pasang ring. Malam ini nyeri dada yang sama muncul lagi, menjalar ke bahu, susah napas.",Heart attack,sintetis,tulisan_langsung,0
+uji-0153,Ibuku pembawa virus hati dan kata dokter aku bisa tertular waktu lahir. Sekarang aku cepat capek dan mata agak kuning.,Hepatitis B,sintetis,tulisan_langsung,0
+uji-0154,"mau donor darah malah ditolak, HBsAg reaktif katanya. emang suka pegel di perut kanan sama gampang lelah",Hepatitis B,sintetis,tulisan_langsung,1
+uji-0155,"Saya habis bikin tato di tempat murah tiga bulan lalu. Sekarang mual, sendi ngilu, kencing gelap, kulit kuning.",Hepatitis B,sintetis,tulisan_langsung,0
+uji-0156,"Pasangan saya ternyata punya sakit liver menular lewat hubungan badan. Saya belum vaksin, dan sekarang demam serta kuning.",Hepatitis B,sintetis,tulisan_langsung,0
+uji-0157,"Badan lesu berminggu-minggu, tidak selera makan, nyeri sendi, lalu warna mata berubah kuning. Saya perawat dan pernah tertusuk jarum pasien.",Hepatitis B,sintetis,tulisan_langsung,0
+uji-0158,Pakai alat cukur gantian sama teman kos yang sakit liver. Kini perut kanan atasku nyeri dan badan menguning.,Hepatitis B,sintetis,tulisan_langsung,0
+uji-0159,"Waktu medical check up ketahuan ada virus di hati, sudah menahun kayaknya, soalnya abang dan ibu juga sama.",Hepatitis B,sintetis,tulisan_langsung,0
+uji-0160,"Lemes, eneg, urin kayak coca cola, terus belum pernah imunisasi hati dari kecil.",Hepatitis B,sintetis,tulisan_langsung,0
+uji-0161,"Dulu tahun 90-an saya pernah transfusi darah banyak. Sekarang gampang memar, lelah, dan fungsi hati jelek.",Hepatitis C,sintetis,tulisan_langsung,0
+uji-0162,"gue mantan pemakai putau, dulu jarumnya gantian. akhir2 ini capek kronis sama mata kuning",Hepatitis C,sintetis,tulisan_langsung,0
+uji-0163,"Rutin cuci darah dua tahun, hasil anti-HCV saya baru saja positif. Badan memang lesu dan tidak nafsu makan.",Hepatitis C,sintetis,tulisan_langsung,1
+uji-0164,"Nggak ada gejala berarti selama puluhan tahun, tiba-tiba dibilang hati mulai mengeras karena virus dari darah.",Hepatitis C,sintetis,tulisan_langsung,0
+uji-0165,"Lemas menahun, otot pegal, kulit kuning tipis. Pernah operasi besar dan dapat kantong darah sebelum ada skrining.",Hepatitis C,sintetis,tulisan_langsung,0
+uji-0166,"Teman suntikanku dulu udah ada yang kena liver. Aku sekarang mual, bb turun, dan kencing cokelat.",Hepatitis C,sintetis,tulisan_langsung,0
+uji-0167,"SGOT SGPT naik terus tiap cek, padahal nggak minum alkohol. Dulu pernah tindik pakai jarum bekas orang.",Hepatitis C,sintetis,tulisan_langsung,0
+uji-0168,"Suami saya hemofilia, sering terima produk darah sejak kecil. Belakangan dia kuning, lelah, dan perutnya terasa penuh.",Hepatitis C,sintetis,tulisan_langsung,0
+uji-0169,"Aku sudah lama positif HBsAg dan stabil, tapi bulan ini mendadak drop, kuning pekat, muntah terus.",Hepatitis D,sintetis,tulisan_langsung,0
+uji-0170,"kakak pengidap hepatitis B, pake narkoba suntik jg, skrg livernya memburuk cepet bgt",Hepatitis D,sintetis,tulisan_langsung,0
+uji-0171,"Virus B di badan saya katanya ketumpangan virus lain, jadi perut buncit dan mata sangat kuning.",Hepatitis D,sintetis,tulisan_langsung,0
+uji-0172,"Selama ini cuma karier B tanpa keluhan. Tiba-tiba demam, nyeri perut kanan, urine gelap, dan lemas berat.",Hepatitis D,sintetis,tulisan_langsung,0
+uji-0173,Dokter curiga ada infeksi ganda di hati karena hepatitis B saya mendadak parah.,Hepatitis D,sintetis,tulisan_langsung,0
+uji-0174,"Bapak kena B dari dulu, sekarang kondisinya jatuh, sering bingung, muntah, badannya kuning semua.",Hepatitis D,sintetis,tulisan_langsung,0
+uji-0175,"Punya hepatitis B kronis dan rutin obat, kok malah tambah lelah, sakit sendi, sama kuning lagi?",Hepatitis D,sintetis,tulisan_langsung,0
+uji-0176,"Pasanganku dan aku sama-sama ada virus B. Dia sekarang jauh lebih parah, perut begah, nggak bisa makan, kulit kuning tua.",Hepatitis D,sintetis,tulisan_langsung,0
+uji-0177,"Setelah banjir, sumur kami tercemar. Sekarang saya mual, demam, dan mata menguning, tetangga juga ada yang begitu.",Hepatitis E,sintetis,tulisan_langsung,0
+uji-0178,"istri hamil 7 bln, matanya kuning, muntah2 dan lemes bgt, di desa airnya emang keruh",Hepatitis E,sintetis,tulisan_langsung,0
+uji-0179,"Habis makan sate hati babi setengah matang waktu liburan, beberapa minggu kemudian kencing gelap dan kulit kuning.",Hepatitis E,sintetis,tulisan_langsung,0
+uji-0180,"Pulang dari India tempo hari minum air keran. Kini nyeri perut kanan, tidak nafsu makan, dan kuning.",Hepatitis E,sintetis,tulisan_langsung,0
+uji-0181,"Di pengungsian banyak yang sakit kuning gara-gara air minum kotor, sekarang aku ikut demam dan eneg.",Hepatitis E,sintetis,tulisan_langsung,0
+uji-0182,"Saya hamil tua, badan kuning dan muntah hebat, takut bahaya buat bayi. Kami minum dari air sungai.",Hepatitis E,sintetis,tulisan_langsung,0
+uji-0183,"Makan daging rusa kurang matang bulan lalu. Belakangan sendi pegal, mual, lalu urine seperti teh.",Hepatitis E,sintetis,tulisan_langsung,0
+uji-0184,"satu kampung kena, katanya dari air PAM yg kecampur got. aku lemes, perut ga enak, mata mulai kuning",Hepatitis E,sintetis,tulisan_langsung,0
+uji-0185,"Tengkuk berat dan kepala nyut-nyutan, pas dicek di apotek 170/100.",Hypertension ,sintetis,tulisan_langsung,0
+uji-0186,"bapak sering pusing sm kuping berdenging klo abis makan asin, tensinya emang suka tinggi",Hypertension ,sintetis,tulisan_langsung,0
+uji-0187,"Nggak ngerasa apa-apa sebenarnya, tapi tiga kali periksa angkanya selalu di atas 150.",Hypertension ,sintetis,tulisan_langsung,0
+uji-0188,"Kepala belakang sakit tiap pagi, jantung deg-degan, gampang marah, dan mimisan sekali kemarin.",Hypertension ,sintetis,tulisan_langsung,0
+uji-0189,"Saya lupa minum amlodipin seminggu. Sekarang leher kaku, pandangan agak kabur, kepala berat.",Hypertension ,sintetis,tulisan_langsung,0
+uji-0190,"Keluarga saya banyak yang stroke. Belakangan saya sering pusing kalau capek dan muka terasa panas, sistolik 160.",Hypertension ,sintetis,tulisan_langsung,0
+uji-0191,"Darah tinggi saya kayaknya kumat habis makan kambing, kepala cenat-cenut dan dada berdebar.",Hypertension ,sintetis,tulisan_langsung,1
+uji-0192,"Hamil delapan bulan, tekanan 150/95, sakit kepala, dan kaki bengkak.",Hypertension ,sintetis,tulisan_langsung,0
+uji-0193,"Jantungku lari terus walau lagi diam, tangan tremor, dan berat turun padahal makan porsi kuli.",Hyperthyroidism,sintetis,tulisan_langsung,0
+uji-0194,"leher depan keliatan gede, mata kayak melotot, gampang bgt keringetan",Hyperthyroidism,sintetis,tulisan_langsung,0
+uji-0195,"Saya tidak tahan panas, semua orang kedinginan saya malah kipas-kipas. Susah tidur, gelisah, BAB sering.",Hyperthyroidism,sintetis,tulisan_langsung,0
+uji-0196,"Istri jadi emosian, rambutnya rontok, mens jadi sedikit, dan jari-jarinya gemetar kalau pegang gelas.",Hyperthyroidism,sintetis,tulisan_langsung,0
+uji-0197,"Makan banyak tapi makin kurus, deg-degan parah sampai kebangun malam.",Hyperthyroidism,sintetis,tulisan_langsung,0
+uji-0198,"Denyut nadi saya istirahat 115. Badan gerah terus, cemas tanpa alasan, otot paha lemah kalau naik tangga.",Hyperthyroidism,sintetis,tulisan_langsung,0
+uji-0199,"Ada benjolan di leher yang ikut naik waktu nelan, plus tangan basah melulu dan jantung berdebar.",Hyperthyroidism,sintetis,tulisan_langsung,0
+uji-0200,"cemas mulu kyk abis minum kopi 5 gelas, bb turun 6kg, mata perih kering agak nonjol",Hyperthyroidism,sintetis,tulisan_langsung,0
+uji-0201,"Telat makan siang langsung gemeteran, keringat dingin, pandangan gelap. Minum teh manis langsung pulih.",Hypoglycemia,sintetis,tulisan_langsung,0
+uji-0202,"abis suntik insulin tp ga sempet makan, skrg lemes keringetan bingung",Hypoglycemia,sintetis,tulisan_langsung,0
+uji-0203,"Nenek pengidap gula, tadi pagi susah dibangunkan, badannya dingin basah, bicaranya kacau.",Hypoglycemia,sintetis,tulisan_langsung,0
+uji-0204,"Puasa sampai jam tiga, jantung berdebar, tangan bergetar, lapar luar biasa, dan susah konsentrasi.",Hypoglycemia,sintetis,tulisan_langsung,0
+uji-0205,"Lagi diet ketat, tiba-tiba lutut lemas mau ambruk, pusing, terus mendingan habis makan permen.",Hypoglycemia,sintetis,tulisan_langsung,0
+uji-0206,"Alat cek menunjukkan 52. Saya gelisah, berkeringat, dan bibir kesemutan.",Hypoglycemia,sintetis,tulisan_langsung,0
+uji-0207,"Tiap habis olahraga pagi tanpa sarapan aku kleyengan, gemetar, dan mudah kesal sampai dikasih cokelat.",Hypoglycemia,sintetis,tulisan_langsung,0
+uji-0208,"Minum obat gula dobel karena lupa, sekarang ngantuk aneh, gemetaran, sama keringat sebesar biji jagung.",Hypoglycemia,sintetis,tulisan_langsung,0
+uji-0209,"Berat naik 8 kilo padahal makan biasa, badan selalu kedinginan, dan sembelit.",Hypothyroidism,sintetis,tulisan_langsung,0
+uji-0210,"ngantuk mulu, lemot mikir, kulit kering bersisik, rambut rontok, muka sembab",Hypothyroidism,sintetis,tulisan_langsung,0
+uji-0211,"Haid saya jadi banyak dan tidak teratur, suara serak, serta malas bergerak seperti baterai habis.",Hypothyroidism,sintetis,tulisan_langsung,0
+uji-0212,"Orang lain gerah, aku pakai jaket. Lelah terus walau tidur 10 jam, kuku gampang patah.",Hypothyroidism,sintetis,tulisan_langsung,0
+uji-0213,"Ibu makin pelupa, geraknya lamban, wajah bengkak, dan sering mengeluh dingin.",Hypothyroidism,sintetis,tulisan_langsung,0
+uji-0214,"Setelah operasi angkat kelenjar gondok, badan saya melar, lesu, dan murung.",Hypothyroidism,sintetis,tulisan_langsung,0
+uji-0215,"TSH-ku tinggi kata lab. Emang akhir-akhir ini loyo, susah BAB, sama kaki bengkak.",Hypothyroidism,sintetis,tulisan_langsung,0
+uji-0216,"Detak jantung saya pelan, alis menipis, kulit pucat kasar, dan depresi tanpa sebab.",Hypothyroidism,sintetis,tulisan_langsung,0
+uji-0217,Di sekitar hidung anakku ada luka yang pecah lalu jadi keropeng kuning kayak madu.,Impetigo,sintetis,tulisan_langsung,0
+uji-0218,"adek digigit nyamuk digaruk trs jd borok basah, skrg nyebar ke dagu",Impetigo,sintetis,tulisan_langsung,0
+uji-0219,"Kulit dekat mulut balita saya lepuh, keluar cairan, mengering jadi kerak keemasan. Teman mainnya juga kena.",Impetigo,sintetis,tulisan_langsung,0
+uji-0220,"Anak saya koreng di wajah makin banyak, menular ke adiknya karena handuknya sama.",Impetigo,sintetis,tulisan_langsung,0
+uji-0221,"Muncul luka merah kecil di bawah hidung, cepat pecah dan lengket, lalu berkerak. Tidak demam.",Impetigo,sintetis,tulisan_langsung,0
+uji-0222,"Gelembung nanah di bokong bayi pecah, bekasnya merah basah kayak disundut rokok.",Impetigo,sintetis,tulisan_langsung,0
+uji-0223,Ponakan kudisnya digaruk sampai bernanah dan berkerak kuning di kaki sama tangan.,Impetigo,sintetis,tulisan_langsung,0
+uji-0224,"bibir atas ada keropeng cokelat kekuningan, klo dilepas basah lagi, di tpa emang lagi nular",Impetigo,sintetis,tulisan_langsung,0
+uji-0225,"Mataku kuning banget, kata teman kulit juga. Nggak ada sakit apa-apa selain gatal dan lemas.",Jaundice,sintetis,tulisan_langsung,0
+uji-0226,"bayi umur 4 hari kok kulitnya kuning sampe perut ya, nyusunya jg males",Jaundice,sintetis,tulisan_langsung,0
+uji-0227,"Pipis saya warnanya pekat seperti teh, tinja pucat, dan bagian putih mata berubah kekuningan.",Jaundice,sintetis,tulisan_langsung,0
+uji-0228,Orang rumah kaget lihat muka gue kuning kayak kunyit. Eneg juga sih.,Jaundice,sintetis,tulisan_langsung,0
+uji-0229,"Bilirubin saya 6. Badan menguning sejak seminggu, agak gatal, dan cepat lelah.",Jaundice,sintetis,tulisan_langsung,0
+uji-0230,"Sakit kuning kali ya ini, telapak tangan sama mata berubah warna, perut agak nyeri.",Jaundice,sintetis,tulisan_langsung,1
+uji-0231,"Kulit bapak menguning perlahan, berat badannya turun, dan air seninya cokelat.",Jaundice,sintetis,tulisan_langsung,0
+uji-0232,"Tiap kecapekan atau telat makan, mata saya kuning sedikit lalu normal lagi beberapa hari kemudian.",Jaundice,sintetis,tulisan_langsung,0
+uji-0233,"Pulang dinas dari Papua, tiap dua hari sekali menggigil hebat, lalu panas, lalu banjir keringat.",Malaria,sintetis,tulisan_langsung,0
+uji-0234,"abis kerja di tambang kalimantan demam naik turun, menggigil sampe gigi gemeletuk",Malaria,sintetis,tulisan_langsung,0
+uji-0235,"Sore menggigil walau diselimuti tiga lapis, malam panas tinggi, paginya segar lagi. Besoknya terulang.",Malaria,sintetis,tulisan_langsung,0
+uji-0236,"Saya baru camping di hutan Sumba dan lupa pakai kelambu. Sekarang demam berkala, pucat, pegal.",Malaria,sintetis,tulisan_langsung,0
+uji-0237,"Suami prajurit tugas di Timika, sekarang demam menggigil, muntah, dan limpanya teraba besar.",Malaria,sintetis,tulisan_langsung,0
+uji-0238,"Dulu waktu di NTT pernah kena, minum obatnya tidak tuntas. Kini serangan dingin-panas-keringatan balik lagi.",Malaria,sintetis,tulisan_langsung,0
+uji-0239,"Seminggu setelah pulang dari pedalaman, aku kedinginan parah, kepala sakit, terus baju basah semua.",Malaria,sintetis,tulisan_langsung,0
+uji-0240,"demam ada jadwalnya, selang sehari kambuh, badan kuning dikit sm lemes kurang darah",Malaria,sintetis,tulisan_langsung,0
+uji-0241,"Kepala sebelah kiri nyut-nyutan parah, lihat cahaya nggak kuat, maunya di kamar gelap.",Migraine,sintetis,tulisan_langsung,0
+uji-0242,"sblm sakit kepala biasanya ada kilat2 zigzag di mata, trs berdenyut sebelah + mual",Migraine,sintetis,tulisan_langsung,0
+uji-0243,"Setiap menjelang haid sakit kepala sebelah datang, bisa dua hari, bunyi sendok pun mengganggu.",Migraine,sintetis,tulisan_langsung,0
+uji-0244,"Denyutannya ikut jantung di pelipis kanan, muntah dulu baru agak reda.",Migraine,sintetis,tulisan_langsung,0
+uji-0245,"Kurang tidur dan kebanyakan kopi, sekarang kepala separuh serasa dipukul palu dan mata silau.",Migraine,sintetis,tulisan_langsung,0
+uji-0246,"Saya sering terpaksa bolos karena kepala berdenyut hebat di satu sisi, bau parfum saja bikin mau muntah.",Migraine,sintetis,tulisan_langsung,0
+uji-0247,"Kambuh lagi, padahal bulan ini sudah empat kali. Bagian belakang mata kanan sakit berdenyut, suara TV ganggu banget.",Migraine,sintetis,tulisan_langsung,0
+uji-0248,"Pandangan sempat ada bintik buta berkilau dua puluh menit, habis itu setengah kepala sakit sekali.",Migraine,sintetis,tulisan_langsung,0
+uji-0249,"Lutut nenek bunyi gemeretak tiap berdiri, sakit kalau naik tangga, enakan kalau duduk.",Osteoarthristis,sintetis,tulisan_langsung,0
+uji-0250,"berat badan 98kg, dengkul kanan nyeri klo dipake jalan jauh, pagi kaku bentar doang",Osteoarthristis,sintetis,tulisan_langsung,0
+uji-0251,"Umur 63, pangkal paha sakit waktu melangkah, sudah bertahun-tahun makin parah pelan-pelan.",Osteoarthristis,sintetis,tulisan_langsung,0
+uji-0252,"Dulu atlet voli, sekarang lutut gampang bengkak habis aktivitas dan susah ditekuk buat salat.",Osteoarthristis,sintetis,tulisan_langsung,0
+uji-0253,"Rontgen lutut saya katanya bantalannya sudah tipis. Jongkok tidak bisa, jalan pincang.",Osteoarthristis,sintetis,tulisan_langsung,0
+uji-0254,"Pinggul dan lutut ngilu kalau kebanyakan berdiri, istirahat sebentar reda.",Osteoarthristis,sintetis,tulisan_langsung,0
+uji-0255,"Lutut ibu bentuknya jadi agak O, sakit setiap habis dari pasar, dan bunyi krek.",Osteoarthristis,sintetis,tulisan_langsung,0
+uji-0256,"Sendi pangkal jempol dan ujung jari saya menonjol keras, nyeri kalau meras cucian. Maklum sudah tua.",Osteoarthristis,sintetis,tulisan_langsung,0
+uji-0257,"Bapak barusan jatuh di kamar mandi, mulutnya mencong, tangan kanan nggak bisa diangkat, ngomongnya pelo!",Paralysis (brain hemorrhage),sintetis,tulisan_langsung,0
+uji-0258,"kakek mendadak lumpuh sebelah trs muntah nyemprot, ga nyambung diajak ngomong",Paralysis (brain hemorrhage),sintetis,tulisan_langsung,0
+uji-0259,"Tiba-tiba sakit kepala terhebat seumur hidup, lalu kaki dan tangan kiri saya tidak bertenaga.",Paralysis (brain hemorrhage),sintetis,tulisan_langsung,0
+uji-0260,"Ibu punya darah tinggi, pagi ini separuh badannya lemas, kesadarannya menurun, senyumnya miring.",Paralysis (brain hemorrhage),sintetis,tulisan_langsung,0
+uji-0261,"Suami habis marah-marah langsung ambruk, setengah tubuhnya tidak bisa digerakkan.",Paralysis (brain hemorrhage),sintetis,tulisan_langsung,0
+uji-0262,"Tangan kiri gue mendadak kebas dan jatuhin piring, mau ngomong susah keluar kata-katanya, kepala sakit gila.",Paralysis (brain hemorrhage),sintetis,tulisan_langsung,0
+uji-0263,"Nenek bangun tidur tidak bisa menggerakkan kaki dan lengan kirinya, matanya melirik terus ke satu arah.",Paralysis (brain hemorrhage),sintetis,tulisan_langsung,0
+uji-0264,"Teman kantor kejang lalu tidak sadar, sebelumnya bilang kepala mau pecah dan sebelah badannya mati rasa.",Paralysis (brain hemorrhage),sintetis,tulisan_langsung,0
+uji-0265,"Ulu hati perih kayak digerogoti kalau perut kosong, habis makan enakan, dua jam kemudian sakit lagi.",Peptic ulcer diseae,sintetis,tulisan_langsung,0
+uji-0266,"bab gue item kayak aspal, lambung emang sering sakit krn rajin minum obat nyeri",Peptic ulcer diseae,sintetis,tulisan_langsung,0
+uji-0267,"Sering terbangun jam dua pagi karena lambung perih, makan biskuit baru bisa tidur lagi.",Peptic ulcer diseae,sintetis,tulisan_langsung,0
+uji-0268,"Saya rutin minum obat rematik bertahun-tahun, sekarang muntah seperti ampas kopi dan perut atas nyeri.",Peptic ulcer diseae,sintetis,tulisan_langsung,0
+uji-0269,"Perut bagian atas panas menusuk sudah berbulan-bulan, kembung, dan cepat kenyang.",Peptic ulcer diseae,sintetis,tulisan_langsung,0
+uji-0270,"Dulu diendoskopi ada luka di lambung karena bakteri. Sekarang nyerinya balik, mual, nafsu makan turun.",Peptic ulcer diseae,sintetis,tulisan_langsung,0
+uji-0271,"Telat makan dikit lambung kayak disilet, makan malah kadang tambah sakit, berat badan turun.",Peptic ulcer diseae,sintetis,tulisan_langsung,0
+uji-0272,"Nyeri persis di bawah tulang dada tengah, seperti lapar tapi perih, antasida cuma nolong sebentar.",Peptic ulcer diseae,sintetis,tulisan_langsung,0
+uji-0273,"Batuk dahak kuning karat, demam tinggi menggigil, tiap narik napas dada kanan nusuk.",Pneumonia,sintetis,tulisan_langsung,0
+uji-0274,"anak napasnya cepet bgt, cuping hidung kembang kempis, panas 39 sama batuk grok grok",Pneumonia,sintetis,tulisan_langsung,0
+uji-0275,"Awalnya flu biasa, seminggu kemudian malah sesak, panas tinggi, dan batuk lendir hijau.",Pneumonia,sintetis,tulisan_langsung,0
+uji-0276,"Kakek 78 tahun batuk, mendadak bingung, napasnya memburu, bibirnya kebiruan.",Pneumonia,sintetis,tulisan_langsung,0
+uji-0277,Rontgen dada ada bercak putih di paru bawah. Saya demam menggigil dan sakit saat batuk.,Pneumonia,sintetis,tulisan_langsung,0
+uji-0278,"Badan panas dingin, batuk berdahak kental, jalan ke kamar mandi saja ngos-ngosan.",Pneumonia,sintetis,tulisan_langsung,0
+uji-0279,"Saturasi cuma 91, dada nyeri kalau tarik napas dalam, keringat dingin, lemas sekali.",Pneumonia,sintetis,tulisan_langsung,0
+uji-0280,"Bayi saya demam, napas tersengal sampai dada bawahnya cekung, batuk, dan tidak mau minum.",Pneumonia,sintetis,tulisan_langsung,0
+uji-0281,"Siku dan lututku ada bercak merah tebal bersisik putih keperakan, digaruk rontok kayak ketombe.",Psoriasis,sintetis,tulisan_langsung,0
+uji-0282,"kulit kepala bersisik tebel sampe ke jidat, udah pake sampo ketombe ga mempan, kambuh klo stres",Psoriasis,sintetis,tulisan_langsung,0
+uji-0283,"Plak merah di punggung makin lebar, kering, kadang retak berdarah. Tidak menular ke istri saya.",Psoriasis,sintetis,tulisan_langsung,0
+uji-0284,"Kuku saya berlubang-lubang kecil dan terangkat, sementara kulit siku mengelupas perak.",Psoriasis,sintetis,tulisan_langsung,0
+uji-0285,"Bertahun-tahun hilang timbul, kulit menebal dan mengelupas di tulang kering, sendi jari ikut nyeri.",Psoriasis,sintetis,tulisan_langsung,0
+uji-0286,"Ayah juga punya kulit begini: bersisik tebal di lutut, gatal perih, membaik kalau kena matahari.",Psoriasis,sintetis,tulisan_langsung,0
+uji-0287,Habis radang tenggorokan muncul bintik merah bersisik kayak tetesan di badan dan paha.,Psoriasis,sintetis,tulisan_langsung,0
+uji-0288,Sprei tiap pagi penuh serpihan kulit putih dari bercak tebal di kaki dan pinggangku.,Psoriasis,sintetis,tulisan_langsung,0
+uji-0289,"Batuk udah sebulan lebih, kadang dahaknya ada darah, malam keringetan, celana makin longgar.",Tuberculosis,sintetis,tulisan_langsung,0
+uji-0290,"bapak kos positif flek paru, skrg gue ikut batuk 3 minggu ga sembuh2 sm meriang tiap sore",Tuberculosis,sintetis,tulisan_langsung,0
+uji-0291,"Berat badan turun, nafsu makan hilang, demam ringan terus-menerus, dan batuk tidak mempan obat apotek.",Tuberculosis,sintetis,tulisan_langsung,0
+uji-0292,"Anak saya batuk lama, badannya kurus, ada benjolan di leher, dan neneknya sedang pengobatan enam bulan.",Tuberculosis,sintetis,tulisan_langsung,0
+uji-0293,Tadi batuk keluar darah segar sesendok. Sudah dua bulan badan lemas dan sumeng.,Tuberculosis,sintetis,tulisan_langsung,0
+uji-0294,"Tiap malam kausku basah keringat padahal pakai AC, dada nyeri, batuk berdahak nggak berhenti.",Tuberculosis,sintetis,tulisan_langsung,0
+uji-0295,Pernah minum OAT tapi putus di bulan ketiga. Sekarang batuk darah lagi dan makin kurus.,Tuberculosis,sintetis,tulisan_langsung,0
+uji-0296,"Batuk berkepanjangan sejak pulang dari lapas tempat saya kerja, sore hari selalu hangat, cepat lelah.",Tuberculosis,sintetis,tulisan_langsung,0
+uji-0297,"Demam sudah seminggu, tiap sore naik, lidah putih kotor, perut nggak enak, dan susah BAB.",Typhoid,sintetis,tulisan_langsung,0
+uji-0298,"sering jajan es di sekolah, skrg panas ga turun2 tiap malem tinggi, perut sakit, lemes",Typhoid,sintetis,tulisan_langsung,0
+uji-0299,"Panasnya bertahap makin tinggi dari hari ke hari, kepala sakit, tidak nafsu makan, perut kembung.",Typhoid,sintetis,tulisan_langsung,0
+uji-0300,"Tes Widal saya positif. Badan lemas, demam terutama malam, dan mual.",Typhoid,sintetis,tulisan_langsung,0
+uji-0301,"Pagi agak adem, malam 39 lagi, sudah hari kedelapan. Mulut bau dan lidah kayak dilapisi putih.",Typhoid,sintetis,tulisan_langsung,0
+uji-0302,"Anak kos nih makan di warteg terus. Demam sepuluh hari, mencret lalu malah sembelit, badan loyo.",Typhoid,sintetis,tulisan_langsung,0
+uji-0303,"Adik mengigau karena panas tinggi malam hari, perutnya nyeri, ada bintik merah muda samar di dada.",Typhoid,sintetis,tulisan_langsung,0
+uji-0304,"Dulu pernah kena tipes, sekarang kayaknya balik: meriang tiap menjelang magrib, perut begah, pusing.",Typhoid,sintetis,tulisan_langsung,1
+uji-0305,"Pipis perih kayak kebakar, baru keluar dikit udah pengen lagi, warnanya keruh.",Urinary tract infection,sintetis,tulisan_langsung,0
+uji-0306,"anyang2an dari kemaren, perut bawah sakit, kencing bau bgt",Urinary tract infection,sintetis,tulisan_langsung,0
+uji-0307,"Sering nahan kencing waktu macet, sekarang buang air kecil nyeri dan ada darahnya sedikit.",Urinary tract infection,sintetis,tulisan_langsung,0
+uji-0308,"Habis bulan madu saya jadi bolak-balik toilet, tiap berkemih panas dan tidak tuntas.",Urinary tract infection,sintetis,tulisan_langsung,0
+uji-0309,"Kencing sakit, pinggang kanan nyeri, terus menggigil demam sejak tadi malam.",Urinary tract infection,sintetis,tulisan_langsung,0
+uji-0310,"Ibu 70 tahun jadi sering ngompol, air seninya pekat menyengat, dan agak linglung.",Urinary tract infection,sintetis,tulisan_langsung,0
+uji-0311,"Perut bagian bawah tertekan, kebelet terus padahal cuma menetes.",Urinary tract infection,sintetis,tulisan_langsung,0
+uji-0312,"Anak perempuan saya nangis tiap pipis, badannya demam, dan celananya sering basah.",Urinary tract infection,sintetis,tulisan_langsung,0
+uji-0313,"Urat di betis nonjol biru berkelok-kelok, kaki berat kalau seharian berdiri jaga toko.",Varicose veins,sintetis,tulisan_langsung,0
+uji-0314,"sejak hamil anak kedua kaki muncul urat2 kayak cacing, malem suka kram",Varicose veins,sintetis,tulisan_langsung,0
+uji-0315,"Tungkai pegal dan bengkak sore hari, enakan kalau diangkat ke bantal. Pembuluhnya kelihatan ungu.",Varicose veins,sintetis,tulisan_langsung,0
+uji-0316,"Kerja guru, berdiri terus. Betis nyeri berdenyut dan ada pembuluh melingkar yang menonjol.",Varicose veins,sintetis,tulisan_langsung,0
+uji-0317,"Kulit dekat mata kaki menghitam dan gatal, di atasnya urat biru melebar.",Varicose veins,sintetis,tulisan_langsung,0
+uji-0318,"Ibu saya juga dulu begini: garis-garis ungu seperti jaring laba-laba di paha dan betis, terasa panas.",Varicose veins,sintetis,tulisan_langsung,0
+uji-0319,"Urat kaki saya membesar, tadi terbentur sedikit langsung berdarah banyak.",Varicose veins,sintetis,tulisan_langsung,0
+uji-0320,"Malu pakai rok karena betis penuh urat menonjol kebiruan, plus pegel linu tiap pulang kerja.",Varicose veins,sintetis,tulisan_langsung,0
+uji-0321,"Sebulan lalu makan kerang setengah matang, sekarang demam, mual, dan mata kuning.",hepatitis A,sintetis,tulisan_langsung,0
+uji-0322,"di pondok banyak santri kuning, makannya sepiring rame2. gue skrg eneg, lemes, kencing kyk teh",hepatitis A,sintetis,tulisan_langsung,0
+uji-0323,"Anak TK saya demam, muntah, tidak mau makan, lalu matanya kuning. Teman sekelasnya juga ada yang sama.",hepatitis A,sintetis,tulisan_langsung,0
+uji-0324,"Mulanya kayak flu, badan pegal dan panas, beberapa hari kemudian urine gelap dan kulit menguning.",hepatitis A,sintetis,tulisan_langsung,0
+uji-0325,"Suka jajan rujak di pinggir jalan yang cuci piringnya seember. Kini perut kanan sakit, mual lihat makanan, kuning.",hepatitis A,sintetis,tulisan_langsung,0
+uji-0326,"Katering kantor diduga nggak higienis, lima orang sakit liver barengan, termasuk aku: demam, lemas, muntah.",hepatitis A,sintetis,tulisan_langsung,0
+uji-0327,Kemarin demam sudah hilang tapi mata jadi kuning dan BAB pucat. Teman sekamar asrama duluan kena.,hepatitis A,sintetis,tulisan_langsung,0
+uji-0328,"Saya belum vaksin, baru pulang mudik dan makan lalapan mentah. Sekarang tidak nafsu makan, eneg, badan kuning mendadak.",hepatitis A,sintetis,tulisan_langsung,0

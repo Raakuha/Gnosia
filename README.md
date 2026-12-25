@@ -16,7 +16,7 @@ Aplikasi ini memiliki beberapa fitur utama yang mendukung fungsionalitasnya:
 
 - **AI Symptom Analyzer**: Pengguna dapat menginputkan gejala yang dirasakan, lalu sistem akan memprediksi penyakit yang paling mungkin beserta tingkat kepercayaan (confidence score) dari model.
 - **Symptom Picker**: Fitur pop-up interaktif yang menampilkan daftar 132 gejala yang dikenali model, dilengkapi fitur pencarian agar pengguna mudah memilih gejala yang sesuai.
-- **Top 3 Predictions**: Sistem menampilkan 3 kemungkinan penyakit teratas beserta persentase keyakinan model untuk masing-masing prediksi.
+- **Top 5 Predictions**: Sistem menampilkan 5 kemungkinan penyakit teratas beserta persentase keyakinan model untuk masing-masing prediksi.
 - **User Authentication**: Fitur registrasi dan login untuk memastikan data kesehatan hanya dapat diakses oleh pemilik akun.
 - **Dashboard Monitoring**: Tampilan antarmuka yang memudahkan pengguna memantau riwayat analisis kesehatan mereka.
 - **Gfit**: Halaman panduan gaya hidup sehat, mencakup panduan olahraga, nutrisi, dan mindfulness.
@@ -38,6 +38,24 @@ Aplikasi ini memiliki beberapa fitur utama yang mendukung fungsionalitasnya:
 ---
 
 ## Performa Model
+
+### Model curhat (bahasa Indonesia)
+
+TF-IDF kata dan potongan huruf + Logistic Regression, ditambah penyaring teks yang bukan gejala.
+
+| Ukuran di data uji terpisah (328 curhat, 8 per penyakit) | Hasil |
+|---|---|
+| **Penyakit yang benar masuk top 5** (curhat yang salah ditolak dihitung gagal) | **93,6%** (95% CI 90,9–96,0%) |
+| Sama, tanpa curhat yang menyebut nama penyakitnya | 93,2% |
+| Penyakit yang benar di urutan pertama (tanpa penyaring) | 81,7% |
+| Teks bukan gejala yang berhasil ditolak (55 teks) | 92,7% |
+
+> **Data latih dan data uji sama-sama sintetis**, ditulis AI, dan belum ditinjau tenaga medis. Akurasi pada curhat
+> pengguna sungguhan kemungkinan lebih rendah. Rinciannya ada di `data/README.md` dan `models/curhat_metrics.json`.
+
+Latih ulang dengan `python train_curhat.py`.
+
+### Model nama gejala (bahasa Inggris)
 
 Berikut perbandingan performa antara model utama (Logistic Regression + TF-IDF) dan model pembanding (BERT fine-tuned dengan augmentasi data):
 
@@ -222,7 +240,8 @@ GNOSIA_PROJECT/
 |---|---|---|
 | GET | `/` | Status server & model |
 | GET | `/health` | Health check |
-| POST | `/predict` | Prediksi penyakit dari gejala |
+| POST | `/predict-text` | Curhat bebas bahasa Indonesia, hasilnya 5 kemungkinan penyakit |
+| POST | `/predict` | Prediksi penyakit dari nama gejala bahasa Inggris |
 | GET | `/symptoms` | Daftar semua gejala yang dikenali |
 | GET | `/diseases` | Daftar semua penyakit yang dapat diprediksi |
 | POST | `/auth/register` | Buat akun (`name`, `email`, `password`) dan langsung login |
@@ -231,6 +250,16 @@ GNOSIA_PROJECT/
 | POST | `/auth/logout` | Akhiri sesi login |
 
 Akun disimpan di `~/.gnosia/gnosia.db`, di luar folder project supaya tidak ikut tersaji oleh `http.server`. Lokasinya bisa diganti lewat environment variable `GNOSIA_DB`. Menghapus file itu menghapus semua akun.
+
+### Contoh Request `/predict-text`
+
+```json
+{ "text": "Kepala sebelah kiri nyut-nyutan dari pagi, silau lihat lampu, terus mual" }
+```
+
+Respons berisi `status`, `message`, `predictions` (5 penyakit), `disclaimer`, dan `model_used`. `confidence` adalah
+probabilitas apa adanya dari 41 kelas, tidak dinormalisasi. Kalau teksnya bukan gejala atau terlalu samar, `status`
+bernilai `need_more_detail` dan `predictions` kosong.
 
 ### Contoh Request `/predict`
 

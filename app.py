@@ -2,8 +2,8 @@
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from typing import List, Optional
+from pydantic import BaseModel, Field
+from typing import List, Literal, Optional
 import joblib
 import re
 import numpy as np
@@ -13,6 +13,7 @@ warnings.filterwarnings("ignore")
 import pandas as pd
 
 from auth import router as auth_router
+from curhat_model import DISCLAIMER, NEED_DETAIL_MESSAGE, CurhatModel
 
 # ─────────────────────────────────────────────
 # App init
@@ -51,6 +52,14 @@ try:
 except Exception as e:
     print(f"Gagal load LR model: {e}")
     tfidf_vectorizer = lr_tfidf = label_encoder = None
+
+# Model curhat (teks bebas bahasa Indonesia)
+try:
+    curhat_model = CurhatModel(os.path.join(MODEL_DIR, "curhat_model.pkl"))
+    print("Model curhat loaded!")
+except Exception as e:
+    print(f"Gagal load model curhat: {e}")
+    curhat_model = None
 
 # Load BERT (opsional)
 try:
@@ -117,6 +126,7 @@ def root():
         "app": "Gnosia API",
         "status": "running",
         "models_available": {
+            "curhat": curhat_model is not None,
             "lr_tfidf": lr_tfidf is not None,
             "bert": BERT_AVAILABLE
         }
@@ -200,6 +210,32 @@ def predict(req: PredictRequest):
             status_code=400,
             detail=f"Model '{model_choice}' tidak dikenal. Pilih: 'lr_tfidf' atau 'bert'"
         )
+
+class PredictTextRequest(BaseModel):
+    text: str = Field(max_length=5000)
+    top_n: int = Field(default=5, ge=1, le=10)
+
+class PredictTextResponse(BaseModel):
+    status: Literal["ok", "need_more_detail"]
+    message: str
+    predictions: List[Prediction]
+    disclaimer: str
+    model_used: str
+
+@app.post("/predict-text", response_model=PredictTextResponse)
+def predict_text(req: PredictTextRequest):
+    """Curhat bebas -> kemungkinan penyakit. Persentase apa adanya, tidak dinormalisasi."""
+    if curhat_model is None:
+        raise HTTPException(status_code=503, detail="Model curhat belum terload")
+
+    ranked = curhat_model.predict(req.text, req.top_n)
+    return PredictTextResponse(
+        status="need_more_detail" if ranked is None else "ok",
+        message=NEED_DETAIL_MESSAGE if ranked is None else "Ini kemungkinan yang paling cocok dengan ceritamu.",
+        predictions=[Prediction(disease=d.strip(), confidence=c) for d, c in ranked or []],
+        disclaimer=DISCLAIMER,
+        model_used="Curhat TF-IDF + Logistic Regression",
+    )
 
 @app.get("/symptoms")
 def list_symptoms():

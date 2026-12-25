@@ -1,0 +1,56 @@
+id,text,jenis,asal,metode
+bg-uji-0001,met pagi semuanya,sapaan,sintetis,tulisan_langsung
+bg-uji-0002,"halo dokter, boleh konsultasi sebentar?",sapaan,sintetis,tulisan_langsung
+bg-uji-0003,haii kak lagi sibuk ga,sapaan,sintetis,tulisan_langsung
+bg-uji-0004,waalaikumsalam,sapaan,sintetis,tulisan_langsung
+bg-uji-0005,punten,sapaan,sintetis,tulisan_langsung
+bg-uji-0006,yuhuu ada yang jaga nggak,sapaan,sintetis,tulisan_langsung
+bg-uji-0007,good morning,sapaan,sintetis,tulisan_langsung
+bg-uji-0008,oke deh thanks infonya,basa_basi,sintetis,tulisan_langsung
+bg-uji-0009,siap laksanakan,basa_basi,sintetis,tulisan_langsung
+bg-uji-0010,wah keren juga ternyata,basa_basi,sintetis,tulisan_langsung
+bg-uji-0011,gapapa santai aja,basa_basi,sintetis,tulisan_langsung
+bg-uji-0012,"dadah, lanjut besok lagi",basa_basi,sintetis,tulisan_langsung
+bg-uji-0013,haha bisa aja kamu,basa_basi,sintetis,tulisan_langsung
+bg-uji-0014,tombol kirimnya kok nggak bisa dipencet,soal_aplikasi,sintetis,tulisan_langsung
+bg-uji-0015,"lupa kata sandi nih, harus klik apa",soal_aplikasi,sintetis,tulisan_langsung
+bg-uji-0016,apakah percakapan ini disimpan?,soal_aplikasi,sintetis,tulisan_langsung
+bg-uji-0017,bahasa inggris bisa juga?,soal_aplikasi,sintetis,tulisan_langsung
+bg-uji-0018,kok hasilnya selalu sama sih,soal_aplikasi,sintetis,tulisan_langsung
+bg-uji-0019,ongkir toko kesehatannya berapa ke Bandung,soal_aplikasi,sintetis,tulisan_langsung
+bg-uji-0020,semalam bola skornya berapa,obrolan,sintetis,tulisan_langsung
+bg-uji-0021,mau liburan ke Jogja naik kereta enaknya jam segini berapa tiketnya,obrolan,sintetis,tulisan_langsung
+bg-uji-0022,tanaman di teras layu semua karena lupa disiram,obrolan,sintetis,tulisan_langsung
+bg-uji-0023,rekomendasi novel misteri dong,obrolan,sintetis,tulisan_langsung
+bg-uji-0024,adikku baru diterima kuliah di ITB,obrolan,sintetis,tulisan_langsung
+bg-uji-0025,wifi rumah lemot dari kemarin,obrolan,sintetis,tulisan_langsung
+bg-uji-0026,bantu bikin caption buat foto pantai,obrolan,sintetis,tulisan_langsung
+bg-uji-0027,siapa presiden pertama Indonesia,obrolan,sintetis,tulisan_langsung
+bg-uji-0028,"sahabatku pindah kota, sepi rasanya",curhat_emosi,sintetis,tulisan_langsung
+bg-uji-0029,gue malu salah ngomong pas presentasi tadi,curhat_emosi,sintetis,tulisan_langsung
+bg-uji-0030,mertua ikut campur terus urusan rumah tangga kami,curhat_emosi,sintetis,tulisan_langsung
+bg-uji-0031,usaha warungku lagi seret pembeli,curhat_emosi,sintetis,tulisan_langsung
+bg-uji-0032,pengen resign tapi takut nganggur,curhat_emosi,sintetis,tulisan_langsung
+bg-uji-0033,seneng deh akhirnya lulus juga,curhat_emosi,sintetis,tulisan_langsung
+bg-uji-0034,ga tau nih rasanya ga beres aja,terlalu_samar,sintetis,tulisan_langsung
+bg-uji-0035,aku lagi ga fit dok,terlalu_samar,sintetis,tulisan_langsung
+bg-uji-0036,kondisi saya menurun belakangan ini,terlalu_samar,sintetis,tulisan_langsung
+bg-uji-0037,hari ini badan kok gini ya,terlalu_samar,sintetis,tulisan_langsung
+bg-uji-0038,gejala saya aneh pokoknya,terlalu_samar,sintetis,tulisan_langsung
+bg-uji-0039,kayaknya penyakitku kambuh,terlalu_samar,sintetis,tulisan_langsung
+bg-uji-0040,bedanya tipes sama DBD apa sih,tanya_umum,sintetis,tulisan_langsung
+bg-uji-0041,penderita asam urat boleh makan bayam?,tanya_umum,sintetis,tulisan_langsung
+bg-uji-0042,imunisasi campak umur berapa,tanya_umum,sintetis,tulisan_langsung
+bg-uji-0043,psoriasis termasuk penyakit keturunan bukan?,tanya_umum,sintetis,tulisan_langsung
+bg-uji-0044,kalori sepiring nasi padang kira-kira berapa,tanya_umum,sintetis,tulisan_langsung
+bg-uji-0045,jam buka puskesmas hari Sabtu,tanya_umum,sintetis,tulisan_langsung
+bg-uji-0046,"alhamdulillah sehat, cuma penasaran sama fiturnya",sehat,sintetis,tulisan_langsung
+bg-uji-0047,hasil check up bagus semua kok,sehat,sintetis,tulisan_langsung
+bg-uji-0048,nggak lagi ngerasain apa pun,sehat,sintetis,tulisan_langsung
+bg-uji-0049,ini saya cuma ngetes buat tugas kuliah,sehat,sintetis,tulisan_langsung
+bg-uji-0050,"dulu pernah sakit, kini udah pulih seratus persen",sehat,sintetis,tulisan_langsung
+bg-uji-0051,jkjkjk hfhf,acak,sintetis,tulisan_langsung
+bg-uji-0052,...,acak,sintetis,tulisan_langsung
+bg-uji-0053,tralala trilili,acak,sintetis,tulisan_langsung
+bg-uji-0054,098765,acak,sintetis,tulisan_langsung
+bg-uji-0055,wkwkwkwkwk hshshs,acak,sintetis,tulisan_langsung
