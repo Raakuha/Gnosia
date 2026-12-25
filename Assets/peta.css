@@ -43,8 +43,14 @@
     font-family: var(--font-read); font-size: 0.9375rem; line-height: 1.45; letter-spacing: 0;
 }
 .peta-gawat a { color: var(--signal); font-weight: 700; }
-/* Fokus keyboard tidak berhenti di balik baris yang menempel */
-.peta-hud { scroll-padding-bottom: 80px; }
+/* Bagian atas panel ikut menempel dengan latarnya sendiri: tombol akun melayang di situ,
+   jadi kartu yang digulir lewat di belakangnya, tidak tertutup tombol. */
+.peta-hud::before {
+    content: ""; position: sticky; top: -82px; z-index: 1; flex-shrink: 0; height: 70px; margin: -82px -30px -4px -24px;
+    background: var(--scan), linear-gradient(270deg, rgb(22, 32, 42), rgb(20, 29, 38));
+}
+/* Fokus keyboard tidak berhenti di balik bagian yang menempel */
+.peta-hud { scroll-padding: 76px 0 80px; }
 .peta-daftar a {
     position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 7px 16px 8px 22px;
     background: var(--scan), var(--panel); color: var(--white); text-decoration: none; border-left: 6px solid var(--mark, var(--teal-mid));
@@ -117,6 +123,7 @@
     .peta { grid-template-columns: minmax(0, 1fr) minmax(300px, 340px); }
     .peta-hud { padding-right: 22px; }
     .peta-gawat { margin-right: -22px; padding-right: 22px; }
+    .peta-hud::before { margin-right: -22px; }
 }
 @media (max-width: 760px) {
     .peta { display: flex; flex-direction: column; height: auto; overflow: visible; }
@@ -124,6 +131,7 @@
     .peta-planet { top: 34%; width: 190%; }
     .peta-view { order: -1; height: calc(min(66svh, 520px) + var(--atas)); min-height: calc(400px + var(--atas)); perspective: 1300px; }
     .peta-hud { overflow: visible; padding: 26px 18px 34px; border-top: 2px solid var(--teal-mid); border-left: 0; background: var(--scan), var(--space); }
+    .peta-hud::before { display: none; }
     html:has(.peta-gawat) { scroll-padding-bottom: 76px; }
     .peta-gawat { bottom: 0; margin: -6px -18px -34px; padding: 11px 18px calc(13px + env(safe-area-inset-bottom)); background: var(--scan), var(--space); }
     .pemandu { grid-template-columns: minmax(0, 1fr) 64px; }
