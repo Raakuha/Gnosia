@@ -619,14 +619,14 @@ function showAuthError(form, message) {
     box.textContent = message;
 }
 
-// Dipakai form login dan daftar; data-auth pada form berisi "login" atau "register"
-async function handleAuth(event) {
+// Kirim isi form ke /auth/<action>. Kalau gagal, tampilkan pesannya dan kembalikan null.
+async function postAuth(event, action) {
     event.preventDefault();
     const form = event.target;
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     try {
-        const response = await fetch(`${API_URL}/auth/${form.dataset.auth}`, {
+        const response = await fetch(`${API_URL}/auth/${action}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
@@ -636,15 +636,22 @@ async function handleAuth(event) {
         if (!response.ok) {
             showAuthError(form, typeof data.detail === "string"
                 ? data.detail : "Please check your details and try again.");
-            return;
+            return null;
         }
-        saveUser(data);
+        return data;
     } catch (err) {
         showAuthError(form, "Could not connect to the server. Make sure the backend is running.");
-        return;
+        return null;
     } finally {
         button.disabled = false;
     }
+}
+
+// Dipakai form login, daftar, dan reset; data-auth pada form berisi nama aksinya
+async function handleAuth(event) {
+    const user = await postAuth(event, event.target.dataset.auth);
+    if (!user) return;
+    saveUser(user);
 
     // Kembali ke halaman asal kalau ada, atau ke beranda
     const redirect = localStorage.getItem("redirectAfterLogin");
