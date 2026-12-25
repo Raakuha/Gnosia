@@ -87,7 +87,7 @@ function renderSymptomGrid(list) {
   document.getElementById('symptomGrid').innerHTML = list.map(s =>
     `<button type="button" class="key" data-symptom="${s}" aria-pressed="${selectedSymptoms.has(s)}"
       onclick="toggleSymptom(this.dataset.symptom)">${capitalize(s)}</button>`
-  ).join('') || '<p>Gejala itu tidak ada di daftar. Coba kata lain, atau tulis langsung di ceritamu.</p>';
+  ).join('') || '<p>Gejalanya nggak ada di daftar. Coba kata lain, atau tulis langsung di ceritamu aja.</p>';
 }
 
 function toggleSymptom(s) {
@@ -100,7 +100,7 @@ function updateSelectedCount() {
   const names = [...selectedSymptoms];
   document.getElementById('selectedCount').textContent = names.length
     ? `${names.length} dipilih: ${names.join(', ')}`
-    : 'Belum ada yang dipilih.';
+    : 'Belum ada yang kamu pilih.';
 }
 
 function filterSymptoms() {
@@ -189,7 +189,7 @@ async function fetchPredictions(text) {
 async function handleSearch() {
   const text = document.getElementById('mainSearch').value.trim();
   if (!text) {
-    showStoryError('Tulis dulu apa yang kamu rasakan.');
+    showStoryError('Tulis dulu apa yang kamu rasain, ya.');
     document.getElementById('mainSearch').focus();
     return;
   }
@@ -203,7 +203,7 @@ async function handleSearch() {
   const button = document.getElementById('analyzeBtn');
   button.disabled = true;
   button.textContent = 'Sebentar...';
-  area.innerHTML = `<h2 tabindex="-1">Membaca ceritamu</h2>${naraReply('<div class="reading-bar"></div>')}`;
+  area.innerHTML = `<h2 tabindex="-1">Lagi baca ceritamu</h2>${naraReply('<div class="reading-bar"></div>')}`;
   startNaraReply(area, 'pikir', 'Sebentar ya, kubaca dulu ceritamu.');
   showResultArea(area);
 
@@ -214,9 +214,9 @@ async function handleSearch() {
   } catch (err) {
     console.error(err);
     area.innerHTML = `
-      <h2 tabindex="-1">Ceritamu belum terbaca</h2>
+      <h2 tabindex="-1">Ceritamu belum kebaca</h2>
       ${naraReply()}`;
-    startNaraReply(area, 'serius', 'Server tidak menjawab. Ceritamu masih ada di kotak, jadi kamu bisa mencoba lagi sebentar lagi.');
+    startNaraReply(area, 'serius', 'Server-nya lagi nggak jawab. Ceritamu masih aman di kotak, coba lagi sebentar lagi, ya.');
   } finally {
     button.disabled = false;
     button.textContent = 'Cek gejalaku';
@@ -234,7 +234,7 @@ function showResultArea(area) {
 
 function renderNeedMoreDetail(area, message) {
   area.innerHTML = `
-    <h2 tabindex="-1">Ceritakan sedikit lagi</h2>
+    <h2 tabindex="-1">Ceritain sedikit lagi, dong</h2>
     ${naraReply()}
     <div class="result-actions"><button type="button" class="act act-main" onclick="editStory()">Tambah cerita</button></div>`;
   startNaraReply(area, 'sapa', message);
@@ -286,7 +286,7 @@ function renderResult(area, text, data) {
       <button type="button" class="act" onclick="editStory()">Ubah cerita</button>
     </div>
     <p class="story-error" id="pdfError" role="alert"></p>
-    <p class="result-how">Persen menunjukkan seberapa cocok ceritamu dengan tiap penyakit menurut model. Sisanya terbagi ke penyakit lain.</p>
+    <p class="result-how">Persennya nunjukin seberapa cocok ceritamu sama tiap penyakit menurut model. Sisanya kebagi ke penyakit lain.</p>
     </div></div>`;
   // Peringatan dan tanda IGD tampil langsung, hanya kalimat pembuka Nara yang diketik
   startNaraReply(area, 'serius', `Dari ceritamu, yang paling mendekati ${displayName(predictions[0])}. Baca dulu penjelasannya, ya.`);
@@ -341,7 +341,7 @@ async function toggleCondition(i) {
   document.querySelectorAll('.result-toggle').forEach(other => other.setAttribute('aria-expanded', other === button && !panel.hidden));
   if (panel.hidden || panel.dataset.loaded) return;
 
-  panel.innerHTML = '<p>Memuat penjelasan...</p>';
+  panel.innerHTML = '<p>Lagi ambil penjelasannya...</p>';
   try {
     const rec = await loadRecommendation(_lastResult, _lastResult.predictions[i].disease);
     const level = ['mild', 'moderate', 'severe'].includes(rec.severity_level) ? rec.severity_level : 'moderate';
@@ -353,7 +353,7 @@ async function toggleCondition(i) {
     panel.dataset.loaded = 'true';
   } catch (err) {
     console.warn('Penjelasan penyakit gagal dimuat:', err.message);
-    panel.innerHTML = '<p>Penjelasan penyakit ini belum bisa dimuat. Tutup lalu buka lagi untuk mencoba ulang.</p>';
+    panel.innerHTML = '<p>Penjelasannya belum bisa dimuat. Tutup terus buka lagi buat coba ulang.</p>';
   }
 }
 
@@ -382,7 +382,7 @@ async function saveResultAsPDF() {
     generatePDF(result);
   } catch (err) {
     console.error(err);
-    error.textContent = 'PDF belum bisa dibuat. Periksa koneksi internetmu, lalu coba lagi.';
+    error.textContent = 'PDF-nya belum bisa dibuat. Cek koneksi internetmu, terus coba lagi.';
   }
 }
 
@@ -500,12 +500,12 @@ async function postAuth(event, action) {
         const data = await response.json();
         if (!response.ok) {
             showAuthError(form, typeof data.detail === "string"
-                ? data.detail : "Periksa lagi isianmu, lalu coba sekali lagi.");
+                ? data.detail : "Cek lagi isianmu, terus coba sekali lagi.");
             return null;
         }
         return data;
     } catch (err) {
-        showAuthError(form, "Server tidak menjawab. Pastikan backend sudah menyala.");
+        showAuthError(form, "Server-nya nggak jawab. Pastiin backend udah nyala, ya.");
         return null;
     } finally {
         button.disabled = false;
@@ -530,7 +530,7 @@ async function handleLogout() {
         const response = await fetch(`${API_URL}/auth/logout`, { method: "POST", credentials: "include" });
         if (!response.ok) throw new Error(`Server error: ${response.status}`);
     } catch (err) {
-        alert("Belum bisa keluar karena server tidak menjawab. Coba lagi sebentar lagi.");
+        alert("Belum bisa keluar karena server-nya nggak jawab. Coba lagi sebentar lagi, ya.");
         return;
     }
     // Cerita keluhan bersifat pribadi, jadi ikut dihapus saat keluar
@@ -762,7 +762,7 @@ function showLoginDialog(message) {
         <h2 id="loginDialogTitle">Masuk dulu, ya</h2>
         <p>${escapeHtml(message)} Belum punya akun? <a href="register.html">Daftar gratis</a>.</p>
         <div class="dialog-actions">
-            <button type="button" class="act">Nanti saja</button>
+            <button type="button" class="act">Nanti aja</button>
             <a href="loqin.html" class="act act-main">Masuk</a>
         </div>`;
     dialog.querySelector("button").addEventListener("click", () => dialog.close());
@@ -778,14 +778,14 @@ function guardedProductModal(productId) {
         return;
     }
     localStorage.setItem("redirectAfterLogin", "health-store.html");
-    showLoginDialog("Info lengkap produk hanya untuk yang sudah punya akun.");
+    showLoginDialog("Info lengkap produknya khusus buat yang udah punya akun.");
 }
 
 function guardedGfitNav(event, page) {
     if (localStorage.getItem("isLoggedIn")) return;
     event.preventDefault();
     localStorage.setItem("redirectAfterLogin", page);
-    showLoginDialog("Panduan lengkapnya hanya untuk yang sudah punya akun.");
+    showLoginDialog("Panduan lengkapnya khusus buat yang udah punya akun.");
 }
 
 function openProductModal(id) {

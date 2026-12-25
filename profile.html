@@ -53,12 +53,12 @@
             <div class="profile-actions">
                 <button type="button" class="act act-main" onclick="openEdit()">Ubah data</button>
                 <button type="button" class="act" onclick="handleLogout()">Keluar</button>
-                <p>Data selain nama dan email hanya disimpan di browser ini.</p>
+                <p>Data selain nama dan email cuma disimpan di browser ini.</p>
             </div>
         </div>
 
         <section class="section section-side">
-            <h2>Tips hari ini</h2>
+            <h2>Tips dari Nara hari ini</h2>
             <p class="tip" id="dailyTip"></p>
         </section>
     </main>
@@ -107,10 +107,10 @@
     <script src="script/script.js?v=20261225e"></script>
     <script>
         const TIPS = [
-            "Minum sekitar 8 gelas air sehari supaya tubuh tidak kekurangan cairan.",
-            "Sempatkan bergerak 30 menit hari ini. Jalan kaki juga dihitung.",
-            "Tidur 7 sampai 9 jam supaya badan sempat pulih.",
-            "Isi setengah piringmu dengan sayur dan buah.",
+            "Minum sekitar 8 gelas air sehari biar badan nggak kekurangan cairan.",
+            "Sempetin gerak 30 menit hari ini. Jalan kaki juga dihitung, lho.",
+            "Tidur 7 sampai 9 jam biar badan sempat pulih.",
+            "Isi setengah piringmu pakai sayur dan buah, ya.",
             "Lagi penat? Tarik napas pelan lima kali, baru lanjut lagi."
         ];
         document.getElementById("dailyTip").textContent = TIPS[new Date().getDay() % TIPS.length];

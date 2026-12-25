@@ -2,14 +2,20 @@
 .peta {
     position: relative; display: grid; grid-template-columns: minmax(330px, 410px) minmax(0, 1fr);
     min-height: max(600px, calc(100svh - 64px)); overflow: hidden;
-    background: #111827 url('gnosia/angkasa.webp') 78% 20% / cover;
+    background: #03050a;
 }
-.peta::after { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--scan); pointer-events: none; }
+/* Langit gelap dengan bintang jauh (digambar script/peta.js) dan planet di tengah belakang kapal */
+.peta-langit { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); max-width: none; pointer-events: none;
+    transform: translate(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px)); }
+.peta-kelip { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(200, 225, 255, 0.7); animation: kelip 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes kelip { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 50% { opacity: 1; transform: none; } }
+.peta-planet { position: absolute; left: 50%; top: 40%; width: min(118%, 1500px); max-width: none; pointer-events: none;
+    transform: translate(calc(-50% + var(--px, 0) * -14px), calc(-50% + var(--py, 0) * -9px)); }
 
 /* ── Panel kiri ── */
 .peta-hud {
     position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; padding: 34px 26px 30px var(--gutter-l, 34px);
-    background: linear-gradient(90deg, rgba(23, 33, 43, 0.94), rgba(23, 33, 43, 0.8)); border-right: 2px solid var(--teal-mid);
+    background: var(--scan), linear-gradient(90deg, rgba(23, 33, 43, 0.96), rgba(23, 33, 43, 0.86)); border-right: 2px solid var(--teal-mid);
 }
 .peta-kode { color: var(--teal-pale); font: 300 0.875rem/1 var(--font-label); letter-spacing: 0.32em; text-transform: uppercase; }
 .peta-hud h1 { margin-top: -6px; font-size: clamp(2rem, 1.6rem + 1.2vw, 2.625rem); line-height: 1.15; }
@@ -89,9 +95,10 @@
     .peta-hud { padding-left: 22px; }
 }
 @media (max-width: 760px) {
-    .peta { display: flex; flex-direction: column; min-height: 0; background-position: 70% 0; background-size: auto 520px; background-repeat: no-repeat; background-color: var(--space); }
+    .peta { display: flex; flex-direction: column; min-height: 0; }
+    .peta-planet { top: 34%; width: 190%; }
     .peta-view { order: -1; height: min(66svh, 520px); min-height: 400px; perspective: 1300px; }
-    .peta-hud { padding: 26px 18px 34px; border-top: 2px solid var(--teal-mid); border-right: 0; background: var(--space); }
+    .peta-hud { padding: 26px 18px 34px; border-top: 2px solid var(--teal-mid); border-right: 0; background: var(--scan), var(--space); }
     .pemandu { grid-template-columns: 64px minmax(0, 1fr); }
     .pemandu-wajah { width: 64px; }
     .pemandu-kata { min-height: 68px; font-size: 1rem; }

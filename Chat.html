@@ -99,7 +99,7 @@
             container.innerHTML = activeDoctor.messages.map(msg => `
                 <div class="msg msg-${msg.from}">
                     <div class="msg-text">${escapeHtml(msg.text)}</div>
-                    <div class="msg-time">${msg.typed ? "Tidak terkirim. Ini cuma contoh, jadi tidak ada dokter yang membalas." : msg.time}</div>
+                    <div class="msg-time">${msg.typed ? "Nggak terkirim. Ini cuma contoh, jadi nggak ada dokter yang bales." : msg.time}</div>
                 </div>`).join("");
             container.scrollTop = container.scrollHeight;
         }

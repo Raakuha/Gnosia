@@ -36,7 +36,7 @@
         },
         komunikasi: {
             nama: "Ruang komunikasi", page: "Chat.html", x: 305, y: 118, w: 200, h: 212, pintu: "s", kode: "KOM-03", warna: C.sky,
-            kata: "Mau ngobrol langsung sama dokter? Lewat sini.",
+            kata: "Ini contoh ruang chat dokter. Belum ada dokter beneran yang bales, ya.",
             perabot: [[14, 14, 172, 30, 18, C.white], [24, 18, 42, 4, 34, C.sky, 18], [80, 18, 42, 4, 34, C.sky, 18], [136, 18, 42, 4, 34, C.sky, 18],
                 [36, 62, 18, 18, 12, C.dark], [92, 62, 18, 18, 12, C.dark], [148, 62, 18, 18, 12, C.dark],
                 [70, 118, 60, 60, 12, C.white], [94, 142, 12, 12, 34, C.sky, 12]]
@@ -184,6 +184,48 @@
         dek.append(kamu);
     }
 
+    // ── Langit: bintang jauh yang kecil dan redup, beberapa berkelip ──
+    const langit = document.getElementById("petaLangit");
+    function bintang() {
+        if (!langit) return;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const w = langit.clientWidth, h = langit.clientHeight;
+        langit.width = Math.round(w * dpr); langit.height = Math.round(h * dpr);
+        const g = langit.getContext("2d");
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const bg = g.createRadialGradient(w * 0.5, h * 0.42, 0, w * 0.5, h * 0.42, Math.max(w, h) * 0.75);
+        bg.addColorStop(0, "#0b1220"); bg.addColorStop(0.55, "#060a13"); bg.addColorStop(1, "#020308");
+        g.fillStyle = bg; g.fillRect(0, 0, w, h);
+        let seed = 7;
+        const acak = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const warna = ["255,255,255", "214,228,255", "255,236,214", "200,240,240"];
+        const n = Math.round(w * h / 1700);
+        for (let i = 0; i < n; i++) {
+            const x = acak() * w, y = acak() * h, k = acak();
+            const r = k < 0.72 ? 0.3 + acak() * 0.35 : k < 0.96 ? 0.6 + acak() * 0.4 : 1 + acak() * 0.5;
+            const a = k < 0.72 ? 0.25 + acak() * 0.4 : 0.55 + acak() * 0.4;
+            const c = warna[Math.floor(acak() * warna.length)];
+            if (r > 1) {
+                const glow = g.createRadialGradient(x, y, 0, x, y, r * 4);
+                glow.addColorStop(0, `rgba(${c},${a * 0.5})`); glow.addColorStop(1, `rgba(${c},0)`);
+                g.fillStyle = glow; g.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+            }
+            g.fillStyle = `rgba(${c},${a})`;
+            g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+        }
+        view.querySelectorAll(".peta-kelip").forEach(el => el.remove());
+        if (diam.matches) return;
+        for (let i = 0; i < 14; i++) {
+            const el = document.createElement("i");
+            el.className = "peta-kelip";
+            el.style.left = `${(acak() * 100).toFixed(2)}%`;
+            el.style.top = `${(acak() * 100).toFixed(2)}%`;
+            el.style.animationDelay = `${(-acak() * 3.2).toFixed(2)}s`;
+            el.style.animationDuration = `${(2.4 + acak() * 2.4).toFixed(2)}s`;
+            view.insertBefore(el, langit.nextSibling);
+        }
+    }
+
     // ── Ukuran pas layar ──
     function ukur() {
         const vw = view.clientWidth, vh = view.clientHeight;
@@ -236,6 +278,8 @@
     function ikut() {
         geser.x += (tuju.x - geser.x) * 0.08;
         geser.y += (tuju.y - geser.y) * 0.08;
+        view.style.setProperty("--px", geser.x.toFixed(4));
+        view.style.setProperty("--py", geser.y.toFixed(4));
         if (!sibuk && !dek.getAnimations().length) pasang({ ...rest, rz: rest.rz + geser.x * 4, rx: rest.rx - geser.y * 3 });
         jalan = Math.abs(tuju.x - geser.x) + Math.abs(tuju.y - geser.y) > 0.002;
         if (jalan) requestAnimationFrame(ikut);
@@ -265,8 +309,14 @@
     // ── Sambungkan ──
     bangun();
     ukur();
+    bintang();
     buka();
-    addEventListener("resize", () => { if (!sibuk) ukur(); });
+    let ubah = 0;
+    addEventListener("resize", () => {
+        if (!sibuk) ukur();
+        clearTimeout(ubah);
+        ubah = setTimeout(bintang, 150);
+    });
 
     daftar.querySelectorAll("a").forEach(a => {
         const r = RUANG[a.dataset.ruang];

@@ -7,7 +7,7 @@
         "gfit-meditation.html": "Cari posisi yang nyaman, terus ikuti timernya pelan-pelan aja.",
         "mealplan.html": "Lihat contoh isi piringnya, terus sesuaikan sama menu kamu sehari-hari.",
         "health-store.html": "Klik produknya buat lihat dosis dan aturan pakainya. Baca dulu sebelum beli, ya.",
-        "Chat.html": "Tulis pertanyaanmu ke dokter di sini. Kalau keadaannya gawat, langsung telepon 119.",
+        "Chat.html": "Ini masih contoh, belum ada dokter yang bales. Kalau keadaannya gawat, langsung telepon 119.",
         "profile.html": "Ini kabinmu. Nama dan data akunmu bisa diubah di sini.",
         "loqin.html": "Masuk dulu, ya. Habis itu aku antar lagi ke tempat tadi.",
         "register.html": "Halo, kru baru! Isi datanya, terus kita mulai keliling kapal.",
