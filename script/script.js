@@ -3,7 +3,7 @@
 // ─────────────────────────────────────────────
 // Host disamakan dengan halaman web, karena cookie login tidak dikirim
 // dari localhost ke 127.0.0.1 atau sebaliknya.
-const API_URL = `http://${window.location.hostname === "localhost" ? "localhost" : "127.0.0.1"}:8000`;
+const API_URL = `http://${window.location.hostname === "localhost" ? "localhost" : "127.0.0.1"}:8010`;
 
 // ─────────────────────────────────────────────
 // DAFTAR GEJALA

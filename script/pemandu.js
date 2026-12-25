@@ -1,5 +1,6 @@
-// Nara versi chibi: menyapa di pojok tiap halaman, lalu mengecil jadi tombol kecil.
-// Sapaan penuh hanya sekali per halaman dalam satu sesi; setelah itu cukup tombolnya.
+// Nara versi chibi: menyapa di pojok kanan bawah tiap halaman, lalu pergi supaya tidak
+// menutupi isi halaman. Setelah itu Nara bisa dipanggil lagi lewat tombol kecil di menu atas.
+// Sapaan otomatis hanya sekali per halaman dalam satu sesi.
 (function () {
     const KATA = {
         "gfit.html": "Ini Pusat Gfit. Pilih panduan yang pengin kamu coba duluan, ya.",
@@ -18,24 +19,37 @@
     if (!kata) return;
 
     const diam = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const CHIBI = "Assets/gnosia/nara-chibi.webp?v=1";
     const el = document.createElement("aside");
     el.className = "pemandu-mini";
+    el.id = "pemanduMini";
     el.setAttribute("aria-label", "Nara, pemandu kapal");
+    el.hidden = true;
     el.innerHTML = `
-        <div class="pm-kata" id="pmKata">
+        <div class="pm-kata">
             <p class="pm-nama">Nara</p>
             <p class="pm-isi"><span class="sr-only" role="status"></span><span class="pm-ketik" aria-hidden="true"></span></p>
             <a href="peta.html" class="pm-peta">Mau ke ruang lain? Buka peta</a>
             <button type="button" class="pm-tutup" aria-label="Tutup pesan Nara"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2.5"/></svg></button>
         </div>
-        <button type="button" class="pm-nara" aria-controls="pmKata" aria-label="Nara, pemandu kapal">
-            <img class="pm-penuh" src="Assets/gnosia/nara-chibi.webp?v=1" width="307" height="640" alt="">
-        </button>`;
+        <img class="pm-nara" src="${CHIBI}" width="307" height="640" alt="">`;
     document.body.append(el);
 
-    const tombol = el.querySelector(".pm-nara");
+    // Tombol pemanggil: di menu atas, atau di sampul halaman masuk/daftar yang tidak punya menu.
+    const dok = document.createElement("button");
+    dok.type = "button";
+    dok.className = "pm-dok";
+    dok.setAttribute("aria-controls", "pemanduMini");
+    dok.setAttribute("aria-expanded", "false");
+    dok.setAttribute("aria-label", "Panggil Nara");
+    dok.title = "Panggil Nara";
+    dok.innerHTML = `<img src="${CHIBI}" width="307" height="640" alt="">`;
+    const nav = document.querySelector(".site-nav");
+    if (nav) nav.insertBefore(dok, nav.querySelector(".nav-account"));
+    else document.querySelector(".auth-cover")?.append(dok);
+
     const ketik = el.querySelector(".pm-ketik");
-    let tunggu = 0, huruf = 0;
+    let tunggu = 0, huruf = 0, sejak = 0;
 
     function tulis() {
         clearInterval(huruf);
@@ -49,29 +63,74 @@
             if (i >= kata.length) clearInterval(huruf);
         }, 26);
     }
-    function atur(buka) {
+    // Pilih pojok yang paling sedikit menutupi isi halaman: kanan bawah dulu, lalu kanan atas
+    // (di bawah menu), lalu kiri bawah. Tombol dan kolom isian dihitung lebih berat dari teks.
+    const POSISI = ["kanan-bawah", "kanan-atas", "kiri-bawah"];
+    const PENTING = "a[href], button, input, textarea, select, [role='button']";
+    function tempatkan() {
+        const menu = document.querySelector(".site-nav");
+        el.style.setProperty("--pm-atas", `${Math.max(0, menu ? menu.getBoundingClientRect().bottom : 0) + 12}px`);
+        const sasaran = [];
+        document.querySelectorAll(`main :is(${PENTING}, .msg, h1, h2, h3, p, li, img)`).forEach(e => {
+            if (e.closest("[aria-hidden='true'], .pemandu-mini, .pm-dok")) return;
+            const r = e.getBoundingClientRect();
+            if (r.width && r.height && r.bottom > 0 && r.top < innerHeight) sasaran.push([r, e.matches(PENTING) && !e.matches(".logo") ? 10 : 1]);
+        });
+        el.classList.add("pm-ukur");
+        let terbaik = POSISI[0], skor = Infinity;
+        for (const pos of POSISI) {
+            el.dataset.posisi = pos;
+            const kotak = [el.querySelector(".pm-kata"), el.querySelector(".pm-nara")].map(e => e.getBoundingClientRect());
+            let s = 0;
+            for (const [r, berat] of sasaran) for (const k of kotak) {
+                const x = Math.min(r.right, k.right) - Math.max(r.left, k.left);
+                const y = Math.min(r.bottom, k.bottom) - Math.max(r.top, k.top);
+                if (x > 0 && y > 0) s += x * y * berat;
+            }
+            if (s < skor) { skor = s; terbaik = pos; }
+            if (!s) break;
+        }
+        el.dataset.posisi = terbaik;
+        el.classList.remove("pm-ukur");
+    }
+    function buka(otomatis) {
         clearTimeout(tunggu);
-        el.classList.toggle("buka", buka);
-        tombol.setAttribute("aria-expanded", String(buka));
-        if (buka) tulis();
+        el.hidden = false;
+        el.classList.remove("pergi");
+        tempatkan();
+        dok.setAttribute("aria-expanded", "true");
+        sejak = scrollY;
+        tulis();
+        if (otomatis) tunggu = setTimeout(tutup, 4500 + kata.length * 26);
+    }
+    function tutup() {
+        clearTimeout(tunggu);
+        clearInterval(huruf);
+        if (el.hidden) return;
+        dok.setAttribute("aria-expanded", "false");
+        if (diam) { el.hidden = true; return; }
+        el.classList.add("pergi");
+        setTimeout(() => { if (el.classList.contains("pergi")) el.hidden = true; }, 260);
     }
 
     let dilihat = [];
     try { dilihat = JSON.parse(sessionStorage.getItem("naraSapa") || "[]"); } catch (e) { /* abaikan */ }
-    const sapa = !dilihat.includes(page);
-    atur(false);
-    if (sapa) {
+    if (!dilihat.includes(page)) {
         try { sessionStorage.setItem("naraSapa", JSON.stringify([...dilihat, page])); } catch (e) { /* abaikan */ }
         const tiba = document.documentElement.classList.contains("tiba");
-        setTimeout(() => {
-            atur(true);
-            tunggu = setTimeout(() => atur(false), 7000 + kata.length * 26);
-        }, tiba ? 900 : 400);
+        setTimeout(() => buka(true), tiba ? 900 : 400);
     }
 
-    tombol.addEventListener("click", () => atur(!el.classList.contains("buka")));
-    el.querySelector(".pm-tutup").addEventListener("click", () => { atur(false); tombol.focus(); });
-    el.addEventListener("focusin", () => clearTimeout(tunggu));
+    dok.addEventListener("click", () => (el.hidden ? buka(false) : tutup()));
+    el.querySelector(".pm-tutup").addEventListener("click", () => { tutup(); dok.focus(); });
+    // Ketuk balonnya (selain tautan peta) juga menutup, seperti notifikasi biasa.
+    el.querySelector(".pm-kata").addEventListener("click", e => { if (!e.target.closest("a, button")) tutup(); });
     el.addEventListener("pointerenter", () => clearTimeout(tunggu));
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && el.classList.contains("buka")) atur(false); });
+    el.addEventListener("focusin", () => clearTimeout(tunggu));
+
+    // Begitu pengguna mulai memakai halaman, Nara menyingkir.
+    document.addEventListener("pointerdown", e => { if (!el.contains(e.target) && !dok.contains(e.target)) tutup(); });
+    document.addEventListener("focusin", e => { if (!el.contains(e.target) && e.target !== dok && e.target.matches("input, textarea, select")) tutup(); });
+    addEventListener("scroll", () => { if (!el.hidden && Math.abs(scrollY - sejak) > 80) tutup(); }, { passive: true });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !el.hidden) tutup(); });
 })();

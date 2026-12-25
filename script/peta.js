@@ -301,9 +301,6 @@
             g.animate([{ transform: "translateZ(120px)" }, { transform: "none" }],
                 { duration: 760, delay: tunda + 380 + i * 70, easing: "cubic-bezier(0.34, 1.36, 0.64, 1)", fill: "backwards" });
         });
-        dek.querySelectorAll(".dek-label").forEach((l, i) => {
-            l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: tunda + 900 + i * 70, fill: "backwards" });
-        });
     }
 
     // ── Sambungkan ──
