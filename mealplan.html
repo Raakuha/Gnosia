@@ -1,381 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balanced Meal Planning | Gnosia Gfit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Isi piring seimbang | Gnosia Gfit</title>
+    <meta name="description" content="Cara membagi isi piring supaya gizinya seimbang, dengan contoh menu satu hari.">
     <link rel="stylesheet" href="Assets/style.css">
     <style>
-        * { box-sizing: border-box; }
-
-        .nav-profile-btn {
-            width: 36px; height: 36px; border-radius: 50%;
-            background: var(--primary); display: flex;
-            align-items: center; justify-content: center;
-            color: white; text-decoration: none;
-            transition: background 0.2s, transform 0.2s; flex-shrink: 0;
-        }
-        .nav-profile-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
-
-        /* ── Hero ── */
-        .meal-hero {
-            position: relative;
-            margin: 0 8%;
-            border-radius: 20px;
-            overflow: hidden;
-            height: 380px;
-        }
-        .meal-hero img {
-            width: 100%; height: 100%;
-            object-fit: cover; object-position: center 40%;
-        }
-        .meal-hero-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to right, rgba(10,20,60,0.78) 50%, rgba(10,20,60,0.15));
-            display: flex; flex-direction: column;
-            justify-content: center; padding: 0 48px;
-        }
-        .meal-hero h1 {
-            font-size: 2.4rem; font-weight: 800;
-            color: white; margin-bottom: 16px; line-height: 1.2; max-width: 440px;
-        }
-        .meal-hero p {
-            font-size: 0.88rem; color: rgba(255,255,255,0.82);
-            max-width: 420px; line-height: 1.75;
-        }
-
-        /* ── Portion Section ── */
-        .portion-section {
-            padding: 60px 8%;
-            text-align: center;
-        }
-        .portion-section h2 {
-            font-size: 1.8rem; font-weight: 800;
-            color: var(--text-dark); margin-bottom: 10px;
-        }
-        .portion-section .sub {
-            font-size: 0.88rem; color: var(--text-light);
-            max-width: 620px; margin: 0 auto 40px; line-height: 1.6;
-        }
-        .portion-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-        }
-        .portion-card {
-            background: white;
-            border-radius: 16px;
-            padding: 28px 20px 24px;
-            text-align: center;
-            box-shadow: 0 2px 14px rgba(0,0,0,0.06);
-            transition: transform 0.25s, box-shadow 0.25s;
-            display: flex; flex-direction: column; align-items: center;
-        }
-        .portion-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(59,130,246,0.13); }
-        .portion-icon {
-            width: 56px; height: 56px;
-            background: var(--primary);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: white; font-size: 1.3rem;
-            margin-bottom: 16px; flex-shrink: 0;
-        }
-        .portion-card h4 {
-            font-size: 0.95rem; font-weight: 700;
-            color: var(--primary); margin-bottom: 12px;
-        }
-        .portion-card p {
-            font-size: 0.8rem; color: var(--text-light);
-            line-height: 1.65; margin-bottom: 18px; flex: 1;
-        }
-        .portion-tag {
-            display: inline-block;
-            background: #d1fae5; color: #065f46;
-            font-size: 0.72rem; font-weight: 700;
-            padding: 4px 12px; border-radius: 20px;
-        }
-
-        /* ── Meal Plan Section ── */
-        .meal-plan-section { padding: 20px 8% 60px; }
-        .meal-plan-header {
-            display: flex; justify-content: space-between;
-            align-items: flex-start; margin-bottom: 8px;
-        }
-        .meal-plan-header h2 {
-            font-size: 1.7rem; font-weight: 800; color: var(--text-dark);
-        }
-        .download-btn {
-            display: flex; align-items: center; gap: 8px;
-            border: 1.5px solid #cbd5e1; background: white;
-            color: var(--text-dark); font-size: 0.85rem; font-weight: 600;
-            padding: 10px 20px; border-radius: 10px; cursor: pointer;
-            font-family: 'Poppins', sans-serif; transition: all 0.2s;
-            text-decoration: none; flex-shrink: 0;
-        }
-        .download-btn:hover { border-color: var(--primary); color: var(--primary); }
-        .meal-plan-sub {
-            font-size: 0.85rem; color: var(--text-light);
-            margin-bottom: 32px; line-height: 1.6;
-        }
-
-        .meals-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-        .meal-card {
-            background: white;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-            transition: transform 0.25s, box-shadow 0.25s;
-        }
-        .meal-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
-        .meal-card-img-wrap {
-            position: relative; height: 220px; overflow: hidden;
-        }
-        .meal-card-img-wrap img {
-            width: 100%; height: 100%; object-fit: cover;
-            transition: transform 0.4s;
-        }
-        .meal-card:hover .meal-card-img-wrap img { transform: scale(1.05); }
-        .meal-label {
-            position: absolute; top: 14px; left: 14px;
-            background: white; color: var(--text-dark);
-            font-size: 0.75rem; font-weight: 700;
-            padding: 4px 12px; border-radius: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-        }
-        .meal-card-body { padding: 20px 22px 24px; }
-        .meal-card-body h3 {
-            font-size: 1rem; font-weight: 700;
-            color: var(--text-dark); margin-bottom: 10px;
-        }
-        .meal-card-body p {
-            font-size: 0.82rem; color: var(--text-light);
-            line-height: 1.65; margin-bottom: 16px;
-        }
-        .meal-macros {
-            display: flex; gap: 20px;
-        }
-        .macro {
-            font-size: 0.78rem; color: var(--text-light); font-weight: 500;
-        }
-        .macro span { color: var(--text-dark); font-weight: 700; }
-
-        /* ── Footer ── */
-        .workout-footer {
-            background: #1e3a8a; color: #c7d7f5;
-            padding: 40px 8% 24px; margin-top: 20px;
-        }
-        .wf-grid {
-            display: grid; grid-template-columns: 1.2fr repeat(3,1fr);
-            gap: 40px; max-width: 1200px; margin: 0 auto 32px;
-        }
-        .wf-brand { display: flex; align-items: flex-start; gap: 10px; }
-        .wf-brand-icon {
-            width: 28px; height: 28px; background: var(--primary);
-            border-radius: 8px; display: flex; align-items: center;
-            justify-content: center; color: white; font-size: 0.9rem;
-            flex-shrink: 0; margin-top: 2px;
-        }
-        .wf-brand-text .name { font-size: 1rem; font-weight: 700; color: white; }
-        .wf-brand-text .desc { font-size: 0.78rem; color: #93c5fd; margin-top: 6px; line-height: 1.5; }
-        .wf-col h4 {
-            font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.08em; color: white; margin-bottom: 14px;
-        }
-        .wf-col ul { list-style: none; }
-        .wf-col li { margin-bottom: 8px; }
-        .wf-col a { color: #93c5fd; text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
-        .wf-col a:hover { color: white; }
-        .wf-bottom {
-            text-align: center; padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            font-size: 0.8rem; color: #64a0e4;
-        }
-
-        @media (max-width: 768px) {
-            .meal-hero { margin: 0; border-radius: 0; height: 280px; }
-            .meal-hero-overlay { padding: 0 24px; }
-            .portion-grid { grid-template-columns: 1fr 1fr; }
-            .meals-grid { grid-template-columns: 1fr; }
-            .wf-grid { grid-template-columns: 1fr 1fr; }
-        }
+        .plate { display: grid; grid-template: 1fr 1fr / 1fr 1fr; width: min(280px, 100%); aspect-ratio: 1; margin-top: var(--space-5); border: 10px solid var(--paper); border-radius: 50%; outline: var(--stroke); font-weight: 700; overflow: hidden; }
+        .plate span { display: grid; place-items: center; }
+        .plate-veg { grid-row: 1 / 3; background: var(--leaf-cover); border-right: var(--stroke); }
+        .plate-pro { background: var(--coral-cover); border-bottom: var(--stroke); }
+        .plate-carb { background: var(--sun); }
+        .meals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
+        .meal img { width: 100%; height: 230px; margin-bottom: var(--space-4); border: var(--stroke); border-radius: var(--radius); object-fit: cover; }
+        .meal h3 span { display: block; color: var(--muted); font-size: var(--text-body); font-weight: 700; }
+        .meal p { margin-top: var(--space-2); }
+        .meal-facts { font-weight: 700; font-variant-numeric: tabular-nums; }
+        @media (max-width: 860px) { .meals { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); } }
     </style>
+    <script>
+        if (!localStorage.getItem("isLoggedIn")) {
+            window.location.href = "loqin.html";
+        }
+    </script>
 </head>
-
-<script>
-    if (!localStorage.getItem("isLoggedIn")) {
-        window.location.href = "loqin.html";
-    }
-</script>
-
-<body style="background: #f8fafc;">
-
-    <!-- Navigation -->
-    <nav>
+<body class="book-gfit">
+    <header class="site-nav">
         <a href="index.html" class="logo">Gnosia</a>
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <a href="index.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Home</a>
-            <a href="health-store.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Health Store</a>
-            <a href="gfit.html" style="text-decoration: none; color: var(--primary); font-weight: 600; border-bottom: 2px solid var(--primary); padding-bottom: 2px;">Gfit</a>
-            <a href="Chat.html" style="text-decoration: none; color: var(--text-dark); font-weight: 600;">Chat</a>
-            <a href="profile.html" class="nav-profile-btn" title="Profile">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                </svg>
-            </a>
+        <nav class="nav-links" aria-label="Menu utama">
+            <a href="index.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>Beranda</a>
+            <a href="gfit.html" class="nav-link" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6M6.500 6v12M17.500 6v12M21 9v6M6.500 12h11"/></svg>Gfit</a>
+            <a href="health-store.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>Toko</a>
+            <a href="Chat.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-6 5z"/></svg>Chat</a>
+        </nav>
+        <div class="nav-account nav-guest" hidden>
+            <a href="loqin.html" class="btn btn-small">Masuk</a>
+            <a href="register.html" class="btn btn-primary btn-small nav-join">Daftar</a>
         </div>
-    </nav>
-
-    <!-- Hero -->
-    <div style="padding: 28px 0 0;">
-        <div class="meal-hero animate-up">
-            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1400&auto=format&fit=crop" alt="Balanced Meal">
-            <div class="meal-hero-overlay">
-                <h1>Balanced Meal Planning</h1>
-                <p>Improve your health and support your fitness goals with a balanced nutrition plan designed to provide sustained energy, support overall wellness, and maintain long-term metabolic health.</p>
-            </div>
+        <div class="nav-account nav-user" hidden>
+            <a href="profile.html" class="btn btn-small" title="Profil"><span class="nav-greeting">Profil</span></a>
         </div>
-    </div>
+    </header>
+    <script src="script/nav.js"></script>
 
-    <!-- How to Build Your Portion -->
-    <div class="portion-section animate-up">
-        <h2>How to Build Your Portion</h2>
-        <p class="sub">Use the portion method to ensure you get all the macronutrients and micronutrients your body needs every day.</p>
-        <div class="portion-grid">
-            <div class="portion-card">
-                <div class="portion-icon">🍗</div>
-                <h4>Protein</h4>
-                <p>Fill ¼ of your plate with high-quality protein sources such as chicken, fish, eggs, tofu, or tempeh to support muscle growth and repair.</p>
-                <span class="portion-tag">Nutrition Essentials</span>
-            </div>
-            <div class="portion-card">
-                <div class="portion-icon">🌾</div>
-                <h4>Carbohydrates</h4>
-                <p>Choose complex carbohydrates such as brown rice, oats, sweet potatoes, or whole grains to provide long-lasting energy and maintain stable blood sugar levels.</p>
-                <span class="portion-tag">Energy Stability</span>
-            </div>
-            <div class="portion-card">
-                <div class="portion-icon">🥑</div>
-                <h4>Healthy Fats</h4>
-                <p>Include healthy fats from sources such as avocados, nuts, seeds, and olive oil to support hormone production and overall health.</p>
-                <span class="portion-tag">Hormonal Health</span>
-            </div>
-            <div class="portion-card">
-                <div class="portion-icon">🥦</div>
-                <h4>Vegetables</h4>
-                <p>Fill ½ of your plate with a variety of colorful vegetables to provide essential vitamins, minerals, and dietary fiber.</p>
-                <span class="portion-tag">Fiber &amp; Micronutrients</span>
-            </div>
-        </div>
-    </div>
+    <main>
+        <header class="cover">
+            <div class="label"><div class="label-in">
+                <h1>Isi piring seimbang</h1>
+                <p>Makan cukup dan beragam supaya tenagamu stabil sampai malam.</p>
+            </div></div>
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop" alt="Mangkuk berisi sayur dan biji-bijian">
+        </header>
 
-    <!-- Sample 1-Day Meal Plan -->
-    <div class="meal-plan-section animate-up">
-        <div class="meal-plan-header">
+        <section class="section section-side">
             <div>
-                <h2>Sample 1-Day Meal Plan</h2>
+                <h2>Bagi piringmu begini</h2>
+                <div class="plate" role="img" aria-label="Setengah piring sayur, seperempat protein, seperempat karbohidrat">
+                    <span class="plate-veg">Sayur</span><span class="plate-pro">Protein</span><span class="plate-carb">Karbo</span>
+                </div>
             </div>
-            <a href="#" class="download-btn" onclick="alert('PDF download coming soon!'); return false;">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                Download PDF
-            </a>
-        </div>
-        <p class="meal-plan-sub">A balanced daily meal plan designed to meet approximately 2,000 calories with an optimal macronutrient distribution.</p>
+            <ul class="ruled">
+                <li><h3>Sayur, setengah piring</h3><p>Pilih warna yang beragam untuk vitamin, mineral, dan serat.</p></li>
+                <li><h3>Protein, seperempat piring</h3><p>Ayam, ikan, telur, tahu, atau tempe untuk membangun dan memperbaiki otot.</p></li>
+                <li><h3>Karbohidrat, seperempat piring</h3><p>Nasi merah, oat, ubi, atau gandum utuh memberi tenaga lebih lama.</p></li>
+                <li><h3>Lemak sehat, secukupnya</h3><p>Alpukat, kacang, biji-bijian, dan minyak zaitun.</p></li>
+            </ul>
+        </section>
 
-        <div class="meals-grid">
-            <!-- Breakfast -->
-            <div class="meal-card">
-                <div class="meal-card-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?q=80&w=800&auto=format&fit=crop" alt="Breakfast">
-                    <span class="meal-label">Breakfast</span>
-                </div>
-                <div class="meal-card-body">
-                    <h3>Oatmeal with Berries &amp; Almonds</h3>
-                    <p>A bowl of oatmeal topped with fresh blueberries, sliced almonds, and a sprinkle of cinnamon for a nutritious and fiber-rich start to the day.</p>
-                    <div class="meal-macros">
-                        <div class="macro"><span>420 kkal</span></div>
-                        <div class="macro"><span>15g</span> Protein</div>
-                    </div>
-                </div>
+        <section class="section section-paper">
+            <h2>Contoh menu satu hari</h2>
+            <p class="section-intro">Totalnya sekitar 1.450 kkal. Tambah camilan kalau kebutuhanmu sekitar 2.000 kkal.</p>
+            <div class="meals">
+                <article class="meal">
+                    <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?q=80&w=800&auto=format&fit=crop" alt="Oatmeal dengan beri dan almond" loading="lazy">
+                    <h3><span>Sarapan</span> Oatmeal, beri, dan almond</h3>
+                    <p>Oatmeal dengan blueberry segar, irisan almond, dan sedikit kayu manis. Kaya serat untuk memulai hari.</p>
+                    <p class="meal-facts">420 kkal, 15 g protein</p>
+                </article>
+                <article class="meal">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="Salad ayam panggang dan ubi" loading="lazy">
+                    <h3><span>Makan siang</span> Salad ayam panggang dan ubi</h3>
+                    <p>Dada ayam panggang berbumbu, ubi kukus, dan salad sayur hijau dengan saus lemon.</p>
+                    <p class="meal-facts">550 kkal, 35 g protein</p>
+                </article>
+                <article class="meal">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=800&auto=format&fit=crop" alt="Salmon panggang dengan asparagus" loading="lazy">
+                    <h3><span>Makan malam</span> Salmon panggang dan asparagus</h3>
+                    <p>Salmon panggang dengan asparagus kukus, sayuran panggang, dan satu porsi nasi merah.</p>
+                    <p class="meal-facts">480 kkal, 28 g protein</p>
+                </article>
             </div>
+        </section>
+    </main>
 
-            <!-- Lunch -->
-            <div class="meal-card">
-                <div class="meal-card-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="Lunch">
-                    <span class="meal-label">Lunch</span>
-                </div>
-                <div class="meal-card-body">
-                    <h3>Grilled Chicken &amp; Sweet Potato Salad</h3>
-                    <p>Grilled chicken breast with herbs, steamed sweet potato, and mixed green salad with lemon dressing.</p>
-                    <div class="meal-macros">
-                        <div class="macro"><span>550 kkal</span></div>
-                        <div class="macro"><span>35g</span> Protein</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dinner -->
-            <div class="meal-card">
-                <div class="meal-card-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=800&auto=format&fit=crop" alt="Dinner">
-                    <span class="meal-label">Dinner</span>
-                </div>
-                <div class="meal-card-body">
-                    <h3>Grilled Salmon with Asparagus</h3>
-                    <p>Grilled salmon served with steamed asparagus, roasted vegetables, and a portion of brown rice.</p>
-                    <div class="meal-macros">
-                        <div class="macro"><span>480 kkal</span></div>
-                        <div class="macro"><span>28g</span> Protein</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="workout-footer">
-        <div class="wf-grid">
-            <div>
-                <div class="wf-brand">
-                    <div class="wf-brand-icon">+</div>
-                    <div class="wf-brand-text">
-                        <div class="name">Gnosia</div>
-                        <div class="desc">Advanced symptom checker and health companion. Not a substitute for professional medical advice.</div>
-                    </div>
-                </div>
-            </div>
-            <div class="wf-col">
-                <h4>Platform</h4>
-                <ul>
-                    <li><a href="index.html">Symptom Checker</a></li>
-                    <li><a href="Chat.html">Find a Doctor</a></li>
-                    <li><a href="health-store.html">Medicine Directory</a></li>
-                </ul>
-            </div>
-            <div class="wf-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="#">About Us</a></li>
-                    <li><a href="#">Career</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </div>
-            <div class="wf-col">
-                <h4>Legal</h4>
-                <ul>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Service</a></li>
-                    <li><a href="#">Apology</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="wf-bottom">&copy; 2026 Gnosia. All rights reserved.</div>
+    <footer class="site-footer">
+        <a href="index.html" class="logo">Gnosia</a>
+        <p>Gnosia memberi informasi kesehatan umum dan tidak menggantikan dokter. Keadaan gawat? Telepon <a href="tel:119">119</a> atau ke IGD terdekat.</p>
+        <p>&copy; 2026 Tim Gnosia</p>
     </footer>
 
     <script src="script/script.js"></script>

@@ -1,6 +1,7 @@
-"""Akun pengguna: daftar, login, logout. Data disimpan di SQLite."""
+"""Akun pengguna: daftar, login, logout, reset password. Data disimpan di SQLite."""
 import hashlib
 import hmac
+import logging
 import os
 import re
 import secrets
@@ -10,8 +11,10 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, Cookie, HTTPException, Response
+from fastapi import APIRouter, BackgroundTasks, Cookie, HTTPException, Response
 from pydantic import BaseModel, Field, field_validator
+
+import mailer
 
 # Sengaja di luar folder project: `python -m http.server` menyajikan seluruh isi
 # folder project, sehingga database di sana bisa diunduh siapa saja.
@@ -19,6 +22,12 @@ DB_PATH = Path(os.environ.get("GNOSIA_DB") or Path.home() / ".gnosia" / "gnosia.
 
 SESSION_COOKIE = "gnosia_session"
 SESSION_SECONDS = 7 * 24 * 60 * 60
+
+RESET_SECONDS = 15 * 60
+RESET_COOLDOWN = 60       # jeda minimal antar kode untuk satu akun
+RESET_MAX_ATTEMPTS = 5    # percobaan per kode
+
+logger = logging.getLogger("uvicorn.error")
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -53,6 +62,13 @@ def init_db():
                 token_hash TEXT PRIMARY KEY,
                 user_id    INTEGER NOT NULL REFERENCES users(id),
                 expires_at INTEGER NOT NULL
+            )""")
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS password_resets (
+                user_id    INTEGER PRIMARY KEY REFERENCES users(id),
+                code_hash  TEXT NOT NULL,
+                created_at INTEGER NOT NULL,
+                attempts   INTEGER NOT NULL DEFAULT 0
             )""")
 
 
@@ -107,15 +123,22 @@ class RegisterRequest(LoginRequest):
     @classmethod
     def check_email(cls, value: str) -> str:
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
-            raise ValueError("Invalid email address")
+            raise ValueError("Alamat email tidak valid")
         return value
 
     @field_validator("name")
     @classmethod
     def check_name(cls, value: str) -> str:
         if not value.strip():
-            raise ValueError("Name is required")
+            raise ValueError("Nama wajib diisi")
         return value.strip()
+
+class ForgotRequest(BaseModel):
+    email: str = Field(max_length=254)
+
+class ResetRequest(LoginRequest):
+    code: str = Field(max_length=20)
+    password: str = Field(min_length=8, max_length=128)
 
 class UserResponse(BaseModel):
     name: str
@@ -135,7 +158,7 @@ def register(req: RegisterRequest, response: Response):
                 (req.name, req.email, password_hash, int(time.time())),
             ).lastrowid
         except sqlite3.IntegrityError:
-            raise HTTPException(status_code=409, detail="This email is already registered. Please sign in.")
+            raise HTTPException(status_code=409, detail="Email ini sudah terdaftar. Silakan masuk.")
         start_session(db, response, user_id)
     return UserResponse(name=req.name, email=req.email)
 
@@ -145,7 +168,7 @@ def login(req: LoginRequest, response: Response):
         user = db.execute("SELECT * FROM users WHERE email = ?", (req.email,)).fetchone()
         valid = verify_password(req.password, user["password_hash"] if user else _DUMMY_HASH)
         if not user or not valid:
-            raise HTTPException(status_code=401, detail="Incorrect email or password.")
+            raise HTTPException(status_code=401, detail="Email atau password salah.")
         start_session(db, response, user["id"])
         return UserResponse(name=user["name"], email=user["email"])
 
@@ -159,7 +182,7 @@ def me(gnosia_session: Optional[str] = Cookie(default=None)):
             (_token_hash(gnosia_session or ""), int(time.time())),
         ).fetchone()
     if not user:
-        raise HTTPException(status_code=401, detail="Not signed in.")
+        raise HTTPException(status_code=401, detail="Kamu belum masuk.")
     return UserResponse(name=user["name"], email=user["email"])
 
 @router.post("/logout", status_code=204)
@@ -168,6 +191,67 @@ def logout(response: Response, gnosia_session: Optional[str] = Cookie(default=No
         with database() as db:
             db.execute("DELETE FROM sessions WHERE token_hash = ?", (_token_hash(gnosia_session),))
     response.delete_cookie(SESSION_COOKIE, httponly=True, samesite="lax")
+
+def send_reset_code(email: str, name: str, code: str):
+    try:
+        mailer.send_email(
+            email, f"{code} adalah kode reset password Gnosia kamu",
+            f"Halo {name},\n\nKode reset password Gnosia kamu: {code}\n"
+            f"Kode ini berlaku {RESET_SECONDS // 60} menit. Jangan berikan ke siapa pun.\n\n"
+            "Kalau kamu tidak memintanya, abaikan saja email ini.\n",
+        )
+    except Exception:
+        logger.exception("Gagal mengirim email reset password")
+
+@router.post("/forgot", status_code=202)
+def forgot(req: ForgotRequest, tasks: BackgroundTasks):
+    """Kirim kode reset. Jawabannya sama, baik email terdaftar maupun tidak."""
+    if mailer.load_config() is None:
+        raise HTTPException(status_code=503, detail="Reset password lewat email belum diaktifkan.")
+    now = int(time.time())
+    code = f"{secrets.randbelow(10**8):08d}"
+    code_hash = hash_password(code)
+    with database() as db:
+        user = db.execute("SELECT * FROM users WHERE email = ?", (req.email.strip().lower(),)).fetchone()
+        if user:
+            created = db.execute(
+                """INSERT INTO password_resets (user_id, code_hash, created_at) VALUES (?, ?, ?)
+                   ON CONFLICT (user_id) DO UPDATE
+                   SET code_hash = excluded.code_hash, created_at = excluded.created_at, attempts = 0
+                   WHERE password_resets.created_at <= excluded.created_at - ?""",
+                (user["id"], code_hash, now, RESET_COOLDOWN),
+            ).rowcount
+            if created:
+                tasks.add_task(send_reset_code, user["email"], user["name"], code)
+    return {"detail": "Kalau email itu terdaftar, kode reset sudah dikirim."}
+
+@router.post("/reset", response_model=UserResponse)
+def reset(req: ResetRequest, response: Response):
+    """Ganti password dengan kode dari email, lalu langsung login."""
+    # Percobaan dihitung dan disimpan sebelum kode diperiksa.
+    with database() as db:
+        pending = db.execute(
+            """UPDATE password_resets SET attempts = attempts + 1
+               WHERE user_id = (SELECT id FROM users WHERE email = ?)
+               AND attempts < ? AND created_at > ?
+               RETURNING user_id, code_hash""",
+            (req.email, RESET_MAX_ATTEMPTS, int(time.time()) - RESET_SECONDS),
+        ).fetchone()
+    valid = verify_password(req.code.strip(), pending["code_hash"] if pending else _DUMMY_HASH)
+    if not pending or not valid:
+        raise HTTPException(status_code=400, detail="Kode salah atau sudah kedaluwarsa.")
+
+    password_hash = hash_password(req.password)
+    with database() as db:
+        used = db.execute("DELETE FROM password_resets WHERE user_id = ? AND code_hash = ?",
+                          (pending["user_id"], pending["code_hash"])).rowcount
+        if not used:
+            raise HTTPException(status_code=400, detail="Kode salah atau sudah kedaluwarsa.")
+        user = db.execute("UPDATE users SET password_hash = ? WHERE id = ? RETURNING *",
+                          (password_hash, pending["user_id"])).fetchone()
+        db.execute("DELETE FROM sessions WHERE user_id = ?", (user["id"],))
+        start_session(db, response, user["id"])
+        return UserResponse(name=user["name"], email=user["email"])
 
 
 init_db()

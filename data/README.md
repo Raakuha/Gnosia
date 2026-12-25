@@ -74,3 +74,6 @@ dari penyakit yang sama berbagi frasa, jadi akurasi validasi dari baris itu akan
 
 Berkas `Symptom-severity.csv`, `disease_medicine.csv`, `symptom_Description.csv`, dan `symptom_precaution.csv` sudah
 ada sebelumnya. Sumber dan lisensinya tidak tercatat di repo ini.
+
+`symptom_Description.csv` dan `symptom_precaution.csv` tidak dipakai lagi oleh backend. Info penyakit yang tampil di web ada di
+`info_penyakit.json`, berbahasa Indonesia, dengan sumber (NHS, WHO, MedlinePlus, dan lainnya) di setiap penyakit. Belum ditinjau tenaga medis.

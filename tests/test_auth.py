@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from fastapi import HTTPException, Response
+from fastapi import BackgroundTasks, HTTPException, Response
 from pydantic import ValidationError
 
 import auth
@@ -70,6 +70,49 @@ class AuthTest(unittest.TestCase):
             db.execute("UPDATE sessions SET expires_at = 1")
         self.assertStatus(401, auth.me, token)
         self.assertStatus(401, auth.me, None)
+
+    def request_code(self, email="budi@example.com"):
+        """Minta kode reset; kembalikan kode yang akan dikirim, atau None."""
+        tasks = BackgroundTasks()
+        with mock.patch.object(auth.mailer, "load_config", return_value={}):
+            auth.forgot(auth.ForgotRequest(email=email), tasks)
+        return tasks.tasks[0].args[2] if tasks.tasks else None
+
+    def reset(self, code, password="passwordbaru"):
+        response = Response()
+        auth.reset(auth.ResetRequest(email="budi@example.com", code=code, password=password), response)
+        return session_token(response)
+
+    def test_reset_password(self):
+        old_session = session_token(self.response)
+        code = self.request_code()
+        new_session = self.reset(code)
+        self.assertEqual(auth.me(new_session).name, "Budi")
+        self.assertStatus(401, auth.me, old_session)
+        self.assertStatus(401, self.login, "budi@example.com", "rahasia123")
+        self.login("budi@example.com", "passwordbaru")
+        self.assertStatus(400, self.reset, code)  # hanya sekali pakai
+
+    def test_kode_hangus_setelah_lima_kali_salah(self):
+        code = self.request_code()
+        for _ in range(auth.RESET_MAX_ATTEMPTS):
+            self.assertStatus(400, self.reset, "salah")
+        self.assertStatus(400, self.reset, code)
+
+    def test_kode_kedaluwarsa_ditolak(self):
+        code = self.request_code()
+        with auth.database() as db:
+            db.execute("UPDATE password_resets SET created_at = created_at - ?", (auth.RESET_SECONDS,))
+        self.assertStatus(400, self.reset, code)
+
+    def test_kode_hanya_dikirim_ke_akun_terdaftar_dan_ada_jeda(self):
+        self.assertIsNone(self.request_code("lain@example.com"))
+        self.assertIsNotNone(self.request_code())
+        self.assertIsNone(self.request_code())
+
+    def test_forgot_tanpa_pengaturan_email(self):
+        with mock.patch.object(auth.mailer, "load_config", return_value=None):
+            self.assertStatus(503, auth.forgot, auth.ForgotRequest(email="budi@example.com"), BackgroundTasks())
 
     def test_password_dan_token_tidak_disimpan_mentah(self):
         with sqlite3.connect(auth.DB_PATH) as db:

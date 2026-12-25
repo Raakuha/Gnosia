@@ -1,0 +1,1320 @@
+{
+  "catatan": "Disusun Claude berdasarkan sumber yang tercantum di setiap penyakit, ditambah beberapa saran umum, dalam bahasa Indonesia. Tingkat keparahan (severity, skala 1-7) adalah penilaian umum Claude. Belum ditinjau tenaga medis. Kunci penyakit harus sama dengan label model.",
+  "diperbarui": "2026-12-25",
+  "reviewed": false,
+  "penyakit": {
+    "(vertigo) Paroymsal  Positional Vertigo": {
+      "name": "Vertigo posisi (BPPV)",
+      "severity": 2,
+      "description": "Rasa berputar yang muncul saat posisi kepala berubah, misalnya saat berguling di kasur atau mendongak. Penyebabnya butiran kalsium kecil yang lepas di telinga bagian dalam.",
+      "first_aid": [
+        "Segera duduk begitu terasa pusing supaya tidak jatuh.",
+        "Berbaring diam di ruangan yang tenang dan gelap sampai rasa berputar mereda.",
+        "Gerakkan kepala pelan-pelan dan hindari posisi yang memicu pusing.",
+        "Saat bangun, duduk dulu di tepi kasur sebelum berdiri."
+      ],
+      "precautions": [
+        "Tidur dengan kepala sedikit lebih tinggi, memakai dua bantal atau lebih.",
+        "Jongkok untuk mengambil barang, jangan membungkuk.",
+        "Nyalakan lampu kalau bangun malam hari.",
+        "Tanyakan ke dokter soal manuver Epley, gerakan kepala yang biasanya membantu."
+      ],
+      "emergency_signs": [
+        "Wajah turun sebelah, lengan atau kaki lemah, atau bicara pelo.",
+        "Penglihatan ganda atau hilang.",
+        "Pendengaran tiba-tiba hilang.",
+        "Tidak bisa dibangunkan."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Vertigo",
+          "url": "https://www.nhs.uk/conditions/vertigo/"
+        },
+        {
+          "title": "MedlinePlus: Benign positional vertigo",
+          "url": "https://medlineplus.gov/ency/article/001420.htm"
+        }
+      ]
+    },
+    "AIDS": {
+      "name": "AIDS (HIV stadium lanjut)",
+      "severity": 6,
+      "description": "Kumpulan penyakit serius yang muncul ketika infeksi HIV tidak diobati dan daya tahan tubuh sudah sangat lemah. HIV belum bisa disembuhkan, tetapi obat antiretroviral membuat kebanyakan orang bisa hidup sehat dan panjang umur.",
+      "first_aid": [
+        "Kalau mungkin terpapar HIV dalam 72 jam terakhir, segera ke IGD atau layanan HIV untuk meminta obat pencegahan darurat (PEP).",
+        "Kalau paparannya sudah lebih dari 72 jam, lakukan tes HIV. Hasil di halaman ini tidak bisa memastikan HIV.",
+        "Kalau kamu sudah didiagnosis HIV dan muncul demam, batuk, atau diare, hubungi dokter yang merawatmu.",
+        "Jangan menghentikan obat antiretroviral tanpa arahan dokter."
+      ],
+      "precautions": [
+        "Minum obat antiretroviral setiap hari sesuai jadwal.",
+        "Pakai kondom saat berhubungan seks.",
+        "Jangan berbagi jarum suntik.",
+        "Tanyakan ke dokter soal PrEP kalau kamu berisiko tertular."
+      ],
+      "emergency_signs": [
+        "Sesak napas berat.",
+        "Leher kaku dengan sakit kepala hebat.",
+        "Kejang, tiba-tiba bingung, atau sulit dibangunkan.",
+        "Batuk darah."
+      ],
+      "sources": [
+        {
+          "title": "NHS: HIV and AIDS",
+          "url": "https://www.nhs.uk/conditions/hiv-and-aids/"
+        },
+        {
+          "title": "WHO: HIV and AIDS",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+        },
+        {
+          "title": "NHS: Tuberculosis",
+          "url": "https://www.nhs.uk/conditions/tuberculosis-tb/"
+        },
+        {
+          "title": "NHS: Pneumonia",
+          "url": "https://www.nhs.uk/conditions/pneumonia/"
+        }
+      ]
+    },
+    "Acne": {
+      "name": "Jerawat",
+      "severity": 2,
+      "description": "Kondisi kulit yang umum, berupa bintik atau benjolan di wajah, dada, atau punggung. Tingkatnya dari ringan sampai berat.",
+      "first_aid": [
+        "Bersihkan wajah dua kali sehari dengan pembersih yang lembut.",
+        "Jangan memencet atau menggaruk jerawat karena bisa meninggalkan bekas.",
+        "Coba obat bebas yang mengandung benzoil peroksida atau asam salisilat. Tanyakan cara pakainya ke apoteker."
+      ],
+      "precautions": [
+        "Pilih produk berlabel non-comedogenic (tidak menyumbat pori).",
+        "Hapus riasan sebelum tidur.",
+        "Jangan menggosok kulit terlalu keras.",
+        "Periksa ke dokter kalau jerawat banyak, dalam, nyeri, atau berbekas."
+      ],
+      "emergency_signs": [
+        "Kulit merah, panas, dan bengkak disertai demam tinggi, jantung berdebar, atau badan sangat lemas."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Acne",
+          "url": "https://www.nhs.uk/conditions/acne/"
+        },
+        {
+          "title": "NHS: Cellulitis",
+          "url": "https://www.nhs.uk/conditions/cellulitis/"
+        }
+      ]
+    },
+    "Alcoholic hepatitis": {
+      "name": "Hepatitis akibat alkohol",
+      "severity": 6,
+      "description": "Peradangan hati karena minum alkohol berlebihan dalam waktu lama. Sebagian kerusakan masih bisa pulih kalau berhenti minum alkohol.",
+      "first_aid": [
+        "Segera periksa ke dokter, jangan menunggu gejalanya memburuk.",
+        "Kalau kamu terbiasa minum banyak, jangan berhenti mendadak sendirian karena bisa berbahaya. Minta bantuan dokter untuk berhenti dengan aman.",
+        "Jangan minum obat apa pun, termasuk parasetamol dan jamu, sebelum bertanya ke dokter."
+      ],
+      "precautions": [
+        "Berhenti minum alkohol sepenuhnya dengan pendampingan medis.",
+        "Makan bergizi seimbang.",
+        "Cari dukungan dari keluarga atau layanan kecanduan."
+      ],
+      "emergency_signs": [
+        "Muntah darah.",
+        "BAB hitam atau berdarah.",
+        "Tiba-tiba bingung, bicara kacau, atau sangat mengantuk.",
+        "Nyeri perut.",
+        "Sesak napas."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Alcohol-related liver disease",
+          "url": "https://www.nhs.uk/conditions/alcohol-related-liver-disease-arld/"
+        },
+        {
+          "title": "MedlinePlus: Hepatitis",
+          "url": "https://medlineplus.gov/ency/article/001154.htm"
+        }
+      ]
+    },
+    "Allergy": {
+      "name": "Alergi",
+      "severity": 2,
+      "description": "Reaksi tubuh terhadap sesuatu yang biasanya tidak berbahaya, seperti makanan, serbuk sari, debu, atau gigitan serangga. Kebanyakan ringan, tetapi sebagian bisa mengancam nyawa.",
+      "first_aid": [
+        "Jauhi pemicunya, misalnya makanan, debu, atau hewan.",
+        "Untuk ruam yang gatal, tempelkan kompres dingin.",
+        "Tanyakan ke apoteker soal obat antihistamin untuk gejala ringan.",
+        "Kalau muncul tanda bahaya, segera pakai suntikan adrenalin (auto-injector) kalau punya, lalu hubungi 119.",
+        "Sambil menunggu, baringkan orangnya dengan kaki terangkat dan jangan biarkan berdiri atau berjalan. Kalau sulit bernapas, bantu duduk perlahan."
+      ],
+      "precautions": [
+        "Catat dan hindari pemicu alergimu.",
+        "Beri tahu tenaga medis soal alergimu setiap berobat.",
+        "Periksa ke dokter kalau belum tahu pemicunya."
+      ],
+      "emergency_signs": [
+        "Bibir, mulut, tenggorokan, atau lidah tiba-tiba bengkak.",
+        "Napas sangat cepat, berbunyi, atau terasa tercekik.",
+        "Tenggorokan terasa sempit atau sulit menelan.",
+        "Kulit, bibir, atau lidah pucat, biru, atau keabu-abuan.",
+        "Tiba-tiba bingung, sangat mengantuk, atau pingsan."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Allergies",
+          "url": "https://www.nhs.uk/conditions/allergies/"
+        },
+        {
+          "title": "NHS: Anaphylaxis",
+          "url": "https://www.nhs.uk/conditions/anaphylaxis/"
+        },
+        {
+          "title": "MedlinePlus: Allergic reactions",
+          "url": "https://medlineplus.gov/ency/article/000005.htm"
+        }
+      ]
+    },
+    "Arthritis": {
+      "name": "Radang sendi (artritis)",
+      "severity": 4,
+      "description": "Kondisi yang membuat satu atau beberapa sendi nyeri, bengkak, dan kaku sehingga sulit digerakkan.",
+      "first_aid": [
+        "Istirahatkan sendi yang sedang nyeri, tetapi tetap bergerak ringan sebisanya.",
+        "Tanyakan ke apoteker atau dokter soal obat pereda nyeri yang aman untukmu.",
+        "Periksa ke dokter kalau nyeri atau bengkak tidak hilang dalam beberapa hari."
+      ],
+      "precautions": [
+        "Olahraga ringan secara rutin, seperti berenang, jalan kaki, atau yoga.",
+        "Jaga berat badan supaya beban sendi berkurang.",
+        "Jangan merokok dan batasi alkohol.",
+        "Makan bergizi seimbang."
+      ],
+      "emergency_signs": [
+        "Satu sendi tiba-tiba sangat nyeri dan bengkak.",
+        "Sendi merah atau panas disertai demam atau menggigil."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Arthritis",
+          "url": "https://www.nhs.uk/conditions/arthritis/"
+        },
+        {
+          "title": "NHS: Septic arthritis",
+          "url": "https://www.nhs.uk/conditions/septic-arthritis/"
+        }
+      ]
+    },
+    "Bronchial Asthma": {
+      "name": "Asma",
+      "severity": 4,
+      "description": "Penyakit saluran napas yang membuat napas sesak, berbunyi, atau batuk. Asma belum bisa disembuhkan, tetapi gejalanya bisa dikendalikan dengan obat yang tepat.",
+      "first_aid": [
+        "Duduk tegak dan usahakan tetap tenang.",
+        "Pakai inhaler pelega (biasanya biru): 1 semprotan setiap 30 sampai 60 detik, paling banyak 10 semprotan. Kalau rencana dari doktermu berbeda, ikuti rencana itu.",
+        "Kalau tidak punya inhaler, memburuk, atau tidak membaik setelah batas semprotan, hubungi 119.",
+        "Kalau 10 menit kemudian belum membaik dan ambulans belum datang, ulangi inhaler dengan batas yang sama."
+      ],
+      "precautions": [
+        "Selalu bawa inhaler.",
+        "Hindari pemicu seperti asap, polusi, serbuk sari, dan bulu hewan.",
+        "Jangan merokok.",
+        "Tanyakan ke dokter sebelum minum aspirin atau ibuprofen karena bisa memicu asma pada sebagian orang."
+      ],
+      "emergency_signs": [
+        "Tidak punya inhaler saat serangan.",
+        "Tidak membaik setelah memakai inhaler sampai batas maksimal.",
+        "Terlalu sesak untuk berbicara.",
+        "Bibir atau kulit pucat, biru, atau keabu-abuan."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Asthma",
+          "url": "https://www.nhs.uk/conditions/asthma/"
+        },
+        {
+          "title": "NHS: Pneumonia",
+          "url": "https://www.nhs.uk/conditions/pneumonia/"
+        }
+      ]
+    },
+    "Cervical spondylosis": {
+      "name": "Pengapuran tulang leher (spondilosis servikal)",
+      "severity": 4,
+      "description": "Nyeri atau kaku leher karena tulang dan bantalan leher menua. Umum terjadi setelah usia 40 tahun, dan banyak orang tidak merasakan gejala.",
+      "first_aid": [
+        "Gerakkan leher dengan lembut dan perlahan, jangan dipaksa.",
+        "Perbaiki posisi duduk dan kepala.",
+        "Minum parasetamol atau ibuprofen sesuai aturan pakai kalau aman untukmu.",
+        "Segera periksa ke dokter kalau lengan atau kaki terasa lemah atau kesemutan."
+      ],
+      "precautions": [
+        "Lakukan latihan leher ringan secara rutin.",
+        "Jaga postur saat bekerja dan memakai ponsel.",
+        "Periksa ke dokter kalau nyeri lebih dari beberapa minggu."
+      ],
+      "emergency_signs": [
+        "Tiba-tiba sulit berjalan.",
+        "Tidak bisa menahan BAK atau BAB.",
+        "Tangan tiba-tiba sulit dikendalikan, misalnya susah mengancingkan baju.",
+        "Wajah turun sebelah, lengan atau kaki lemah, atau bicara pelo."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Cervical spondylosis",
+          "url": "https://www.nhs.uk/conditions/cervical-spondylosis/"
+        }
+      ]
+    },
+    "Chicken pox": {
+      "name": "Cacar air",
+      "severity": 2,
+      "description": "Infeksi virus yang mudah menular dan paling sering menyerang anak. Bintiknya gatal dan berisi cairan. Biasanya sembuh sendiri dalam 1 sampai 2 minggu.",
+      "first_aid": [
+        "Minum yang cukup. Kalau anak susah minum, coba es loli.",
+        "Minum parasetamol untuk demam dan nyeri sesuai aturan pakai.",
+        "Mandi air sejuk, lalu keringkan dengan ditepuk-tepuk.",
+        "Potong kuku dan jangan menggaruk bintiknya.",
+        "Jangan minum ibuprofen kecuali atas anjuran dokter, dan jangan memberi aspirin pada anak di bawah 16 tahun."
+      ],
+      "precautions": [
+        "Tetap di rumah sampai semua bintik mengering, biasanya sekitar 5 hari sejak bintik pertama.",
+        "Jauhi ibu hamil, bayi baru lahir, dan orang dengan daya tahan tubuh lemah.",
+        "Pakai baju longgar.",
+        "Segera hubungi dokter kalau kamu hamil atau daya tahan tubuhmu lemah."
+      ],
+      "emergency_signs": [
+        "Napas lebih sesak dari biasanya.",
+        "Kulit merah, panas, dan bengkak disertai demam tinggi, jantung berdebar, atau badan sangat lemas.",
+        "Anak menunjukkan tanda kekurangan cairan, misalnya jarang buang air kecil.",
+        "Bayi baru lahir tertular cacar air."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Chickenpox",
+          "url": "https://www.nhs.uk/conditions/chickenpox/"
+        },
+        {
+          "title": "NHS: Cellulitis",
+          "url": "https://www.nhs.uk/conditions/cellulitis/"
+        }
+      ]
+    },
+    "Chronic cholestasis": {
+      "name": "Kolestasis kronis (aliran empedu terhambat)",
+      "severity": 4,
+      "description": "Aliran empedu dari hati melambat atau tersumbat dalam waktu lama. Gejalanya antara lain gatal, kulit atau mata kuning, urine gelap, dan tinja pucat.",
+      "first_aid": [
+        "Periksa ke dokter secepatnya, terutama kalau kulit atau mata menguning, supaya penyebabnya ditemukan.",
+        "Catat semua obat yang kamu minum, karena beberapa obat bisa menjadi penyebabnya. Jangan menghentikan obat resep tanpa bertanya ke dokter.",
+        "Jangan minum obat baru, suplemen, atau jamu sebelum bertanya ke dokter.",
+        "Untuk gatal yang mengganggu, minta obat pereda gatal ke dokter."
+      ],
+      "precautions": [
+        "Hindari alkohol.",
+        "Makan bergizi seimbang.",
+        "Ikuti jadwal kontrol dan pemeriksaan hati."
+      ],
+      "emergency_signs": [
+        "Muntah darah.",
+        "BAB hitam atau berdarah.",
+        "Tiba-tiba bingung, bicara kacau, atau sangat mengantuk."
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus: Cholestasis",
+          "url": "https://medlineplus.gov/ency/article/000215.htm"
+        },
+        {
+          "title": "MedlinePlus: Hepatitis",
+          "url": "https://medlineplus.gov/ency/article/001154.htm"
+        },
+        {
+          "title": "NHS: Jaundice",
+          "url": "https://www.nhs.uk/conditions/jaundice/"
+        }
+      ]
+    },
+    "Common Cold": {
+      "name": "Batuk pilek (selesma)",
+      "severity": 2,
+      "description": "Infeksi virus ringan pada hidung dan tenggorokan. Biasanya membaik sendiri tanpa antibiotik.",
+      "first_aid": [
+        "Istirahat dan banyak minum.",
+        "Berkumur air garam untuk meredakan sakit tenggorokan (bukan untuk anak kecil).",
+        "Hirup uap hangat untuk melegakan hidung, hati-hati dengan air panas.",
+        "Tanyakan ke apoteker soal parasetamol, ibuprofen, atau obat pelega hidung."
+      ],
+      "precautions": [
+        "Cuci tangan dengan sabun sesering mungkin.",
+        "Tutup mulut dengan tisu saat batuk atau bersin, lalu buang tisunya.",
+        "Jangan berbagi handuk atau gelas.",
+        "Periksa ke dokter kalau demam lebih dari 3 hari atau tidak membaik setelah 10 hari."
+      ],
+      "emergency_signs": [
+        "Sulit bernapas sampai susah berbicara.",
+        "Bibir atau kulit pucat atau kebiruan.",
+        "Batuk darah.",
+        "Tiba-tiba bingung."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Common cold",
+          "url": "https://www.nhs.uk/conditions/common-cold/"
+        },
+        {
+          "title": "NHS: Pneumonia",
+          "url": "https://www.nhs.uk/conditions/pneumonia/"
+        }
+      ]
+    },
+    "Dengue": {
+      "name": "Demam berdarah (DBD)",
+      "severity": 6,
+      "description": "Infeksi virus dengue yang ditularkan lewat gigitan nyamuk. Kebanyakan ringan, tetapi bisa menjadi berat dan mengancam nyawa. Tanda bahaya sering muncul justru setelah demam turun.",
+      "first_aid": [
+        "Periksa ke dokter atau puskesmas untuk memastikan dengan tes darah.",
+        "Istirahat dan banyak minum.",
+        "Untuk demam dan nyeri, minum parasetamol saja sesuai aturan pakai.",
+        "Jangan minum ibuprofen atau aspirin karena bisa memicu perdarahan.",
+        "Awasi tanda bahaya, terutama saat demam mulai turun."
+      ],
+      "precautions": [
+        "Kuras dan tutup tempat penampungan air setiap minggu.",
+        "Singkirkan barang bekas yang menampung air.",
+        "Pakai losion antinyamuk dan baju tertutup, juga pada siang hari.",
+        "Pakai kelambu saat tidur siang."
+      ],
+      "emergency_signs": [
+        "Nyeri perut hebat.",
+        "Muntah terus-menerus.",
+        "Gusi atau hidung berdarah, atau ada darah di muntahan atau tinja.",
+        "Napas cepat.",
+        "Sangat lemas atau gelisah, atau kulit pucat dan dingin."
+      ],
+      "sources": [
+        {
+          "title": "WHO: Dengue",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+        },
+        {
+          "title": "NHS: Dengue",
+          "url": "https://www.nhs.uk/conditions/dengue/"
+        }
+      ]
+    },
+    "Diabetes": {
+      "name": "Diabetes (kencing manis)",
+      "severity": 4,
+      "description": "Kadar gula darah terlalu tinggi karena insulin kurang atau tidak bekerja dengan baik. Kalau tidak dikendalikan, bisa merusak jantung, ginjal, mata, dan saraf.",
+      "first_aid": [
+        "Periksa gula darah di puskesmas, klinik, atau dengan alat di rumah.",
+        "Kalau gemetar, berkeringat, atau pusing dan gula darah di bawah 4 mmol/L (sekitar 70 mg/dL), segera minum jus buah atau minuman manis, lalu cek lagi setelah 10 sampai 15 menit.",
+        "Kalau orangnya tidak sadar, jangan beri makan atau minum. Miringkan tubuhnya dan hubungi 119.",
+        "Jangan menghentikan insulin atau obat diabetes tanpa bertanya ke dokter."
+      ],
+      "precautions": [
+        "Makan bergizi seimbang dan olahraga teratur.",
+        "Jangan merokok.",
+        "Periksa kaki. Ke dokter kalau ada lecet atau kulit pecah.",
+        "Rutin kontrol gula darah dan minum obat sesuai anjuran."
+      ],
+      "emergency_signs": [
+        "Sangat haus dan sering kencing disertai mual, bingung, atau sangat mengantuk.",
+        "Sesak napas.",
+        "Tidak sadar atau tidak merespons seperti biasa."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Type 2 diabetes",
+          "url": "https://www.nhs.uk/conditions/type-2-diabetes/"
+        },
+        {
+          "title": "NHS: Complications of type 2 diabetes",
+          "url": "https://www.nhs.uk/conditions/type-2-diabetes/complications/"
+        },
+        {
+          "title": "NHS: Low blood sugar",
+          "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+        }
+      ]
+    },
+    "Dimorphic hemorrhoids(piles)": {
+      "name": "Wasir (ambeien)",
+      "severity": 2,
+      "description": "Pembuluh darah yang membengkak di dalam atau sekitar anus. Sering membaik sendiri dalam beberapa hari.",
+      "first_aid": [
+        "Berendam air hangat, lalu keringkan dengan ditepuk-tepuk.",
+        "Kompres dengan es yang dibungkus handuk.",
+        "Minum parasetamol kalau nyeri. Hindari ibuprofen kalau wasir berdarah.",
+        "Kalau ada benjolan keluar, dorong masuk pelan-pelan kalau bisa."
+      ],
+      "precautions": [
+        "Banyak minum dan makan berserat supaya BAB lunak.",
+        "Jangan menahan BAB, mengejan keras, atau duduk lama di toilet.",
+        "Kurangi alkohol dan kafein.",
+        "Periksa ke dokter kalau BAB berdarah, supaya penyebab lain bisa disingkirkan."
+      ],
+      "emergency_signs": [
+        "Perdarahan tidak berhenti.",
+        "Darah banyak atau ada gumpalan besar.",
+        "Nyeri hebat."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Piles",
+          "url": "https://www.nhs.uk/conditions/piles-haemorrhoids/"
+        }
+      ]
+    },
+    "Drug Reaction": {
+      "name": "Reaksi alergi obat",
+      "severity": 4,
+      "description": "Reaksi sistem kekebalan tubuh terhadap obat, misalnya ruam, biduran, atau gatal. Pada sebagian orang reaksinya bisa mengancam nyawa.",
+      "first_aid": [
+        "Segera hubungi dokter atau apoteker, dan tanyakan apakah obatnya harus dihentikan. Kalau ada tanda bahaya, jangan minum lagi obat itu.",
+        "Untuk ruam yang gatal, tempelkan kompres dingin. Dokter atau apoteker bisa menyarankan antihistamin.",
+        "Simpan kemasan obatnya untuk ditunjukkan ke dokter.",
+        "Kalau muncul tanda bahaya, hubungi 119, baringkan orangnya, dan jangan beri apa pun lewat mulut kalau ia sulit bernapas."
+      ],
+      "precautions": [
+        "Catat nama obat penyebabnya dan hindari obat yang sejenis.",
+        "Beri tahu setiap dokter dan apoteker soal alergi obatmu."
+      ],
+      "emergency_signs": [
+        "Bibir, mulut, tenggorokan, atau lidah tiba-tiba bengkak.",
+        "Napas sangat cepat, berbunyi, atau terasa tercekik.",
+        "Tenggorokan terasa sempit atau sulit menelan.",
+        "Kulit, bibir, atau lidah pucat, biru, atau keabu-abuan.",
+        "Tiba-tiba bingung, sangat mengantuk, atau pingsan."
+      ],
+      "sources": [
+        {
+          "title": "MedlinePlus: Drug allergies",
+          "url": "https://medlineplus.gov/ency/article/000819.htm"
+        },
+        {
+          "title": "MedlinePlus: Allergic reactions",
+          "url": "https://medlineplus.gov/ency/article/000005.htm"
+        },
+        {
+          "title": "NHS: Anaphylaxis",
+          "url": "https://www.nhs.uk/conditions/anaphylaxis/"
+        }
+      ]
+    },
+    "Fungal infection": {
+      "name": "Infeksi jamur kulit (kurap, panu, kutu air)",
+      "severity": 2,
+      "description": "Infeksi jamur pada kulit yang bisa menimbulkan ruam dan gatal. Biasanya bisa diobati dengan obat antijamur dari apotek.",
+      "first_aid": [
+        "Tanyakan ke apoteker soal salep atau krim antijamur dan mulai pakai secepatnya.",
+        "Jaga kulit tetap bersih dan kering.",
+        "Jangan menggaruk karena jamur bisa menyebar.",
+        "Cuci tangan setelah menyentuh ruam."
+      ],
+      "precautions": [
+        "Cuci handuk dan seprai secara rutin.",
+        "Jangan berbagi handuk, sisir, atau seprai.",
+        "Periksakan hewan peliharaan yang kulitnya bermasalah.",
+        "Ke dokter kalau tidak membaik, mengenai kulit kepala, atau daya tahan tubuhmu lemah."
+      ],
+      "emergency_signs": [
+        "Kulit merah, panas, dan bengkak disertai demam tinggi, jantung berdebar, atau badan sangat lemas."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Ringworm",
+          "url": "https://www.nhs.uk/conditions/ringworm/"
+        },
+        {
+          "title": "NHS: Cellulitis",
+          "url": "https://www.nhs.uk/conditions/cellulitis/"
+        }
+      ]
+    },
+    "GERD": {
+      "name": "Asam lambung naik (GERD)",
+      "severity": 4,
+      "description": "Asam lambung naik ke kerongkongan berulang kali dan menimbulkan rasa panas di dada.",
+      "first_aid": [
+        "Duduk atau berdiri tegak, jangan langsung berbaring.",
+        "Longgarkan pakaian yang ketat di pinggang.",
+        "Tanyakan ke apoteker soal obat pereda asam lambung.",
+        "Nyeri dada tidak selalu karena asam lambung. Kalau dada terasa ditekan atau nyerinya menjalar, anggap sebagai serangan jantung dan hubungi 119."
+      ],
+      "precautions": [
+        "Makan porsi kecil tetapi lebih sering.",
+        "Jangan makan 3 sampai 4 jam sebelum tidur.",
+        "Tinggikan kepala tempat tidur 10 sampai 20 cm.",
+        "Jangan merokok, dan kurangi alkohol serta makanan pemicu.",
+        "Periksa ke dokter kalau hampir setiap hari kambuh, sulit menelan, atau berat badan turun."
+      ],
+      "emergency_signs": [
+        "Dada terasa ditekan, atau nyeri menjalar ke lengan, leher, atau rahang.",
+        "Muntah darah atau seperti bubuk kopi.",
+        "BAB hitam dan lengket."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Heartburn and acid reflux",
+          "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"
+        },
+        {
+          "title": "NHS: Heart attack",
+          "url": "https://www.nhs.uk/conditions/heart-attack/"
+        },
+        {
+          "title": "NHS: Stomach ulcer",
+          "url": "https://www.nhs.uk/conditions/stomach-ulcer/"
+        }
+      ]
+    },
+    "Gastroenteritis": {
+      "name": "Muntaber (gastroenteritis)",
+      "severity": 4,
+      "description": "Infeksi saluran cerna yang menyebabkan diare dan muntah. Bahaya utamanya adalah kekurangan cairan.",
+      "first_aid": [
+        "Minum sedikit-sedikit tetapi sering. Oralit membantu mengganti cairan yang hilang.",
+        "Istirahat di rumah dan makan kalau sudah sanggup.",
+        "Teruskan ASI atau susu bayi. Kalau bayi muntah, beri lebih sedikit tetapi lebih sering.",
+        "Jangan minum jus buah atau minuman bersoda karena bisa memperparah diare.",
+        "Jangan beri obat penghenti diare pada anak di bawah 12 tahun."
+      ],
+      "precautions": [
+        "Cuci tangan dengan sabun, terutama setelah dari toilet dan sebelum makan.",
+        "Tetap di rumah sampai 2 hari setelah diare atau muntah terakhir.",
+        "Periksa ke dokter kalau diare lebih dari 7 hari atau muntah lebih dari 2 hari."
+      ],
+      "emergency_signs": [
+        "Muntah darah, seperti bubuk kopi, atau berwarna hijau.",
+        "Diare berdarah.",
+        "Tetap kekurangan cairan walau sudah minum oralit, atau semua minuman dimuntahkan.",
+        "Tiba-tiba sakit perut atau sakit kepala hebat.",
+        "Bingung, sulit dibangunkan, atau kulit pucat kebiruan."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Diarrhoea and vomiting",
+          "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+        }
+      ]
+    },
+    "Heart attack": {
+      "name": "Serangan jantung",
+      "severity": 6,
+      "description": "Aliran darah ke otot jantung tersumbat. Ini keadaan darurat yang mengancam nyawa.",
+      "first_aid": [
+        "Hubungi 119 sekarang. Jangan menyetir sendiri ke rumah sakit.",
+        "Hentikan aktivitas, lalu duduk di lantai dengan lutut ditekuk dan punggung bersandar.",
+        "Kalau ada, minum aspirin 300 mg, kecuali alergi atau pernah dilarang dokter.",
+        "Kalau punya obat semprot nitrogliserin dari dokter, pakai sesuai anjuran.",
+        "Kalau orangnya tidak merespons dan tidak bernapas, mulai RJP (pijat jantung) sampai bantuan datang."
+      ],
+      "precautions": [
+        "Jangan merokok.",
+        "Kendalikan tekanan darah, gula darah, dan berat badan.",
+        "Olahraga teratur sesuai anjuran dokter.",
+        "Minum obat jantung sesuai resep."
+      ],
+      "emergency_signs": [
+        "Dada terasa ditekan, diremas, atau sangat berat.",
+        "Nyeri menjalar ke lengan, leher, atau rahang.",
+        "Sesak napas berat.",
+        "Kulit atau bibir pucat, biru, atau keabu-abuan.",
+        "Pingsan atau tidak merespons."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Heart attack",
+          "url": "https://www.nhs.uk/conditions/heart-attack/"
+        }
+      ]
+    },
+    "hepatitis A": {
+      "name": "Hepatitis A",
+      "severity": 4,
+      "description": "Infeksi virus pada hati yang menular lewat makanan, air, atau tangan yang tercemar. Biasanya sembuh sendiri dalam 3 sampai 6 bulan.",
+      "first_aid": [
+        "Istirahat dan banyak minum.",
+        "Periksa ke dokter untuk memastikan jenis hepatitisnya.",
+        "Jangan minum alkohol.",
+        "Tanyakan dulu ke dokter sebelum minum obat pereda nyeri, termasuk parasetamol.",
+        "Batasi kontak dengan orang lain selama 7 hari sejak gejala atau kuning muncul."
+      ],
+      "precautions": [
+        "Cuci tangan dengan sabun setelah dari toilet dan sebelum makan.",
+        "Jangan menyiapkan makanan untuk orang lain selama sakit.",
+        "Minum air matang dan hindari makanan mentah yang kebersihannya diragukan.",
+        "Tanyakan soal vaksin hepatitis A."
+      ],
+      "emergency_signs": [
+        "Muntah darah.",
+        "BAB hitam atau berdarah.",
+        "Tiba-tiba bingung, bicara kacau, atau sangat mengantuk."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Hepatitis A",
+          "url": "https://www.nhs.uk/conditions/hepatitis-a/"
+        },
+        {
+          "title": "MedlinePlus: Hepatitis",
+          "url": "https://medlineplus.gov/ency/article/001154.htm"
+        }
+      ]
+    },
+    "Hepatitis B": {
+      "name": "Hepatitis B",
+      "severity": 6,
+      "description": "Infeksi virus pada hati yang menular lewat darah dan cairan tubuh. Bisa sembuh sendiri, tetapi pada sebagian orang menjadi kronis dan merusak hati.",
+      "first_aid": [
+        "Periksa ke dokter untuk tes darah dan pemantauan hati.",
+        "Kalau baru saja mungkin terpapar, segera ke fasilitas kesehatan dan jangan menunggu gejala.",
+        "Istirahat dan banyak minum.",
+        "Jangan minum alkohol.",
+        "Tanyakan dulu ke dokter sebelum minum obat pereda nyeri."
+      ],
+      "precautions": [
+        "Vaksin adalah perlindungan terbaik, termasuk untuk bayi.",
+        "Pakai kondom.",
+        "Jangan berbagi jarum, alat cukur, atau sikat gigi.",
+        "Sarankan keluarga serumah dan pasangan untuk periksa."
+      ],
+      "emergency_signs": [
+        "Muntah darah.",
+        "BAB hitam atau berdarah.",
+        "Tiba-tiba bingung, bicara kacau, atau sangat mengantuk."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Hepatitis B",
+          "url": "https://www.nhs.uk/conditions/hepatitis-b/"
+        },
+        {
+          "title": "MedlinePlus: Hepatitis",
+          "url": "https://medlineplus.gov/ency/article/001154.htm"
+        }
+      ]
+    },
+    "Hepatitis C": {
+      "name": "Hepatitis C",
+      "severity": 6,
+      "description": "Infeksi virus pada hati yang menular lewat darah. Sering tanpa gejala, tetapi bisa merusak hati kalau dibiarkan. Kebanyakan orang bisa sembuh dengan obat antivirus.",
+      "first_aid": [
+        "Periksa ke dokter untuk tes darah. Obatnya biasanya diminum 8 sampai 12 minggu.",
+        "Habiskan obat antivirus sesuai resep walau sudah merasa sehat.",
+        "Hindari alkohol supaya hati tidak makin rusak.",
+        "Tanyakan ke dokter sebelum minum obat lain atau suplemen."
+      ],
+      "precautions": [
+        "Jangan berbagi jarum, alat cukur, atau sikat gigi.",
+        "Pilih tempat tato dan tindik yang alatnya steril.",
+        "Pakai kondom.",
+        "Tetap berhati-hati setelah sembuh, karena bisa tertular lagi."
+      ],
+      "emergency_signs": [
+        "Muntah darah.",
+        "BAB hitam atau berdarah.",
+        "Tiba-tiba bingung, bicara kacau, atau sangat mengantuk."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Hepatitis C",
+          "url": "https://www.nhs.uk/conditions/hepatitis-c/"
+        },
+        {
+          "title": "MedlinePlus: Hepatitis",
+          "url": "https://medlineplus.gov/ency/article/001154.htm"
+        }
+      ]
+    },
+    "Hepatitis D": {
+      "name": "Hepatitis D",
+      "severity": 6,
+      "description": "Infeksi virus pada hati yang hanya terjadi pada orang yang juga terinfeksi hepatitis B. Gabungan keduanya bisa merusak hati lebih cepat.",
+      "first_aid": [
+        "Periksa ke dokter secepatnya untuk tes hepatitis B dan D.",
+        "Istirahat dan banyak minum.",
+        "Jangan minum alkohol.",
+        "Tanyakan ke dokter sebelum minum obat apa pun."
+      ],
+      "precautions": [
+        "Vaksin hepatitis B juga mencegah hepatitis D.",
+        "Jangan berbagi jarum, alat cukur, atau sikat gigi.",
+        "Pakai kondom.",
+        "Rutin kontrol fungsi hati."
+      ],
+      "emergency_signs": [
+        "Muntah darah.",
+        "BAB hitam atau berdarah.",
+        "Tiba-tiba bingung, bicara kacau, atau sangat mengantuk."
+      ],
+      "sources": [
+        {
+          "title": "WHO: Hepatitis D",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-d"
+        },
+        {
+          "title": "MedlinePlus: Hepatitis",
+          "url": "https://medlineplus.gov/ency/article/001154.htm"
+        }
+      ]
+    },
+    "Hepatitis E": {
+      "name": "Hepatitis E",
+      "severity": 4,
+      "description": "Infeksi virus pada hati yang terutama menular lewat air minum yang tercemar. Biasanya sembuh sendiri dalam 2 sampai 6 minggu, tetapi berbahaya untuk ibu hamil.",
+      "first_aid": [
+        "Kalau sedang hamil, segera ke dokter atau rumah sakit.",
+        "Istirahat dan banyak minum air matang.",
+        "Hindari obat yang tidak perlu, termasuk parasetamol, kecuali atas anjuran dokter.",
+        "Jangan minum alkohol."
+      ],
+      "precautions": [
+        "Minum air matang dan hindari es yang airnya tidak jelas.",
+        "Masak daging sampai matang.",
+        "Cuci tangan dengan sabun setelah dari toilet dan sebelum makan."
+      ],
+      "emergency_signs": [
+        "Muntah darah.",
+        "BAB hitam atau berdarah.",
+        "Tiba-tiba bingung, bicara kacau, atau sangat mengantuk.",
+        "Sedang hamil dan kulit atau mata menguning."
+      ],
+      "sources": [
+        {
+          "title": "WHO: Hepatitis E",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-e"
+        },
+        {
+          "title": "MedlinePlus: Hepatitis",
+          "url": "https://medlineplus.gov/ency/article/001154.htm"
+        }
+      ]
+    },
+    "Hypertension": {
+      "name": "Tekanan darah tinggi (hipertensi)",
+      "severity": 4,
+      "description": "Tekanan darah 140/90 mmHg atau lebih saat diukur tenaga kesehatan, atau 135/85 atau lebih saat diukur di rumah. Sering tanpa gejala, tetapi meningkatkan risiko serangan jantung dan stroke.",
+      "first_aid": [
+        "Duduk tenang, lalu ukur tekanan darah.",
+        "Kalau di atas 180/120, tunggu minimal 1 menit lalu ukur lagi.",
+        "Kalau masih setinggi itu tanpa gejala, hubungi dokter secepatnya.",
+        "Kalau setinggi itu dan ada tanda bahaya, hubungi 119. Jangan menunggu tekanannya turun sendiri.",
+        "Jangan menambah dosis obat sendiri."
+      ],
+      "precautions": [
+        "Kurangi garam.",
+        "Olahraga rutin, sekitar 150 menit seminggu.",
+        "Turunkan berat badan kalau berlebih.",
+        "Jangan merokok, serta batasi alkohol dan kafein.",
+        "Minum obat setiap hari sesuai resep walau merasa sehat."
+      ],
+      "emergency_signs": [
+        "Nyeri dada atau sesak napas.",
+        "Wajah turun sebelah, lengan atau kaki lemah, atau bicara pelo.",
+        "Penglihatan tiba-tiba berubah.",
+        "Mati rasa atau nyeri punggung saat tekanan darah di atas 180/120."
+      ],
+      "sources": [
+        {
+          "title": "NHS: High blood pressure",
+          "url": "https://www.nhs.uk/conditions/high-blood-pressure/"
+        },
+        {
+          "title": "American Heart Association: When to call 911 about high blood pressure",
+          "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/when-to-call-911-for-high-blood-pressure"
+        }
+      ]
+    },
+    "Hyperthyroidism": {
+      "name": "Hipertiroid (tiroid terlalu aktif)",
+      "severity": 4,
+      "description": "Kelenjar tiroid di leher membuat terlalu banyak hormon. Akibatnya jantung bisa berdebar, berat badan turun, gelisah, dan mudah berkeringat.",
+      "first_aid": [
+        "Periksa ke dokter untuk tes darah hormon tiroid.",
+        "Istirahat di tempat sejuk kalau berdebar atau kepanasan.",
+        "Kalau sudah diberi obat tiroid, jangan berhenti sendiri."
+      ],
+      "precautions": [
+        "Minum obat dan kontrol sesuai jadwal.",
+        "Beri tahu dokter kalau sedang hamil atau merencanakan kehamilan.",
+        "Jangan minum suplemen yodium tanpa bertanya ke dokter."
+      ],
+      "emergency_signs": [
+        "Demam dengan jantung berdebar sangat kencang.",
+        "Gelisah berat, bingung, atau kesadaran menurun.",
+        "Gemetar dan berkeringat hebat disertai diare."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Overactive thyroid",
+          "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/"
+        },
+        {
+          "title": "MedlinePlus: Thyroid storm",
+          "url": "https://medlineplus.gov/ency/article/000400.htm"
+        }
+      ]
+    },
+    "Hypoglycemia": {
+      "name": "Gula darah rendah (hipoglikemia)",
+      "severity": 4,
+      "description": "Gula darah turun di bawah 4 mmol/L (sekitar 70 mg/dL). Paling sering terjadi pada penderita diabetes yang memakai insulin atau obat tertentu.",
+      "first_aid": [
+        "Kalau masih sadar, segera minum segelas kecil jus buah atau minuman manis, bukan yang bebas gula.",
+        "Cek gula darah lagi setelah 10 sampai 15 menit. Ulangi kalau masih di bawah 4 mmol/L.",
+        "Setelah membaik, makan roti, biskuit, atau makanan utama.",
+        "Kalau tidak sadar, jangan masukkan apa pun ke mulutnya. Miringkan tubuhnya, hubungi 119, dan temani sampai bantuan datang."
+      ],
+      "precautions": [
+        "Jangan melewatkan makan.",
+        "Bawa permen atau minuman manis ke mana pun.",
+        "Ajari keluarga cara menolong saat gula darah turun.",
+        "Bicarakan dosis obat dengan dokter kalau sering terjadi."
+      ],
+      "emergency_signs": [
+        "Tidak sadar atau tidak merespons seperti biasa.",
+        "Tidak bisa menelan dengan aman.",
+        "Gula darah rendah setelah minum alkohol."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Low blood sugar",
+          "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/"
+        }
+      ]
+    },
+    "Hypothyroidism": {
+      "name": "Hipotiroid (tiroid kurang aktif)",
+      "severity": 4,
+      "description": "Kelenjar tiroid di leher kurang membuat hormon. Akibatnya tubuh mudah lelah, kedinginan, dan berat badan naik.",
+      "first_aid": [
+        "Periksa ke dokter untuk tes darah hormon tiroid.",
+        "Jaga tubuh tetap hangat kalau mudah kedinginan.",
+        "Kalau sudah diberi levotiroksin, minum saat perut kosong dan jangan berhenti sendiri."
+      ],
+      "precautions": [
+        "Beri jarak minimal 4 jam antara levotiroksin dan suplemen kalsium, zat besi, atau multivitamin.",
+        "Rutin tes darah untuk menyesuaikan dosis.",
+        "Beri tahu dokter kalau hamil atau merencanakan kehamilan."
+      ],
+      "emergency_signs": [
+        "Tubuh sangat dingin dan sulit dibangunkan.",
+        "Napas menjadi lambat.",
+        "Bingung atau kesadaran menurun.",
+        "Nyeri dada atau jantung berdebar kencang."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Underactive thyroid",
+          "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/"
+        },
+        {
+          "title": "MedlinePlus: Hypothyroidism",
+          "url": "https://medlineplus.gov/ency/article/000353.htm"
+        }
+      ]
+    },
+    "Impetigo": {
+      "name": "Impetigo (infeksi kulit menular)",
+      "severity": 2,
+      "description": "Infeksi kulit yang sangat menular, sering pada anak, berupa luka berkerak kekuningan. Biasanya ringan dan membaik dengan pengobatan.",
+      "first_aid": [
+        "Cuci area yang terkena dengan sabun dan air, lalu keringkan.",
+        "Jangan menyentuh, menggaruk, atau mengelupas keraknya.",
+        "Cuci tangan sesering mungkin, terutama sebelum dan sesudah mengoles obat.",
+        "Periksa ke dokter atau puskesmas untuk mendapat obat yang tepat."
+      ],
+      "precautions": [
+        "Libur sekolah atau kerja sampai 48 jam setelah mulai diobati, atau sampai lukanya kering.",
+        "Cuci handuk dan seprai dengan air panas dan jangan dipakai bersama.",
+        "Cuci mainan anak dengan sabun.",
+        "Segera ke dokter kalau bayi di bawah 1 tahun yang terkena."
+      ],
+      "emergency_signs": [
+        "Kulit merah, panas, dan bengkak disertai demam tinggi, jantung berdebar, atau badan sangat lemas."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Impetigo",
+          "url": "https://www.nhs.uk/conditions/impetigo/"
+        },
+        {
+          "title": "NHS: Cellulitis",
+          "url": "https://www.nhs.uk/conditions/cellulitis/"
+        }
+      ]
+    },
+    "Jaundice": {
+      "name": "Sakit kuning (jaundice)",
+      "severity": 4,
+      "description": "Kulit atau bagian putih mata menguning karena bilirubin menumpuk di tubuh. Ini tanda adanya masalah lain, misalnya pada hati atau saluran empedu.",
+      "first_aid": [
+        "Periksa ke dokter hari ini juga, karena penyebabnya bisa serius.",
+        "Catat warna urine dan tinja, serta obat atau jamu yang baru diminum, untuk diceritakan ke dokter.",
+        "Jangan minum alkohol.",
+        "Jangan minum obat atau jamu baru sebelum bertanya ke dokter."
+      ],
+      "precautions": [
+        "Ikuti pengobatan sesuai penyebabnya.",
+        "Jaga kebersihan makanan dan air minum.",
+        "Tanyakan soal vaksin hepatitis A dan B."
+      ],
+      "emergency_signs": [
+        "Muntah darah.",
+        "BAB hitam atau berdarah.",
+        "Tiba-tiba bingung, bicara kacau, atau sangat mengantuk."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Jaundice",
+          "url": "https://www.nhs.uk/conditions/jaundice/"
+        },
+        {
+          "title": "MedlinePlus: Hepatitis",
+          "url": "https://medlineplus.gov/ency/article/001154.htm"
+        }
+      ]
+    },
+    "Malaria": {
+      "name": "Malaria",
+      "severity": 6,
+      "description": "Infeksi parasit yang ditularkan lewat gigitan nyamuk. Bisa mengancam nyawa, tetapi bisa disembuhkan kalau cepat diobati.",
+      "first_aid": [
+        "Segera ke puskesmas atau rumah sakit untuk tes darah malaria, hari ini juga.",
+        "Ceritakan kalau dalam 12 bulan terakhir kamu tinggal di atau bepergian ke daerah malaria.",
+        "Malaria selalu perlu obat dari tenaga kesehatan. Jangan hanya menunggu demam turun.",
+        "Sambil menuju ke sana, tetap minum supaya tidak kekurangan cairan."
+      ],
+      "precautions": [
+        "Tidur dengan kelambu berinsektisida.",
+        "Pakai losion antinyamuk dan baju lengan panjang setelah senja.",
+        "Tanyakan soal obat pencegahan sebelum pergi ke daerah malaria.",
+        "Habiskan obat sesuai resep."
+      ],
+      "emergency_signs": [
+        "Kejang.",
+        "Bingung atau sulit dibangunkan.",
+        "Sulit bernapas.",
+        "Urine gelap atau berdarah.",
+        "Kulit atau mata kuning, atau perdarahan yang tidak biasa."
+      ],
+      "sources": [
+        {
+          "title": "WHO: Malaria",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+        },
+        {
+          "title": "NHS: Malaria",
+          "url": "https://www.nhs.uk/conditions/malaria/"
+        }
+      ]
+    },
+    "Migraine": {
+      "name": "Migrain",
+      "severity": 4,
+      "description": "Serangan sakit kepala berdenyut, sering di satu sisi, disertai mual dan silau. Satu serangan biasanya berlangsung 4 jam sampai 3 hari.",
+      "first_aid": [
+        "Berbaring atau tidur di ruangan yang gelap dan tenang.",
+        "Minum obat pereda nyeri begitu sakit kepala mulai, sesuai aturan pakai.",
+        "Minum air yang cukup.",
+        "Jangan memakai obat pereda nyeri lebih dari 2 hari seminggu karena bisa membuat sakit kepala makin sering."
+      ],
+      "precautions": [
+        "Catat pemicunya di buku harian migrain.",
+        "Makan dan tidur teratur.",
+        "Kelola stres dan olahraga rutin.",
+        "Periksa ke dokter kalau sering kambuh."
+      ],
+      "emergency_signs": [
+        "Sakit kepala hebat yang datang tiba-tiba.",
+        "Wajah turun sebelah, lengan atau kaki lemah, atau bicara pelo.",
+        "Penglihatan hilang, kabur, atau ganda.",
+        "Kejang, bingung, atau sangat mengantuk.",
+        "Demam sangat tinggi dengan leher kaku.",
+        "Sakit kepala setelah kepala terbentur."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Migraine",
+          "url": "https://www.nhs.uk/conditions/migraine/"
+        }
+      ]
+    },
+    "Osteoarthristis": {
+      "name": "Pengapuran sendi (osteoartritis)",
+      "severity": 4,
+      "description": "Tulang rawan pelindung sendi menipis sehingga sendi nyeri dan kaku. Ini jenis radang sendi yang paling umum.",
+      "first_aid": [
+        "Kurangi dulu gerakan yang memicu nyeri, tetapi jangan berhenti bergerak sama sekali.",
+        "Tanyakan ke apoteker atau dokter soal obat pereda nyeri yang aman untukmu.",
+        "Pakai alas kaki yang nyaman, dan alat bantu jalan kalau perlu."
+      ],
+      "precautions": [
+        "Olahraga teratur, termasuk latihan kekuatan otot.",
+        "Turunkan berat badan kalau berlebih.",
+        "Jaga postur dan jangan terlalu lama dalam satu posisi.",
+        "Periksa ke dokter kalau nyeri menetap."
+      ],
+      "emergency_signs": [
+        "Satu sendi tiba-tiba sangat nyeri dan bengkak.",
+        "Sendi merah atau panas disertai demam atau menggigil."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Osteoarthritis",
+          "url": "https://www.nhs.uk/conditions/osteoarthritis/"
+        },
+        {
+          "title": "NHS: Arthritis",
+          "url": "https://www.nhs.uk/conditions/arthritis/"
+        },
+        {
+          "title": "NHS: Septic arthritis",
+          "url": "https://www.nhs.uk/conditions/septic-arthritis/"
+        }
+      ]
+    },
+    "Paralysis (brain hemorrhage)": {
+      "name": "Stroke perdarahan (kelumpuhan)",
+      "severity": 6,
+      "description": "Pembuluh darah di otak pecah sehingga sebagian otak rusak dan tubuh bisa lumpuh mendadak. Ini keadaan darurat yang mengancam nyawa.",
+      "first_aid": [
+        "Hubungi 119 sekarang, walau gejalanya sempat hilang. Jangan menyetir sendiri.",
+        "Catat jam gejala pertama kali muncul dan sampaikan ke petugas.",
+        "Jangan beri makanan, minuman, atau obat lewat mulut karena bisa tersedak.",
+        "Buat orangnya nyaman, temani, dan terus pantau kesadarannya.",
+        "Kalau tidak merespons dan tidak bernapas, mulai RJP (pijat jantung)."
+      ],
+      "precautions": [
+        "Kendalikan tekanan darah.",
+        "Jangan merokok dan batasi alkohol.",
+        "Ikuti program pemulihan dan kontrol sesuai anjuran dokter."
+      ],
+      "emergency_signs": [
+        "Wajah turun sebelah atau sulit tersenyum.",
+        "Satu lengan atau sisi tubuh lemah atau mati rasa.",
+        "Bicara pelo, kacau, atau tidak bisa bicara.",
+        "Tiba-tiba sakit kepala hebat, penglihatan hilang, atau kehilangan keseimbangan."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Symptoms of a stroke",
+          "url": "https://www.nhs.uk/conditions/stroke/symptoms/"
+        },
+        {
+          "title": "St John Ambulance: Stroke",
+          "url": "https://www.sja.org.uk/first-aid-advice/stroke/"
+        }
+      ]
+    },
+    "Peptic ulcer diseae": {
+      "name": "Tukak lambung (luka di lambung atau usus)",
+      "severity": 4,
+      "description": "Luka terbuka di dinding lambung atau usus dua belas jari yang menimbulkan nyeri perut.",
+      "first_aid": [
+        "Makan porsi kecil dan hindari makanan yang memicu nyeri.",
+        "Jangan minum ibuprofen atau obat antiradang sejenis kecuali atas anjuran dokter.",
+        "Tanyakan ke apoteker soal obat pereda asam lambung.",
+        "Periksa ke dokter untuk mencari penyebabnya."
+      ],
+      "precautions": [
+        "Makan malam 3 sampai 4 jam sebelum tidur.",
+        "Jangan merokok dan batasi alkohol.",
+        "Kurangi makanan berlemak, pedas, kopi, dan cokelat kalau memicu gejala.",
+        "Kelola stres."
+      ],
+      "emergency_signs": [
+        "Muntah darah atau seperti bubuk kopi.",
+        "BAB berdarah, atau hitam, lengket, dan sangat bau.",
+        "Nyeri perut hebat.",
+        "Tiba-tiba nyeri dada."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Stomach ulcer",
+          "url": "https://www.nhs.uk/conditions/stomach-ulcer/"
+        }
+      ]
+    },
+    "Pneumonia": {
+      "name": "Pneumonia (radang paru-paru)",
+      "severity": 6,
+      "description": "Peradangan paru-paru yang biasanya karena infeksi. Lebih berbahaya untuk bayi, lansia, dan orang dengan penyakit jantung atau paru.",
+      "first_aid": [
+        "Periksa ke dokter hari ini juga, terutama kalau sesak atau dada nyeri saat bernapas.",
+        "Istirahat dan banyak minum.",
+        "Minum parasetamol untuk demam sesuai aturan pakai kalau aman untukmu.",
+        "Jangan minum obat penekan batuk, karena batuk membantu mengeluarkan dahak.",
+        "Habiskan antibiotik kalau diresepkan."
+      ],
+      "precautions": [
+        "Jangan merokok.",
+        "Tutup mulut saat batuk dan rajin cuci tangan.",
+        "Tanyakan soal vaksin pneumokokus dan flu."
+      ],
+      "emergency_signs": [
+        "Sulit bernapas sampai susah berbicara.",
+        "Kulit, bibir, atau lidah pucat atau biru.",
+        "Batuk darah.",
+        "Tiba-tiba bingung.",
+        "Bayi lemas atau sulit dibangunkan."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Pneumonia",
+          "url": "https://www.nhs.uk/conditions/pneumonia/"
+        }
+      ]
+    },
+    "Psoriasis": {
+      "name": "Psoriasis",
+      "severity": 4,
+      "description": "Penyakit kulit jangka panjang berupa bercak kering, bersisik, dan gatal. Tidak menular. Belum bisa disembuhkan, tetapi gejalanya bisa dikendalikan.",
+      "first_aid": [
+        "Oleskan pelembap secara rutin. Jauhkan dari api dan rokok, karena kain yang terkena pelembap lebih mudah terbakar.",
+        "Hindari menggaruk dan melukai kulit.",
+        "Tanyakan ke dokter soal salep yang sesuai."
+      ],
+      "precautions": [
+        "Kenali dan hindari pemicunya, seperti stres, alkohol, dan rokok.",
+        "Makan bergizi seimbang dan olahraga.",
+        "Periksa ke dokter kalau sendi sering nyeri, kaku, atau bengkak."
+      ],
+      "emergency_signs": [
+        "Kulit cepat memerah dan muncul banyak bintil bernanah yang menyatu.",
+        "Bintil bernanah disertai demam, menggigil, atau jantung berdebar."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Psoriasis",
+          "url": "https://www.nhs.uk/conditions/psoriasis/"
+        }
+      ]
+    },
+    "Tuberculosis": {
+      "name": "Tuberkulosis (TBC)",
+      "severity": 6,
+      "description": "Infeksi bakteri yang biasanya menyerang paru-paru dan bisa menular ke orang di sekitar. Bisa sembuh dengan antibiotik yang diminum sampai tuntas, biasanya minimal 6 bulan.",
+      "first_aid": [
+        "Periksa ke puskesmas atau rumah sakit untuk tes TBC, terutama kalau batuk lama atau berdarah.",
+        "Pakai masker dan tutup mulut saat batuk.",
+        "Buka jendela supaya udara berganti.",
+        "Sarankan orang serumah untuk ikut periksa."
+      ],
+      "precautions": [
+        "Minum obat setiap hari sampai tuntas walau sudah merasa sehat.",
+        "Tanyakan vaksin BCG untuk bayi.",
+        "Jangan merokok."
+      ],
+      "emergency_signs": [
+        "Batuk darah.",
+        "Sulit bernapas.",
+        "Leher kaku dengan sakit kepala hebat.",
+        "Kejang atau tiba-tiba bingung.",
+        "Bagian tubuh lemah atau tidak bisa digerakkan."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Tuberculosis",
+          "url": "https://www.nhs.uk/conditions/tuberculosis-tb/"
+        },
+        {
+          "title": "NHS: Pneumonia",
+          "url": "https://www.nhs.uk/conditions/pneumonia/"
+        }
+      ]
+    },
+    "Typhoid": {
+      "name": "Tifus (demam tifoid)",
+      "severity": 6,
+      "description": "Infeksi bakteri yang menular lewat makanan atau air yang tercemar. Bisa menimbulkan komplikasi serius kalau tidak diobati.",
+      "first_aid": [
+        "Periksa ke dokter atau puskesmas untuk tes. Tifus perlu antibiotik dari dokter.",
+        "Istirahat dan banyak minum air matang.",
+        "Habiskan antibiotik walau sudah merasa sehat.",
+        "Jangan menyiapkan makanan untuk orang lain selama sakit."
+      ],
+      "precautions": [
+        "Cuci tangan dengan sabun sebelum makan dan setelah dari toilet.",
+        "Makan makanan yang baru dimasak dan masih panas.",
+        "Minum air matang, serta hindari es dan makanan mentah yang diragukan.",
+        "Tanyakan soal vaksin tifoid."
+      ],
+      "emergency_signs": [
+        "Nyeri perut hebat yang tiba-tiba atau makin parah.",
+        "BAB hitam atau merah gelap.",
+        "Muntah darah atau seperti bubuk kopi."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Typhoid fever",
+          "url": "https://www.nhs.uk/conditions/typhoid-fever/"
+        }
+      ]
+    },
+    "Urinary tract infection": {
+      "name": "Infeksi saluran kemih (ISK)",
+      "severity": 4,
+      "description": "Infeksi pada kandung kemih, saluran kencing, atau ginjal. Gejalanya antara lain nyeri dan sering buang air kecil.",
+      "first_aid": [
+        "Minum air yang cukup sampai urine berwarna pucat.",
+        "Istirahat, dan minum parasetamol untuk nyeri atau demam sesuai aturan pakai.",
+        "Hindari kopi, alkohol, dan jus buah sementara waktu.",
+        "Segera ke dokter kalau hamil, laki-laki, menderita diabetes, demam, atau nyeri pinggang."
+      ],
+      "precautions": [
+        "Bersihkan dari depan ke belakang setelah dari toilet.",
+        "Jangan menahan kencing.",
+        "Buang air kecil setelah berhubungan seks.",
+        "Pakai celana dalam katun yang tidak ketat.",
+        "Ke dokter kalau tidak membaik dalam 48 jam."
+      ],
+      "emergency_signs": [
+        "Bingung atau sangat mengantuk.",
+        "Sulit berbicara.",
+        "Demam tinggi atau menggigil disertai nyeri pinggang."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Urinary tract infections",
+          "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+        }
+      ]
+    },
+    "Varicose veins": {
+      "name": "Varises",
+      "severity": 2,
+      "description": "Pembuluh darah vena yang membengkak dan berkelok di bawah kulit, biasanya di kaki. Umumnya tidak berbahaya.",
+      "first_aid": [
+        "Angkat kaki dengan bantalan saat berbaring.",
+        "Oleskan pelembap kalau kulit kering atau gatal.",
+        "Kalau varises berdarah, berbaring, angkat kakinya, dan tekan kuat dengan kain bersih sampai berhenti. Setelah itu tetap periksa ke dokter."
+      ],
+      "precautions": [
+        "Jangan berdiri atau duduk terlalu lama.",
+        "Jalan kaki atau olahraga rutin.",
+        "Jaga berat badan.",
+        "Jangan merokok.",
+        "Periksa ke dokter kalau ada luka di kaki yang tidak sembuh dalam 2 minggu."
+      ],
+      "emergency_signs": [
+        "Perdarahan deras atau tidak berhenti walau sudah ditekan.",
+        "Pucat, pusing, atau kulit dingin setelah berdarah."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Varicose veins",
+          "url": "https://www.nhs.uk/conditions/varicose-veins/"
+        },
+        {
+          "title": "MedlinePlus: Bleeding",
+          "url": "https://medlineplus.gov/ency/article/000045.htm"
+        }
+      ]
+    }
+  }
+}
