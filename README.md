@@ -24,6 +24,42 @@ Aplikasi ini memiliki beberapa fitur utama yang mendukung fungsionalitasnya:
 
 ---
 
+## Tampilan
+
+Gambar diambil dari web yang dijalankan di komputer, dengan akun contoh. Isi hasil cek gejala adalah keluaran asli model.
+
+### Beranda
+
+![Beranda Gnosia di PC, Nara menyapa di ruang medis kapal](docs/tampilan/beranda-pc.webp)
+
+### Hasil cek gejala
+
+Dari curhat: *"Kepala sebelah kiri nyut-nyutan dari pagi, silau lihat lampu, terus mual"*
+
+![Lima kemungkinan penyakit beserta persentase, pertolongan pertama, dan tanda harus ke IGD](docs/tampilan/hasil-pc.webp)
+
+> Hasilnya perkiraan AI, bukan diagnosis dokter. Info penyakitnya juga belum ditinjau tenaga medis.
+
+### Halaman lain
+
+| | |
+|---|---|
+| <img src="docs/tampilan/peta-pc.webp" alt="Peta kapal 3D di PC"><br>Peta kapal 3D | <img src="docs/tampilan/toko-sehat-pc.webp" alt="Toko sehat di PC"><br>Toko sehat |
+| <img src="docs/tampilan/chat-pc.webp" alt="Contoh chat dokter di PC"><br>Contoh chat dokter | <img src="docs/tampilan/meditasi-pc.webp" alt="Meditasi 10 menit di PC"><br>Meditasi 10 menit |
+| <img src="docs/tampilan/menu-makan-pc.webp" alt="Isi piring seimbang di PC"><br>Isi piring seimbang | <img src="docs/tampilan/profil-pc.webp" alt="Profil di PC"><br>Profil |
+
+### Halaman masuk
+
+![Halaman masuk](docs/tampilan/masuk-pc.webp)
+
+### Di HP
+
+| Beranda | Hasil cek gejala | Peta kapal | Toko sehat |
+|---|---|---|---|
+| <img src="docs/tampilan/beranda-hp.webp" alt="Beranda di HP" width="200"> | <img src="docs/tampilan/hasil-hp.webp" alt="Hasil cek gejala di HP" width="200"> | <img src="docs/tampilan/peta-hp.webp" alt="Peta kapal di HP" width="200"> | <img src="docs/tampilan/toko-sehat-hp.webp" alt="Toko sehat di HP" width="200"> |
+
+---
+
 ## Teknologi yang Digunakan
 
 | Layer | Teknologi |
