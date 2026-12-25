@@ -23,7 +23,7 @@
             <div class="auth-form">
                 <h2>Masuk</h2>
                 <p>Baru di sini? <a href="register.html">Buat akun</a></p>
-                <p class="notice" id="redirectAlert" hidden>Masuk dulu untuk melanjutkan. Ceritamu tidak akan hilang.</p>
+                <p class="notice" id="redirectAlert" hidden>Masuk dulu untuk melanjutkan.<span id="draftKept" hidden> Ceritamu tidak akan hilang.</span></p>
 
                 <form data-auth="login" onsubmit="handleAuth(event)">
                     <div class="input-box">
@@ -48,6 +48,7 @@
     <script>
         // Tampilkan pemberitahuan kalau pengguna datang dari halaman yang butuh akun
         document.getElementById("redirectAlert").hidden = !localStorage.getItem("redirectAfterLogin");
+        document.getElementById("draftKept").hidden = !sessionStorage.getItem("symptomDraft");
 
         function togglePassword() {
             const input = document.getElementById("loginPassword");
