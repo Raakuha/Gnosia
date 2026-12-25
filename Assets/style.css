@@ -1,6 +1,6 @@
 /* Gaya Gnosia: buku tulis. Tiap bagian web punya warna sampul sendiri.
    Komponen dari Uiverse.io (MIT) ditandai di tempatnya, daftar lengkap di Assets/uiverse-license.txt */
-@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;700&display=swap');
 
 /* Semua warna, huruf, dan ukuran diatur di sini supaya seragam di semua halaman. */
 :root {
@@ -124,7 +124,7 @@ a:hover, a:active { color: var(--pen-dark); }
 .password-field input { padding-right: 96px; }
 .password-field button { position: absolute; inset: 0 0 0 auto; padding: 0 var(--space-3); border: 0; background: transparent; color: var(--pen); font-size: var(--text-small); font-weight: 700; }
 .password-field button:hover, .password-field button:active { text-decoration: underline; }
-.story-error { color: var(--red); font-weight: 600; }
+.story-error { color: var(--red); font-weight: 700; }
 form .story-error { margin-bottom: var(--space-3); }
 .story-error:empty { display: none; }
 
@@ -156,12 +156,13 @@ form .story-error { margin-bottom: var(--space-3); }
 .cover-plain { grid-template-columns: minmax(0, 820px); }
 .label { padding: var(--space-2); border: var(--stroke); border-radius: var(--radius); background: var(--paper); }
 .label-in { padding: var(--space-5) var(--space-5) var(--space-4); border: 1px solid var(--ink); border-radius: 3px; }
-.label-in p { margin-top: var(--space-4); padding-top: var(--space-2); border-top: 1px solid var(--field); }
+.label-in p { max-width: none; margin-top: var(--space-4); padding-top: var(--space-2); border-top: 1px solid var(--field); }
 .cover img { width: 100%; height: 320px; border: var(--stroke); border-radius: var(--radius); background: var(--paper); object-fit: cover; }
 
 /* ── Bagian halaman ── */
 .section { padding: var(--space-8) var(--gutter); }
 .section-paper { border-block: var(--stroke); background: var(--paper); }
+.cover + .section-paper { border-top: 0; }
 .section-side { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-7); }
 .section-intro { margin-top: var(--space-3); }
 .ruled { list-style: none; }
@@ -188,9 +189,9 @@ dialog::backdrop { background: var(--scrim); }
 .desk { padding: var(--space-6) var(--gutter) var(--space-8); border-bottom: var(--stroke); background: var(--sun); }
 .book { display: grid; grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); border: var(--stroke); border-radius: var(--radius-sheet); background: var(--paper); box-shadow: 0 8px 0 var(--ink); }
 .sheet { min-width: 0; padding: var(--space-6); }
-.sheet-story { padding-left: 72px; border-radius: var(--radius-sheet) 0 0 var(--radius-sheet); background: linear-gradient(var(--margin-line), var(--margin-line)) 48px 0 / 2px 100% no-repeat; }
+.sheet-story { padding-left: var(--space-8); border-radius: var(--radius-sheet) 0 0 var(--radius-sheet); background: linear-gradient(var(--margin-line), var(--margin-line)) 48px 0 / 2px 100% no-repeat; }
 .story-stick { position: sticky; top: var(--space-5); }
-.spine { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='44'%3E%3Cpath d='M26 0v44' stroke='%23c3d3ee' stroke-width='2'/%3E%3Ccircle cx='8' cy='22' r='6' fill='%231a1f3d'/%3E%3Ccircle cx='44' cy='22' r='6' fill='%231a1f3d'/%3E%3Cpath d='M8 21C14 11 38 11 44 21' fill='none' stroke='%231a1f3d' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M8 21C14 11 38 11 44 21' fill='none' stroke='%23c3d3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center top / 52px 44px repeat-y; }
+.spine { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='44'%3E%3Cpath d='M26 0v44' stroke='%23c3d3ee' stroke-width='2'/%3E%3Ccircle cx='8' cy='22' r='6' fill='%231a1f3d'/%3E%3Ccircle cx='44' cy='22' r='6' fill='%231a1f3d'/%3E%3Cpath d='M8 21C14 11 38 11 44 21' fill='none' stroke='%231a1f3d' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M8 21C14 11 38 11 44 21' fill='none' stroke='%23c3d3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center top / 52px 44px no-repeat round; }
 .story-lead { margin: var(--space-3) 0 var(--space-4); font-size: var(--text-lead); }
 
 /* Kertas bergaris: Uiverse, Yaya12085/serious-falcon-89 */
@@ -276,13 +277,14 @@ dialog::backdrop { background: var(--scrim); }
 .picker-head .text-input { margin-top: var(--space-3); box-shadow: none; }
 .picker-count { margin-top: var(--space-2); max-height: 4.7em; overflow-y: auto; }
 .picker-grid { display: flex; flex: 1; flex-wrap: wrap; align-content: flex-start; gap: var(--space-3) var(--space-2); min-height: 0; padding: var(--space-5); overflow-y: auto; }
-.key { min-height: 44px; padding: var(--space-2) var(--space-3); border: var(--stroke); border-radius: var(--radius); background: var(--paper); box-shadow: var(--edge); font-weight: 600; line-height: 1.2; transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
+.key { min-height: 44px; padding: var(--space-2) var(--space-3); border: var(--stroke); border-radius: var(--radius); background: var(--paper); box-shadow: var(--edge); font-weight: 700; line-height: 1.2; transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
 .key:hover { background: var(--sun-soft); }
 .key:active, .key[aria-pressed="true"] { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .key[aria-pressed="true"] { background: var(--ink); color: var(--on-pen); }
 .picker-foot { margin: 0; padding: var(--space-4) var(--space-5) var(--space-5); border-top: var(--stroke); }
 
-/* ── Masuk, daftar, lupa kata sandi ── */
+/* ── Masuk, daftar, lupa password ── */
+.auth-page { background: var(--paper); }
 .auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100dvh; }
 .auth-cover { display: flex; flex-direction: column; justify-content: center; gap: var(--space-6); padding: var(--space-7); border-right: var(--stroke); background: var(--cover); }
 .auth-cover .logo { font-size: 3rem; }
@@ -296,7 +298,7 @@ dialog::backdrop { background: var(--scrim); }
     .book { grid-template-columns: minmax(0, 1fr); }
     .sheet-story { padding: var(--space-6); background: none; }
     .story-stick { position: static; }
-    .spine { height: 52px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='52'%3E%3Cpath d='M0 26h44' stroke='%23c3d3ee' stroke-width='2'/%3E%3Ccircle cx='22' cy='8' r='6' fill='%231a1f3d'/%3E%3Ccircle cx='22' cy='44' r='6' fill='%231a1f3d'/%3E%3Cpath d='M21 8C11 14 11 38 21 44' fill='none' stroke='%231a1f3d' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M21 8C11 14 11 38 21 44' fill='none' stroke='%23c3d3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left center / 44px 52px repeat-x; }
+    .spine { height: 52px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='52'%3E%3Cpath d='M0 26h44' stroke='%23c3d3ee' stroke-width='2'/%3E%3Ccircle cx='22' cy='8' r='6' fill='%231a1f3d'/%3E%3Ccircle cx='22' cy='44' r='6' fill='%231a1f3d'/%3E%3Cpath d='M21 8C11 14 11 38 21 44' fill='none' stroke='%231a1f3d' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M21 8C11 14 11 38 21 44' fill='none' stroke='%23c3d3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left center / 44px 52px round no-repeat; }
     .cover, .section-side, .more, .auth { grid-template-columns: minmax(0, 1fr); }
     .cover, .section-side { gap: var(--space-5); }
     .more { gap: var(--space-7); }
